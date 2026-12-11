@@ -90,3 +90,25 @@ function reactionTests(engine){
  return {assertions:n,revision:s.revision};
 }
 console.log(JSON.stringify(reactionTests(engine)));
+
+function mechanicsTests(engine){
+ const e=engine(()=>0.5);let s=e.demo(),n=0;const ok=(b,m)=>{if(!b)throw Error(m);n++};
+ function go(type,extra={}){const r=e.resolve(s,{type,id:"m-"+s.revision,expectedRevision:s.revision,...extra});s=r.state;return r.details}
+ function reject(type,extra={}){const before=JSON.stringify(s);let bad=false;try{go(type,extra)}catch{bad=true}ok(bad&&JSON.stringify(s)===before,"atomic rejection")}
+ const draft={name:"Art",class:"artificer",species:"human",background:"sage",method:"standard",scores:{str:8,dex:14,con:13,int:15,wis:12,cha:10},boosts:{int:2,con:1}};
+ go("draftCharacter",{input:draft,playerApproved:true});ok(s.characterDraft.source==="efoa"&&s.characterDraft.mods.int===3&&s.characterDraft.subclassOptions.length===5&&!s.characterDraft.readyForPlay,"Artificer draft");
+ go("grantItem",{actor:"pc",item:"healing-potion",qty:2,dmApproved:true,reason:"loot"});ok(s.actors.pc.inventory[0].qty===4,"grant");
+ go("transferItem",{actor:"pc",target:"mira",item:"healing-potion",qty:1,playerApproved:true});ok(s.actors.pc.inventory[0].qty===3&&s.actors.mira.inventory[0].qty===1,"transfer");
+ reject("transferItem",{actor:"pc",target:"mira",item:"healing-potion",qty:99,playerApproved:true});
+ s.actors.pc.pos={x:6,y:5};s.actors.pc.class="fighter";s.actors.pc.resources={secondWind:{current:2,max:2}};s.actors.pc.hp=2;s.actors.raider.resistances=["slashing"];
+ go("start",{participants:["pc","raider"]});go("secondWind",{actor:"pc"});ok(s.actors.pc.hp===9&&s.actors.pc.resources.secondWind.current===1,"second wind");reject("secondWind",{actor:"pc"});
+ const hit=go("attack",{actor:"pc",target:"raider"});ok(hit.rawDamage===7&&hit.damage===3&&s.actors.raider.hp===8,"resistance floor");
+ go("condition",{actor:"raider",condition:"restrained",change:"apply",dmApproved:true,reason:"fixture"});go("endTurn",{actor:"pc"});ok(s.combat.economy.move===0,"restrained speed");reject("move",{actor:"raider",path:[{x:8,y:5}]});
+ const save=go("savingThrow",{actor:"raider",ability:"dex",dc:10,reason:"fixture"});ok(save.mode===-1,"restrained dex saves");
+ go("condition",{actor:"raider",condition:"paralyzed",change:"apply",dmApproved:true,reason:"fixture"});ok(go("savingThrow",{actor:"raider",ability:"str",dc:10,reason:"fixture"}).automaticFailure,"paralyzed automatic fail");reject("attack",{actor:"raider",target:"pc"});
+ go("endTurn",{actor:"raider"});const crit=go("attack",{actor:"pc",target:"raider"});ok(crit.critical&&crit.dice.length===1===false&&crit.damageDice.length===2,"paralyzed auto critical");
+ go("endCombat",{dmReason:"test encounter ends"});go("shortRest",{actor:"pc",dice:0});ok(s.actors.pc.resources.secondWind.current===2,"short rest recovery");
+ go("knowledge",{actor:"mira",fact:"secret",source:"private witness"});ok(!Object.hasOwn(e.hud(s).party.find(a=>a.id==="mira"),"known"),"HUD conceals private knowledge");
+ return {assertions:n,revision:s.revision};
+}
+console.log(JSON.stringify(mechanicsTests(engine)));

@@ -64,7 +64,7 @@ export function engine(random=Math.random){
 }
  function characterDraft(input){
  const abilities=["str","dex","con","int","wis","cha"];
- const classes={barbarian:[12,["str","con"]],bard:[8,["dex","cha"]],cleric:[8,["wis","cha"]],druid:[8,["int","wis"]],fighter:[10,["str","con"]],monk:[8,["str","dex"]],paladin:[10,["wis","cha"]],ranger:[10,["str","dex"]],rogue:[8,["dex","int"]],sorcerer:[6,["con","cha"]],warlock:[8,["wis","cha"]],wizard:[6,["int","wis"]]};
+ const classes={artificer:[8,["con","int"]],barbarian:[12,["str","con"]],bard:[8,["dex","cha"]],cleric:[8,["wis","cha"]],druid:[8,["int","wis"]],fighter:[10,["str","con"]],monk:[8,["str","dex"]],paladin:[10,["wis","cha"]],ranger:[10,["str","dex"]],rogue:[8,["dex","int"]],sorcerer:[6,["con","cha"]],warlock:[8,["wis","cha"]],wizard:[6,["int","wis"]]};
  const backgrounds={acolyte:{abilities:["int","wis","cha"],feat:"Magic Initiate (Cleric)",skills:["insight","religion"]},criminal:{abilities:["dex","con","int"],feat:"Alert",skills:["sleight-of-hand","stealth"]},sage:{abilities:["con","int","wis"],feat:"Magic Initiate (Wizard)",skills:["arcana","history"]},soldier:{abilities:["str","dex","con"],feat:"Savage Attacker",skills:["athletics","intimidation"]}};
  const species=["dragonborn","dwarf","elf","gnome","goliath","halfling","human","orc","tiefling"];
  const check=(ok,msg)=>{if(!ok)throw Error(msg)};
@@ -81,7 +81,7 @@ export function engine(random=Math.random){
  const scores=Object.fromEntries(abilities.map(k=>[k,input.scores[k]+(boosts[k]??0)]));
  const mods=Object.fromEntries(abilities.map(k=>[k,Math.floor((scores[k]-10)/2)]));
  const [hitDie,saveProficiencies]=classes[input.class];
- return {status:"draft",name:input.name,class:input.class,species:input.species,background:input.background,level:1,baseScores:{...input.scores},scores,mods,hitDie,maxHp:Math.max(1,hitDie+mods.con),proficiency:2,saveProficiencies,backgroundSkills:bg.skills,originFeat:bg.feat,source:"srd",pending:["species traits and choices","class features and choices","skills and languages","equipment and proficiencies","origin feat choices and mechanics","spell choices if applicable","engine support validation"],readyForPlay:false};
+ return {status:"draft",name:input.name,class:input.class,species:input.species,background:input.background,level:1,baseScores:{...input.scores},scores,mods,hitDie,maxHp:Math.max(1,hitDie+mods.con),proficiency:2,saveProficiencies,backgroundSkills:bg.skills,originFeat:bg.feat,source:input.class==="artificer"?"efoa":"srd",...(input.class==="artificer"?{spellAbility:"int",subclassOptions:["alchemist","armorer","artillerist","battle-smith","cartographer"],subclassLevel:3}:{}),pending:["species traits and choices","class features and choices","skills and languages","equipment and proficiencies","origin feat choices and mechanics","spell choices if applicable","engine support validation"],readyForPlay:false};
 }
  const policy=rulePolicy();
  const copy=x=>JSON.parse(JSON.stringify(x));
@@ -107,10 +107,10 @@ export function engine(random=Math.random){
    check(!a.hp||!occupied(s,a.pos,a.id),"overlapping actors");
    check(int(a.level,1,20)&&int(a.xp,0,1000000)&&int(a.gold,0,100000000),"invalid progression");
    check(int(a.death.success,0,3)&&int(a.death.failure,0,3)&&!(a.hp>0&&(a.death.success||a.death.failure||a.death.dead||a.death.stable)),"invalid death saves");
-   check(Array.isArray(a.conditions)&&Array.isArray(a.inventory)&&Array.isArray(a.known)&&Array.isArray(a.spells)&&a.slots&&a.maxSlots,"invalid trackers");
+   check(Array.isArray(a.conditions)&&a.conditions.every(x=>["prone","poisoned","blinded","restrained","incapacitated","stunned","paralyzed","unconscious","deafened"].includes(x))&&new Set(a.conditions).size===a.conditions.length&&Array.isArray(a.inventory)&&Array.isArray(a.known)&&Array.isArray(a.spells)&&a.slots&&a.maxSlots,"invalid trackers");
    for(const [k,v] of Object.entries(a.slots))check(int(v,0,a.maxSlots[k]),"invalid spell slots");
    for(const [k,v] of Object.entries(a.maxSlots))check(int(v,0,100)&&int(a.slots[k],0,v),"missing spell slot");
-   check(int(a.hitDice,0,a.level)&&int(a.hitDie,4,12),"invalid hit dice");
+   check(int(a.hitDice,0,a.level)&&int(a.hitDie,4,12),"invalid hit dice");for(const key of ["resistances","immunities","vulnerabilities","conditionImmunities"])if(a[key])check(Array.isArray(a[key])&&a[key].every(x=>typeof x==="string"),"invalid defense");if(a.resources?.secondWind)check(int(a.resources.secondWind.current,0,a.resources.secondWind.max)&&int(a.resources.secondWind.max,1,4),"invalid second wind");
    for(const i of a.inventory)check(typeof i.id==="string"&&int(i.qty,0,100000),"invalid inventory");
   }
   if(s.combat){const c=s.combat;check(int(c.round,1,100000)&&int(c.index,0,c.order.length-1)&&new Set(c.order).size===c.order.length&&c.order.every(id=>s.actors[id]),"invalid initiative");check(c.economy&&typeof c.economy.action==="boolean"&&typeof c.economy.bonus==="boolean"&&int(c.economy.move,0,1000),"invalid action economy");if(c.pending){const p=c.pending;check(p.type==="opportunity"&&p.mover===c.order[c.index]&&Array.isArray(p.path)&&p.path.length>0&&Array.isArray(p.reactors)&&p.reactors.length>0&&new Set(p.reactors).size===p.reactors.length&&p.reactors.every(id=>c.order.includes(id)&&c.reactions[id]),"invalid pending reaction");}}
@@ -136,20 +136,21 @@ export function engine(random=Math.random){
   if(!n)return;
   if(a.hp===0){
    if(n>=a.maxHp){a.death.dead=true;return}
-   a.death.stable=false;a.death.success=0;a.death.failure=Math.min(3,a.death.failure+(critical?2:1));if(a.death.failure===3)a.death.dead=true;return;
+   if(a.death.stable)a.death.success=0;a.death.stable=false;a.death.failure=Math.min(3,a.death.failure+(critical?2:1));if(a.death.failure===3)a.death.dead=true;return;
   }
   const old=a.hp;a.hp=Math.max(0,a.hp-n);
-  if(!a.hp){a.concentration=null;if(n-old>=a.maxHp||a.control==="enemy")a.death.dead=true;}
+  if(!a.hp){a.concentration=null;if(n-old>=a.maxHp||a.control==="enemy")a.death.dead=true;else {a.conditions=[...new Set([...a.conditions,"prone"])]}}
  }
  function bless(s,id){return Object.values(s.actors).some(p=>p.concentration?.spell==="bless"&&p.concentration.targets.includes(id))?roll(1,4)[0]:0}
  function harm(s,a,n,critical=false){const was=a.concentration;damage(a,n,critical);if(n>0&&was&&a.concentration){const dc=Math.min(30,Math.max(10,Math.floor(n/2))),die=d20().value,extra=bless(s,a.id),total=die+a.ability.con+extra+(a.saveProficiencies?.includes("con")?a.proficiency:0);if(total<dc)a.concentration=null;return {dc,die,extra,total,maintained:!!a.concentration}}return null}
+ function mitigate(a,n,type){if(a.immunities?.includes(type))return 0;if(a.resistances?.includes(type))n=Math.floor(n/2);if(a.vulnerabilities?.includes(type))n*=2;return n}
  function heal(a,n){check(int(n,0,100000)&&!a.death.dead,"invalid healing");a.hp=Math.min(a.maxHp,a.hp+n);if(a.hp)a.death={success:0,failure:0,dead:false,stable:false}}
- function resetTurn(s){const c=s.combat,a=entity(s,c.order[c.index]);c.economy={action:true,bonus:true,move:a.speed,slotSpent:false};c.reactions[a.id]=true;a.dodging=false;
+ function resetTurn(s){const c=s.combat,a=entity(s,c.order[c.index]);c.economy={action:true,bonus:true,move:speed(a),slotSpent:false};c.reactions[a.id]=true;a.dodging=false;
   let result=null;if(a.hp===0&&!a.death.dead&&!a.death.stable){const r=d20().value;result=r;if(r===20)heal(a,1);else if(r<10){a.death.failure=Math.min(3,a.death.failure+(r===1?2:1));if(a.death.failure===3)a.death.dead=true}else{a.death.success++;if(a.death.success===3){a.death.stable=true;a.death.success=0;a.death.failure=0}}}
   for(const p of Object.values(s.actors)){if(p.concentration&&c.round>=p.concentration.expiresRound&&a.id===p.id)p.concentration=null}
   return result;
  }
- function active(s,id){check(s.combat&&s.combat.order[s.combat.index]===id,"not actor turn");const a=entity(s,id);check(a.hp>0&&!a.death.dead&&!a.conditions.includes("incapacitated"),"actor cannot act");return a}
+ function active(s,id){check(s.combat&&s.combat.order[s.combat.index]===id,"not actor turn");const a=entity(s,id);check(capable(a),"actor cannot act");return a}
  function spend(c,key){check(c.economy[key],"resource unavailable: "+key);c.economy[key]=false}
  function sight(s,a,b){
   const dx=b.x-a.x,dy=b.y-a.y,steps=Math.max(Math.abs(dx),Math.abs(dy));
@@ -157,18 +158,20 @@ export function engine(random=Math.random){
   return true;
  }
  function hostile(a,b){return (a.control==="enemy")!==(b.control==="enemy")}
- function capable(a){return a.hp>0&&!a.death.dead&&!a.conditions.includes("incapacitated")}
+ function has(a,...conditions){return conditions.some(x=>a.conditions.includes(x))||(conditions.includes("unconscious")&&a.hp===0&&!a.death.dead)}
+ function capable(a){return a.hp>0&&!a.death.dead&&!has(a,"incapacitated","stunned","paralyzed","unconscious")}
+ function speed(a){return has(a,"restrained","stunned","paralyzed","unconscious")?0:a.speed}
  function modeWith(mode,adv,dis){check([-1,0,1].includes(mode),"invalid roll mode");adv=adv||mode===1;dis=dis||mode===-1;return adv===dis?0:adv?1:-1}
- function dodgeActive(a){return !!a.dodging&&capable(a)&&a.speed>0}
- function attackMode(s,a,t,mode,ranged=false){const close=ranged&&Object.values(s.actors).some(p=>hostile(a,p)&&capable(p)&&distance(a.pos,p.pos)<=5&&sight(s,p.pos,a.pos));return modeWith(mode,false,(dodgeActive(t)&&sight(s,t.pos,a.pos))||close)}
+ function dodgeActive(a){return !!a.dodging&&capable(a)&&speed(a)>0}
+ function attackMode(s,a,t,mode,ranged=false){const close=ranged&&Object.values(s.actors).some(p=>hostile(a,p)&&capable(p)&&distance(a.pos,p.pos)<=5&&sight(s,p.pos,a.pos));return modeWith(mode,has(t,"blinded","restrained","stunned","paralyzed","unconscious")||(has(t,"prone")&&distance(a.pos,t.pos)<=5),has(a,"blinded","poisoned","prone","restrained")||(has(t,"prone")&&distance(a.pos,t.pos)>5)||(dodgeActive(t)&&sight(s,t.pos,a.pos))||close)}
  function weaponAttack(s,a,t,cmd){
   check(t.id!==a.id&&t.hp>0&&distance(a.pos,t.pos)<=a.attack.range&&sight(s,a.pos,t.pos),"target invalid/out of range");
   check([0,2,5].includes(cmd.cover??0),"invalid cover");const mode=attackMode(s,a,t,cmd.mode??0,a.attack.range>10&&!a.attack.melee);
-  const r=d20(mode),blessBonus=bless(s,a.id),total=r.value+a.attack.bonus+blessBonus,hit=r.value===20||(r.value!==1&&total>=t.ac+(cmd.cover??0));let dealt=0,dice=[],concentration=null;
-  if(hit){dice=roll(a.attack.dice*(r.value===20?2:1),a.attack.sides);dealt=Math.max(0,sum(dice)+a.attack.mod);concentration=harm(s,t,dealt,r.value===20)}
-  return {...r,mode,total,blessBonus,hit,critical:r.value===20,damageDice:dice,damage:dealt,concentration,targetHp:t.hp};
+  const r=d20(mode),blessBonus=bless(s,a.id),total=r.value+a.attack.bonus+blessBonus,hit=r.value===20||(r.value!==1&&total>=t.ac+(cmd.cover??0));const critical=hit&&(r.value===20||(distance(a.pos,t.pos)<=5&&has(t,"paralyzed","unconscious")));let dealt=0,raw=0,dice=[],concentration=null;
+  if(hit){dice=roll(a.attack.dice*(critical?2:1),a.attack.sides);raw=Math.max(0,sum(dice)+a.attack.mod);dealt=mitigate(t,raw,a.attack.type);concentration=harm(s,t,dealt,critical)}
+  return {...r,mode,total,blessBonus,hit,critical,damageDice:dice,rawDamage:raw,damage:dealt,concentration,targetHp:t.hp};
  }
- function stepCost(s,a,p,from=a.pos){check(point(s,p)&&distance(from,p)===5&&!blocked(s,p)&&!occupied(s,p,a.id),"illegal movement");if(p.x!==from.x&&p.y!==from.y)check(!blocked(s,{x:p.x,y:from.y})&&!blocked(s,{x:from.x,y:p.y}),"blocked corner");return s.map.difficult.some(w=>w.x===p.x&&w.y===p.y)?10:5}
+ function stepCost(s,a,p,from=a.pos){check(point(s,p)&&distance(from,p)===5&&!blocked(s,p)&&!occupied(s,p,a.id),"illegal movement");if(p.x!==from.x&&p.y!==from.y)check(!blocked(s,{x:p.x,y:from.y})&&!blocked(s,{x:from.x,y:p.y}),"blocked corner");return 5+(s.map.difficult.some(w=>w.x===p.x&&w.y===p.y)?5:0)+(has(a,"prone")?5:0)}
  function eligibleReactor(s,r,a,p){const reach=r.attack.melee===false?0:(r.attack.melee===true?r.attack.range:r.attack.range<=10?r.attack.range:0);return reach>0&&hostile(r,a)&&capable(r)&&s.combat.reactions[r.id]&&sight(s,r.pos,a.pos)&&distance(r.pos,a.pos)<=reach&&distance(r.pos,p)>reach}
  function advancePath(s,a,path,skipFirst=false){
   const c=s.combat;let moved=0;
@@ -183,7 +186,7 @@ export function engine(random=Math.random){
   if(c?.pending)check(cmd.type==="opportunity","resolve pending reaction before continuing");
   switch(cmd.type){
    case "start":{check(!c,"already in combat");check(Array.isArray(cmd.participants)&&new Set(cmd.participants).size===cmd.participants.length&&cmd.participants.length>=2,"invalid participants");const entries=cmd.participants.map(id=>{const p=entity(s,id);check(p.hp>0&&!p.death.dead,"unavailable participant");const die=d20();return {id,die:die.value,total:die.value+p.ability.dex}}).sort((x,y)=>y.total-x.total||x.id.localeCompare(y.id));s.combat={round:1,index:0,order:entries.map(x=>x.id),initiative:entries,reactions:Object.fromEntries(entries.map(x=>[x.id,true]))};resetTurn(s);details.initiative=entries;break}
-   case "move":{active(s,a.id);check(Array.isArray(cmd.path)&&cmd.path.length>0,"path required");let total=0,from=a.pos;for(const p of cmd.path){total+=stepCost(s,a,p,from);from=p}check(c.economy.move>=total,"movement exceeded");Object.assign(details,advancePath(s,a,cmd.path));break}
+   case "move":{active(s,a.id);check(speed(a)>0,"speed is zero");check(Array.isArray(cmd.path)&&cmd.path.length>0,"path required");let total=0,from=a.pos;for(const p of cmd.path){total+=stepCost(s,a,p,from);from=p}check(c.economy.move>=total,"movement exceeded");Object.assign(details,advancePath(s,a,cmd.path));break}
    case "opportunity":{
     check(c?.pending?.type==="opportunity"&&a?.id===c.pending.reactors[0],"wrong reaction actor");check(["attack","decline"].includes(cmd.choice),"reaction choice required");
     const pending=c.pending,mover=entity(s,pending.mover);check(eligibleReactor(s,a,mover,pending.path[0]),"reaction no longer legal");
@@ -197,7 +200,15 @@ export function engine(random=Math.random){
    case "attack":{active(s,a.id);const t=entity(s,cmd.target);spend(c,"action");Object.assign(details,weaponAttack(s,a,t,cmd));break}
    case "disengage":{active(s,a.id);spend(c,"action");c.economy.disengaged=true;break}
    case "dodge":{active(s,a.id);spend(c,"action");a.dodging=true;break}
-   case "savingThrow":{check(a&&a.hp>0&&Object.hasOwn(a.ability,cmd.ability)&&int(cmd.dc,1,40)&&typeof cmd.reason==="string"&&cmd.reason.trim(),"invalid saving throw");const mode=modeWith(cmd.mode??0,cmd.ability==="dex"&&dodgeActive(a),false),r=d20(mode),extra=bless(s,a.id),proficiency=a.saveProficiencies?.includes(cmd.ability)?a.proficiency:0,total=r.value+a.ability[cmd.ability]+proficiency+extra;Object.assign(details,{...r,mode,extra,proficiency,total,success:total>=cmd.dc});break}
+   case "stand":{active(s,a.id);check(has(a,"prone")&&speed(a)>0,"cannot stand");const cost=Math.floor(speed(a)/2);check(c.economy.move>=cost,"insufficient movement");c.economy.move-=cost;a.conditions=a.conditions.filter(x=>x!=="prone");details.cost=cost;break}
+   case "condition":{check(a&&typeof cmd.reason==="string"&&cmd.reason.trim()&&cmd.dmApproved===true&&["prone","poisoned","blinded","restrained","incapacitated","stunned","paralyzed","unconscious","deafened"].includes(cmd.condition)&&["apply","remove"].includes(cmd.change),"invalid condition adjudication");
+    if(cmd.change==="apply"){if(a.conditionImmunities?.includes(cmd.condition)){details.immune=true;break}a.conditions=[...new Set([...a.conditions,cmd.condition])];if(has(a,"unconscious"))a.conditions=[...new Set([...a.conditions,"prone"])];if(!capable(a))a.concentration=null;if(c&&c.order[c.index]===a.id&&speed(a)===0)c.economy.move=0}
+    else a.conditions=a.conditions.filter(x=>x!==cmd.condition);details.conditions=a.conditions;break}
+   case "secondWind":{active(s,a.id);check(a.class==="fighter"&&a.resources?.secondWind?.current>0,"Second Wind unavailable");spend(c,"bonus");a.resources.secondWind.current--;const dice=roll(1,10),n=dice[0]+a.level;heal(a,n);Object.assign(details,{dice,healing:n,hp:a.hp,remaining:a.resources.secondWind.current});break}
+   case "grantItem":{check(!c&&a&&cmd.dmApproved===true&&typeof cmd.item==="string"&&/^[a-z0-9-]+$/.test(cmd.item)&&int(cmd.qty,1,1000)&&typeof cmd.reason==="string"&&cmd.reason.trim(),"invalid loot grant");const item=a.inventory.find(i=>i.id===cmd.item);if(item)item.qty+=cmd.qty;else a.inventory.push({id:cmd.item,qty:cmd.qty});details.quantity=a.inventory.find(i=>i.id===cmd.item).qty;break}
+   case "transferItem":{check(!c&&a&&cmd.playerApproved===true&&int(cmd.qty,1,1000),"invalid transfer");const t=entity(s,cmd.target);check(t.id!==a.id&&a.control!=="enemy"&&t.control!=="enemy","invalid recipient");const item=a.inventory.find(i=>i.id===cmd.item);check(item&&item.qty>=cmd.qty,"insufficient quantity");item.qty-=cmd.qty;const target=t.inventory.find(i=>i.id===cmd.item);if(target)target.qty+=cmd.qty;else t.inventory.push({id:cmd.item,qty:cmd.qty});break}
+
+   case "savingThrow":{check(a&&a.hp>0&&Object.hasOwn(a.ability,cmd.ability)&&int(cmd.dc,1,40)&&typeof cmd.reason==="string"&&cmd.reason.trim(),"invalid saving throw");if(["str","dex"].includes(cmd.ability)&&has(a,"stunned","paralyzed","unconscious")){details.success=false;details.automaticFailure=true;break}const mode=modeWith(cmd.mode??0,cmd.ability==="dex"&&dodgeActive(a),cmd.ability==="dex"&&has(a,"restrained")),r=d20(mode),extra=bless(s,a.id),proficiency=a.saveProficiencies?.includes(cmd.ability)?a.proficiency:0,total=r.value+a.ability[cmd.ability]+proficiency+extra;Object.assign(details,{...r,mode,extra,proficiency,total,success:total>=cmd.dc});break}
    case "cast":{
     active(s,a.id);check(a.spells.includes(cmd.spell),"spell not prepared");check(["cure-wounds","healing-word","magic-missile","fire-bolt","bless"].includes(cmd.spell),"spell unsupported");
     const spell=cmd.spell,level=cmd.level??(spell==="fire-bolt"?0:1),cantrip=spell==="fire-bolt",mod=a.ability[a.spellAbility??"int"];check(Number.isInteger(mod),"invalid spell ability");
@@ -206,24 +217,24 @@ export function engine(random=Math.random){
     for(const t of ts)check(!t.death.dead&&distance(a.pos,t.pos)<=reach&&sight(s,a.pos,t.pos),"target invalid/out of range");
     spend(c,spell==="healing-word"?"bonus":"action");if(!cantrip){a.slots[level]--;c.economy.slotSpent=true}details.spell=spell;details.level=level;
     if(spell==="cure-wounds"||spell==="healing-word"){check(ts.length===1,"one target");const dice=roll(2*level,spell==="cure-wounds"?8:4),t=ts[0];heal(t,Math.max(0,sum(dice)+mod));Object.assign(details,{dice,target:t.id,hp:t.hp})}
-    if(spell==="fire-bolt"){check(ts.length===1&&ts[0].hp>0,"one living target");const t=ts[0],r=d20(attackMode(s,a,t,cmd.mode??0,true)),extra=bless(s,a.id),total=r.value+a.proficiency+mod+extra,hit=r.value===20||(r.value!==1&&total>=t.ac+(cmd.cover??0));check([0,2,5].includes(cmd.cover??0),"invalid cover");const dice=hit?roll((1+[5,11,17].filter(x=>a.level>=x).length)*(r.value===20?2:1),10):[];const n=sum(dice);Object.assign(details,{...r,extra,total,hit,dice,damage:n,concentration:hit?harm(s,t,n,r.value===20):null,targetHp:t.hp})}
-    if(spell==="magic-missile"){check(ids.length===level+2,"assign every dart");const die=roll(1,4)[0],group={};for(const t of ts)group[t.id]=(group[t.id]??0)+die+1;details.die=die;details.hits=Object.entries(group).map(([id,n])=>{const t=entity(s,id);return {id,damage:n,concentration:harm(s,t,n),hp:t.hp}})}
+    if(spell==="fire-bolt"){check(ts.length===1&&ts[0].hp>0,"one living target");const t=ts[0],r=d20(attackMode(s,a,t,cmd.mode??0,true)),extra=bless(s,a.id),total=r.value+a.proficiency+mod+extra,hit=r.value===20||(r.value!==1&&total>=t.ac+(cmd.cover??0));check([0,2,5].includes(cmd.cover??0),"invalid cover");const dice=hit?roll((1+[5,11,17].filter(x=>a.level>=x).length)*(r.value===20?2:1),10):[];const raw=sum(dice),n=mitigate(t,raw,"fire");Object.assign(details,{...r,extra,total,hit,dice,rawDamage:raw,damage:n,concentration:hit?harm(s,t,n,r.value===20):null,targetHp:t.hp})}
+    if(spell==="magic-missile"){check(ids.length===level+2,"assign every dart");const die=roll(1,4)[0],group={};for(const t of ts)group[t.id]=(group[t.id]??0)+die+1;details.die=die;details.hits=Object.entries(group).map(([id,n])=>{const t=entity(s,id),dealt=mitigate(t,n,"force");return {id,rawDamage:n,damage:dealt,concentration:harm(s,t,dealt),hp:t.hp}})}
     if(spell==="bless"){check(new Set(ids).size===ids.length&&ids.length<=level+2,"invalid bless targets");a.concentration={spell,targets:ids,expiresRound:c.round+10};details.targets=ids}
     break
    }
-   case "dash":active(s,a.id);spend(c,"action");c.economy.move+=a.speed;break;
+   case "dash":active(s,a.id);spend(c,"action");c.economy.move+=speed(a);break;
    case "endTurn":{check(c&&c.order[c.index]===a.id,"not current turn");c.index++;if(c.index===c.order.length){c.index=0;c.round++}details.nextActor=c.order[c.index];details.deathSave=resetTurn(s);break}
    case "endCombat":{check(c,"no combat");check(!Object.values(s.actors).some(p=>p.control==="enemy"&&p.hp>0&&c.order.includes(p.id))||cmd.dmReason,"active enemies require DM reason");s.combat=null;details.reason=cmd.dmReason||"enemies defeated";break}
-   case "check":{check(a&&a.hp>0&&Object.hasOwn(a.ability,cmd.ability)&&int(cmd.dc,1,40)&&[0,1,2].includes(cmd.proficiency??0),"invalid check");const r=d20(cmd.mode??0),total=r.value+a.ability[cmd.ability]+a.proficiency*(cmd.proficiency??0);Object.assign(details,{...r,total,success:total>=cmd.dc});break}
+   case "check":{check(a&&a.hp>0&&Object.hasOwn(a.ability,cmd.ability)&&int(cmd.dc,1,40)&&[0,1,2].includes(cmd.proficiency??0),"invalid check");const r=d20(modeWith(cmd.mode??0,false,has(a,"poisoned"))),total=r.value+a.ability[cmd.ability]+a.proficiency*(cmd.proficiency??0);Object.assign(details,{...r,total,success:total>=cmd.dc});break}
    case "potion":{check(a&&a.hp>0,"invalid actor");if(c){active(s,a.id);spend(c,"bonus")}const p=a.inventory.find(i=>i.id==="healing-potion"&&i.qty>0);check(p,"no potion");p.qty--;const dice=roll(2,4);heal(a,sum(dice)+2);Object.assign(details,{dice,hp:a.hp});break}
-   case "shortRest":{check(!c&&a.hp>0&&int(cmd.dice,0,a.hitDice),"invalid short rest");const dice=cmd.dice?roll(cmd.dice,a.hitDie):[];a.hitDice-=cmd.dice;heal(a,sum(dice.map(d=>Math.max(0,d+a.ability.con))));details.dice=dice;break}
-   case "longRest":{check(!c&&a.hp>0&&cmd.dmApproved===true,"long rest requires DM eligibility");heal(a,a.maxHp);a.hitDice=a.level;a.slots=copy(a.maxSlots);a.concentration=null;break}
+   case "shortRest":{check(!c&&a.hp>0&&int(cmd.dice,0,a.hitDice),"invalid short rest");const dice=cmd.dice?roll(cmd.dice,a.hitDie):[];a.hitDice-=cmd.dice;heal(a,sum(dice.map(d=>Math.max(0,d+a.ability.con))));if(a.resources?.secondWind)a.resources.secondWind.current=Math.min(a.resources.secondWind.max,a.resources.secondWind.current+1);details.dice=dice;break}
+   case "longRest":{check(!c&&a.hp>0&&cmd.dmApproved===true,"long rest requires DM eligibility");heal(a,a.maxHp);a.hitDice=a.level;a.slots=copy(a.maxSlots);a.concentration=null;if(a.resources?.secondWind)a.resources.secondWind.current=a.resources.secondWind.max;break}
    case "travel":{check(!c&&typeof cmd.location==="string"&&int(cmd.minutes,1,10080),"invalid travel");s.location=cmd.location;const minutes=s.clock.minute+cmd.minutes;s.clock.day+=Math.floor(minutes/1440);s.clock.minute=minutes%1440;s.world.locations[cmd.location]={...(s.world.locations[cmd.location]||{}),visited:true};break}
    case "rulesProfile":{
     check(!c,"source policy cannot change during combat");check(cmd.playerApproved===true,"source policy needs player approval");const p=copy(cmd.profile);policy.validateProfile(p);s.rules=p;details.enabled=p.enabled;break
    }
    case "draftCharacter":{
-    check(!c&&cmd.playerApproved===true,"draft requires explicit player choices outside combat");s.characterDraft=characterDraft(cmd.input);details.draft=s.characterDraft;break
+    check(!c&&cmd.playerApproved===true,"draft requires explicit player choices outside combat");check(cmd.input?.class!=="artificer"||(s.rules??policy.defaultProfile()).enabled.includes("efoa"),"Artificer source disabled");s.characterDraft=characterDraft(cmd.input);details.draft=s.characterDraft;break
    }
    case "relationship":{
     check(a&&s.actors[cmd.target]&&cmd.target!==a.id&&typeof cmd.reason==="string"&&cmd.reason.trim()&&int(cmd.delta,-5,5),"invalid relationship");
@@ -238,12 +249,12 @@ export function engine(random=Math.random){
   }
   s.revision++;s.events.push({revision:s.revision,id:cmd.id,command:copy(cmd),details});return {state:validate(s),details};
  }
- function hud(s){validate(s);return {revision:s.revision,clock:s.clock,location:s.location,scene:s.scene,combat:s.combat,party:Object.values(s.actors).filter(a=>a.control!=="enemy"),enemies:Object.values(s.actors).filter(a=>a.control==="enemy"&&s.combat?.order.includes(a.id)).map(a=>({id:a.id,name:a.name,pos:a.pos,defeated:a.death.dead,wounded:a.hp<a.maxHp})),map:s.map,quests:s.quests}}
+ function hud(s){validate(s);return {revision:s.revision,clock:s.clock,location:s.location,scene:s.scene,combat:s.combat,characterDraft:s.characterDraft??null,party:Object.values(s.actors).filter(a=>a.control!=="enemy").map(({known,relationships,personality,...publicActor})=>publicActor),enemies:Object.values(s.actors).filter(a=>a.control==="enemy"&&s.combat?.order.includes(a.id)).map(a=>({id:a.id,name:a.name,pos:a.pos,defeated:a.death.dead,wounded:a.hp<a.maxHp})),map:s.map,quests:s.quests}}
  function propose(s,id){
   validate(s);const a=entity(s,id),c=s.combat;check(c&&a.control!=="player","NPC turns only");
   const command=(type,extra={})=>({type,actor:id,id:"npc-"+s.revision+"-"+id,expectedRevision:s.revision,...extra});
   if(c.pending){check(c.pending.reactors[0]===id,"not current reaction");return command("opportunity",{choice:"attack"})}check(c.order[c.index]===id,"not current turn");
-  if(!a.hp)return command("endTurn");
+  if(!capable(a))return command("endTurn");if(has(a,"prone")&&speed(a)>0&&c.economy.move>=Math.floor(speed(a)/2))return command("stand");if(a.class==="fighter"&&a.resources?.secondWind?.current>0&&a.hp/a.maxHp<0.5&&c.economy.bonus)return command("secondWind");
   const foes=Object.values(s.actors).filter(t=>t.hp>0&&c.order.includes(t.id)&&(a.control==="enemy"?t.control!=="enemy":t.control==="enemy")).sort((x,y)=>distance(a.pos,x.pos)-distance(a.pos,y.pos)||x.id.localeCompare(y.id));
   const allies=Object.values(s.actors).filter(t=>t.control!=="enemy"&&!t.death.dead&&c.order.includes(t.id)).sort((x,y)=>x.hp/x.maxHp-y.hp/y.maxHp);
   const wounded=allies.find(t=>t.hp/t.maxHp<0.5&&distance(a.pos,t.pos)<=60&&sight(s,a.pos,t.pos));
@@ -254,8 +265,8 @@ export function engine(random=Math.random){
    if(a.spells.includes("fire-bolt")&&distance(a.pos,t.pos)<=120)return command("cast",{spell:"fire-bolt",target:t.id});
    if(distance(a.pos,t.pos)<=a.attack.range)return command("attack",{target:t.id});
   }
-  if(c.economy.action&&c.economy.move>=5){
-   const candidates=[];for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){if(!dx&&!dy)continue;const p={x:a.pos.x+dx,y:a.pos.y+dy};if(!point(s,p)||blocked(s,p)||occupied(s,p,a.id))continue;if(dx&&dy&&(blocked(s,{x:p.x,y:a.pos.y})||blocked(s,{x:a.pos.x,y:p.y})))continue;const cost=s.map.difficult.some(w=>w.x===p.x&&w.y===p.y)?10:5;if(cost<=c.economy.move&&distance(p,t.pos)<distance(a.pos,t.pos))candidates.push(p)}
+  if(c.economy.action&&c.economy.move>=5&&speed(a)>0){
+   const candidates=[];for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){if(!dx&&!dy)continue;const p={x:a.pos.x+dx,y:a.pos.y+dy};if(!point(s,p)||blocked(s,p)||occupied(s,p,a.id))continue;if(dx&&dy&&(blocked(s,{x:p.x,y:a.pos.y})||blocked(s,{x:a.pos.x,y:p.y})))continue;const cost=stepCost(s,a,p);if(cost<=c.economy.move&&distance(p,t.pos)<distance(a.pos,t.pos))candidates.push(p)}
    candidates.sort((x,y)=>distance(x,t.pos)-distance(y,t.pos));if(candidates.length)return command("move",{path:[candidates[0]]});
   }
   return command("endTurn");

@@ -22,3 +22,5 @@ References:
 
 ## Runtime
 `engine.rulePolicy().defaultProfile()`, `validateProfile(profile)`, `select(profile,key)`. Change via rulesProfile transaction outside combat with explicit player approval. No actual option payload execution from save data. `characterDraft(input)` derives level-one scores, proficiency, HP, save proficiencies and background feat from standard array or point buy for 12 core classes, 9 SRD species and 4 SRD backgrounds. It deliberately does not create a playable character until species traits, proficiencies, equipment, feats and class features are implemented and validated. Draft transaction preserves the current PC. Old v0.1 saves without rules remain readable; initialize policy explicitly before changing it.
+
+Artificer is now available as a level-one draft from efoa, with five subclass identifiers and Intelligence casting metadata. Full active class features remain pending. See official published overview https://www.dndbeyond.com/posts/2106-whats-new-with-the-artificer-in-eberron-forge-of .
