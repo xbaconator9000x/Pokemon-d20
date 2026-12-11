@@ -26,3 +26,7 @@ Based on System Reference Document 5.2.1 (SRD 5.2.1), Wizards of the Coast LLC, 
 ## v0.2 — Sourcebook-aware rules and creation drafts
 
 See [sourcebook policy](docs/SOURCEBOOKS.md). Twenty-plus official sources indexed, revised-first compatibility, player-approved rules profile transactions, persistent source provenance, level-one character drafts for all 12 core classes using standard array/point buy, directional companion relationship history. These drafts are not yet playable legal builds. Commercial supplements are reference-only until individual mechanics are verified and coded. Older saves remain readable. Run npm test for the expanded regression suite.
+
+## v0.3 — Reaction windows and core actions
+
+Movement now pauses before leaving an enemy's melee reach for an opportunity-attack decision. Pending reactions survive saves; declining retains the reaction; attacking spends it until the actor's next turn. NPC proposals can resolve NPC reaction windows but never a player window. Added Dodge, Disengage and proficiency-aware saving throws. Still a simplified 5-ft grid with one attack profile per creature, no complete conditions/feat/spell reaction system, no automatic forced movement, and simplified line of sight. Node CLI remains to be independently smoke-tested.

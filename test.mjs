@@ -68,3 +68,25 @@ function sourceTests(engine){
  return {assertions:n,revision:s.revision};
 }
 console.log(JSON.stringify(sourceTests(engine)));
+
+function reactionTests(engine){
+ const e=engine(()=>0.5);let s=e.demo(),n=0;
+ const ok=(v,m)=>{if(!v)throw Error(m);n++};
+ function go(type,extra={}){const r=e.resolve(s,{type,id:"r-"+s.revision,expectedRevision:s.revision,...extra});s=r.state;return r.details}
+ function reject(type,extra={}){const before=JSON.stringify(s);let refused=false;try{go(type,extra)}catch{refused=true}ok(refused&&JSON.stringify(s)===before,"expected atomic rejection")}
+ s.actors.pc.pos={x:6,y:5};s.actors.pc.ac=10;go("start",{participants:["pc","raider"]});
+ go("move",{actor:"pc",path:[{x:5,y:5},{x:4,y:5}]});ok(s.combat.pending.reactors[0]==="raider"&&s.actors.pc.pos.x===6,"before movement");
+ reject("endTurn",{actor:"pc"});reject("opportunity",{actor:"pc",choice:"attack"});
+ s=JSON.parse(JSON.stringify(s));const p=e.propose(s,"raider");ok(p.type==="opportunity","NPC reaction proposal");
+ const d=go("opportunity",{actor:"raider",choice:"attack"});ok(d.attack.hit&&s.actors.pc.hp===8,"reaction damage");ok(s.actors.pc.pos.x===4&&s.combat.economy.move===15&&!s.combat.pending,"queued movement resumes");ok(!s.combat.reactions.raider,"reaction consumed");
+ go("endTurn",{actor:"pc"});ok(s.combat.reactions.raider,"reaction refresh at next turn");
+ go("move",{actor:"raider",path:[{x:6,y:5},{x:5,y:5}]});go("move",{actor:"raider",path:[{x:6,y:5}]});ok(s.combat.pending.reactors[0]==="pc","player reaction window");let blocked=false;try{e.propose(s,"pc")}catch{blocked=true}ok(blocked,"no automatic PC reaction");
+ go("opportunity",{actor:"pc",choice:"decline"});ok(s.combat.reactions.pc&&s.actors.raider.pos.x===6,"decline preserves reaction");
+ go("endTurn",{actor:"raider"});go("dodge",{actor:"pc"});ok(s.actors.pc.dodging,"dodge tracked");
+ const save=go("savingThrow",{actor:"pc",ability:"dex",dc:10,reason:"test hazard"});ok(save.mode===1&&save.dice.length===2,"dodge dex save advantage");
+ go("endTurn",{actor:"pc"});go("move",{actor:"raider",path:[{x:5,y:5}]});const attack=go("attack",{actor:"raider",target:"pc"});ok(attack.mode===-1&&attack.dice.length===2,"dodge attack disadvantage");
+ go("endTurn",{actor:"raider"});ok(!s.actors.pc.dodging,"dodge expires");
+ go("disengage",{actor:"pc"});go("move",{actor:"pc",path:[{x:3,y:5}]});ok(!s.combat.pending&&s.actors.pc.pos.x===3,"disengage prevents opportunity");
+ return {assertions:n,revision:s.revision};
+}
+console.log(JSON.stringify(reactionTests(engine)));
