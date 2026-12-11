@@ -1,0 +1,8 @@
+# Private campaign persistence
+
+Verified integration test: Google Docs connector, owner-only demo document, initial JSON insert with requiredRevisionId, readback and engine validation, start encounter transaction, atomic replacement with requiredRevisionId, rejection of stale revision, exact final JSON readback. No live campaign IDs or private data belong in this public repository.
+
+## Adapter protocol
+Create a private native Google Doc for each campaign; verify its permissions before writing. Store only a JSON state document. Keep its ID in private project instructions, not this repository. Retrieve document and revisionId on every turn. Extract body.content paragraph textRun content (or the first tab body if body is absent), join, trim only the outer whitespace, JSON.parse, engine.validate. Reject missing revision IDs. Resolve one or more actions in memory with unique IDs and expectedRevision. Commit as a single Docs batchUpdate with write_control.requiredRevisionId set to the revision retrieved. Replace the document body (startIndex 1, endIndex final paragraph endIndex minus 1), then insert serialized state at index 1. Read back, validate and compare the complete state. Render only after verification. On conflict reload and reconcile; never overwrite unconditionally or reroll already committed actions. Do not change sharing.
+
+This test established cross-tool persistence and stale-write rejection. Fresh-chat resume, long campaign scalability and backup/restore are still acceptance gates. The demo used a deterministic RNG for reproducibility, not live play. Use runtime randomness in actual play. Do not expose DM-only state in player-facing HUD. A player who opens their save can see all stored data; this is not an adversarial secrecy boundary.
