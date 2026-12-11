@@ -1,0 +1,4 @@
+*save*.json
+private/
+node_modules/
+*.tmp

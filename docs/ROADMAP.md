@@ -1,0 +1,11 @@
+# Roadmap and acceptance gates
+
+P0 (this revision): public engine, fictional demo, transaction log, CLI local save/load, DM protocol and initial assertions. No full campaign claim.
+
+P1: complete character creation for SRD classes/species/backgrounds, derived modifiers, proficiency and equipment; validate builds; implement full action economy, attack sequences, reactions, opportunity attacks, death timing, resistances, saving throws, condition durations and concentration. Add regression tests and deterministic scenario fixtures.
+
+P2: spell catalog and slots, class features, rests and recovery, inventory transactions, level-up, encounters, companion AI decision contract, world event scheduling and knowledge/relationship updates. No unsupported mechanics hidden behind generic mutation commands.
+
+P3: private campaign save integration (versioned compare-and-swap, backup/recovery, conflict handling), fresh-chat resume test, native rich HUD rendered from state, map and character creation, optional scene art. Test public projection for spoilers and privacy.
+
+P4: original playable adventure with town, dungeon, social encounter, combat, loot and level-up, save/reload mid-fight across fresh sessions, playtest. Measure mechanical discrepancies and fix before calling it production ready.

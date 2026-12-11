@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "revision": 0,
+  "clock": {
+    "day": 1,
+    "minute": 540
+  },
+  "location": "Briarwatch",
+  "scene": {
+    "present": [
+      "pc",
+      "mira",
+      "aldric",
+      "nyssa"
+    ],
+    "summary": "The party meets at the old tollhouse."
+  },
+  "map": {
+    "width": 12,
+    "height": 10,
+    "walls": [
+      {
+        "x": 5,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 4
+      }
+    ],
+    "difficult": [
+      {
+        "x": 4,
+        "y": 5
+      }
+    ]
+  },
+  "actors": {
+    "pc": {
+      "id": "pc",
+      "name": "Player",
+      "control": "player",
+      "level": 1,
+      "xp": 0,
+      "hp": 12,
+      "maxHp": 12,
+      "tempHp": 0,
+      "ac": 18,
+      "speed": 30,
+      "pos": {
+        "x": 2,
+        "y": 5
+      },
+      "ability": {
+        "str": 2,
+        "dex": 2,
+        "con": 2,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "proficiency": 2,
+      "attack": {
+        "name": "Sword",
+        "bonus": 4,
+        "dice": 1,
+        "sides": 8,
+        "mod": 2,
+        "range": 5,
+        "type": "slashing"
+      },
+      "hitDie": 10,
+      "hitDice": 1,
+      "slots": {},
+      "maxSlots": {},
+      "spells": [],
+      "inventory": [
+        {
+          "id": "healing-potion",
+          "qty": 2
+        }
+      ],
+      "gold": 0,
+      "conditions": [],
+      "concentration": null,
+      "death": {
+        "success": 0,
+        "failure": 0,
+        "dead": false,
+        "stable": false
+      },
+      "known": [],
+      "relationships": {},
+      "personality": null
+    },
+    "mira": {
+      "id": "mira",
+      "name": "Mira",
+      "control": "companion",
+      "level": 1,
+      "xp": 0,
+      "hp": 10,
+      "maxHp": 10,
+      "tempHp": 0,
+      "ac": 14,
+      "speed": 30,
+      "pos": {
+        "x": 2,
+        "y": 4
+      },
+      "ability": {
+        "str": 2,
+        "dex": 2,
+        "con": 2,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "proficiency": 2,
+      "attack": {
+        "name": "Sword",
+        "bonus": 4,
+        "dice": 1,
+        "sides": 8,
+        "mod": 2,
+        "range": 5,
+        "type": "slashing"
+      },
+      "hitDie": 8,
+      "hitDice": 1,
+      "slots": {},
+      "maxSlots": {},
+      "spells": [],
+      "inventory": [],
+      "gold": 0,
+      "conditions": [],
+      "concentration": null,
+      "death": {
+        "success": 0,
+        "failure": 0,
+        "dead": false,
+        "stable": false
+      },
+      "known": [],
+      "relationships": {},
+      "personality": "Pragmatic scout; dry humour; dislikes needless cruelty."
+    },
+    "aldric": {
+      "id": "aldric",
+      "name": "Aldric",
+      "control": "companion",
+      "level": 1,
+      "xp": 0,
+      "hp": 10,
+      "maxHp": 10,
+      "tempHp": 0,
+      "ac": 14,
+      "speed": 30,
+      "pos": {
+        "x": 2,
+        "y": 6
+      },
+      "ability": {
+        "str": 2,
+        "dex": 2,
+        "con": 2,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "proficiency": 2,
+      "attack": {
+        "name": "Sword",
+        "bonus": 4,
+        "dice": 1,
+        "sides": 8,
+        "mod": 2,
+        "range": 5,
+        "type": "slashing"
+      },
+      "hitDie": 8,
+      "hitDice": 1,
+      "slots": {
+        "1": 2
+      },
+      "maxSlots": {
+        "1": 2
+      },
+      "spells": [
+        "cure-wounds"
+      ],
+      "inventory": [],
+      "gold": 0,
+      "conditions": [],
+      "concentration": null,
+      "death": {
+        "success": 0,
+        "failure": 0,
+        "dead": false,
+        "stable": false
+      },
+      "known": [],
+      "relationships": {},
+      "personality": "Patient healer; protects the innocent."
+    },
+    "nyssa": {
+      "id": "nyssa",
+      "name": "Nyssa",
+      "control": "companion",
+      "level": 1,
+      "xp": 0,
+      "hp": 8,
+      "maxHp": 8,
+      "tempHp": 0,
+      "ac": 12,
+      "speed": 30,
+      "pos": {
+        "x": 1,
+        "y": 5
+      },
+      "ability": {
+        "str": 2,
+        "dex": 2,
+        "con": 2,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "proficiency": 2,
+      "attack": {
+        "name": "Sword",
+        "bonus": 4,
+        "dice": 1,
+        "sides": 8,
+        "mod": 2,
+        "range": 5,
+        "type": "slashing"
+      },
+      "hitDie": 6,
+      "hitDice": 1,
+      "slots": {
+        "1": 2
+      },
+      "maxSlots": {
+        "1": 2
+      },
+      "spells": [
+        "magic-missile"
+      ],
+      "inventory": [],
+      "gold": 0,
+      "conditions": [],
+      "concentration": null,
+      "death": {
+        "success": 0,
+        "failure": 0,
+        "dead": false,
+        "stable": false
+      },
+      "known": [],
+      "relationships": {},
+      "personality": "Curious scholar; guarded and ambitious."
+    },
+    "raider": {
+      "id": "raider",
+      "name": "Tollhouse raider",
+      "control": "enemy",
+      "level": 1,
+      "xp": 0,
+      "hp": 11,
+      "maxHp": 11,
+      "tempHp": 0,
+      "ac": 13,
+      "speed": 30,
+      "pos": {
+        "x": 7,
+        "y": 5
+      },
+      "ability": {
+        "str": 2,
+        "dex": 2,
+        "con": 2,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "proficiency": 2,
+      "attack": {
+        "name": "Club",
+        "bonus": 3,
+        "dice": 1,
+        "sides": 4,
+        "mod": 1,
+        "range": 5,
+        "type": "bludgeoning"
+      },
+      "hitDie": 8,
+      "hitDice": 1,
+      "slots": {},
+      "maxSlots": {},
+      "spells": [],
+      "inventory": [],
+      "gold": 0,
+      "conditions": [],
+      "concentration": null,
+      "death": {
+        "success": 0,
+        "failure": 0,
+        "dead": false,
+        "stable": false
+      },
+      "known": [],
+      "relationships": {},
+      "personality": null
+    }
+  },
+  "combat": null,
+  "quests": {
+    "tollhouse": {
+      "title": "Clear the old tollhouse",
+      "status": "active",
+      "progress": 0,
+      "target": 1
+    }
+  },
+  "world": {
+    "locations": {
+      "Briarwatch": {
+        "visited": true
+      },
+      "Tollhouse": {
+        "visited": false
+      }
+    },
+    "factions": {},
+    "scheduled": [],
+    "rumours": []
+  },
+  "events": []
+}
