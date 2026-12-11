@@ -22,3 +22,7 @@ Full 2024 character builder, full spell catalog and effect interactions, reactio
 
 ## Rules attribution
 Based on System Reference Document 5.2.1 (SRD 5.2.1), Wizards of the Coast LLC, https://www.dndbeyond.com/srd, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). This project adapts a subset of the mechanics and is not affiliated with Wizards of the Coast.
+
+## v0.2 — Sourcebook-aware rules and creation drafts
+
+See [sourcebook policy](docs/SOURCEBOOKS.md). Twenty-plus official sources indexed, revised-first compatibility, player-approved rules profile transactions, persistent source provenance, level-one character drafts for all 12 core classes using standard array/point buy, directional companion relationship history. These drafts are not yet playable legal builds. Commercial supplements are reference-only until individual mechanics are verified and coded. Older saves remain readable. Run npm test for the expanded regression suite.

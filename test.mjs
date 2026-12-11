@@ -36,3 +36,35 @@ function extraTests(engine){
  return {assertions:n,revision:s.revision};
 }
 console.log(JSON.stringify(extraTests(engine)));
+
+function sourceTests(engine){
+ const e=engine(()=>0.5),p=e.rulePolicy();let s=e.demo(),n=0;
+ const ok=(b,m)=>{if(!b)throw Error(m);n++};
+ const rejects=(fn,m)=>{let fail=false;try{fn()}catch{fail=true}ok(fail,m)};
+ ok(Object.keys(p.books).length>=20,"source catalog");
+ ok(p.select(s.rules,"class:artificer").required==="efoa","revised artificer priority");
+ let profile=p.defaultProfile();
+ profile.options.push({key:"class:artificer",name:"Artificer",source:"tce",version:"2020",locator:"class chapter",compatibility:"adapted-legacy",status:"manual-verified"});
+ ok(p.select(profile,"class:artificer").status==="reference-required","older artificer cannot replace new");
+ profile.options.push({key:"class:artificer",name:"Artificer",source:"efoa",version:"2025",locator:"class chapter",compatibility:"2024",status:"manual-verified"});
+ ok(p.select(profile,"class:artificer").option.source==="efoa","new version wins");
+ ok(p.select(profile,"class:artificer").status==="manual-only","no false implementation");
+ let bad=JSON.parse(JSON.stringify(profile));bad.options[1].status="implemented";rejects(()=>p.validateProfile(bad),"cannot self-declare supported");
+ bad=JSON.parse(JSON.stringify(profile));bad.enabled=bad.enabled.filter(x=>x!=="srd");rejects(()=>p.validateProfile(bad),"core required");
+ const input={name:"Test",class:"fighter",species:"human",background:"soldier",method:"standard",scores:{str:15,dex:14,con:13,int:8,wis:10,cha:12},boosts:{str:2,con:1}};
+ const draft=e.characterDraft(input);ok(draft.scores.str===17&&draft.mods.str===3&&draft.maxHp===12,"derived character scores");
+ ok(draft.originFeat==="Savage Attacker"&&!draft.readyForPlay,"draft not final");
+ rejects(()=>e.characterDraft({...input,boosts:{wis:2,str:1}}),"illegal background boost");
+ rejects(()=>e.characterDraft({...input,scores:{...input.scores,str:14}}),"invalid standard array");
+ rejects(()=>e.characterDraft({...input,method:"point-buy",scores:{str:15,dex:15,con:15,int:15,wis:15,cha:15}}),"overspend");
+ function go(type,extra){let r=e.resolve(s,{id:"source-"+s.revision,expectedRevision:s.revision,type,...extra});s=r.state}
+ rejects(()=>go("draftCharacter",{input}),"player approval required");
+ go("draftCharacter",{input,playerApproved:true});ok(s.characterDraft.name==="Test"&&s.actors.pc.name==="Player","draft preserves PC");
+ go("rulesProfile",{profile,playerApproved:true});ok(s.rules.options.length===2,"persistent sources");
+ go("relationship",{actor:"mira",target:"pc",delta:3,reason:"helped companion"});ok(s.actors.mira.relationships.pc.trust===3&&!s.actors.pc.relationships.mira,"relationship directional");
+ go("start",{participants:["pc","raider"]});rejects(()=>go("rulesProfile",{profile,playerApproved:true}),"no changes mid-combat");
+ ok(e.validate(JSON.parse(JSON.stringify(s))).revision===s.revision,"reload source state");
+ const legacy=e.demo();delete legacy.rules;ok(e.validate(legacy).revision===0,"old saves accepted");
+ return {assertions:n,revision:s.revision};
+}
+console.log(JSON.stringify(sourceTests(engine)));

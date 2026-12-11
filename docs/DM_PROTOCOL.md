@@ -21,3 +21,6 @@ Maintain identity, speech style, beliefs, goals, bonds, current resources, and o
 
 ## Rules
 SRD 5.2.1 is the default. Do not mix 2014 rules with 2024 rules without explicit house-rule agreement. Rules override narrative convenience. Failure is possible; dice and consequences are binding. Use original setting content or appropriately licensed material. Prototype limitations are listed in README and ROADMAP.
+
+## Sourcebook policy and character drafts
+Consult docs/SOURCEBOOKS.md and the campaign's rules profile before offering any option. Revised official rules take priority; legacy options require verified adaptation. Never equate an enabled source with implemented content. Reference-only options must be identified as such; no guessed paid-book mechanics. Draft creation requires explicit player choices and does not replace the PC until a future validated finalization transaction. Relationship changes are directional and recorded with reasons, not automatically mirrored.

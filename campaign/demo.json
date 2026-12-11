@@ -1,6 +1,26 @@
 {
   "schema": 1,
   "revision": 0,
+  "rules": {
+    "edition": "2024",
+    "enabled": [
+      "srd",
+      "phb24",
+      "dmg24",
+      "mm25",
+      "xge",
+      "tce",
+      "mpmm",
+      "ftd",
+      "bmt",
+      "bigby",
+      "frhof",
+      "efoa",
+      "au"
+    ],
+    "options": [],
+    "houseRules": []
+  },
   "clock": {
     "day": 1,
     "minute": 540

@@ -1,0 +1,24 @@
+# Sourcebook and compatibility policy
+
+The 2024 rules are authoritative; SRD 5.2.1 supplies redistributable base content. The engine now exposes a source registry (sourceCatalog()), a default campaign profile, validated source selection and versioned per-option provenance. **Catalogued is not implemented.** Official supplements are eligible for consideration, not mechanically enabled simply because their title is present. Paid books remain reference-only unless the relevant lawful source material is available for adjudication; do not copy commercial book text or full datasets into this public repository. Private option records contain source, edition/version, locator and review status, not full copyrighted prose. Verify access and the exact current rule before adjudication.
+
+## Priority catalogue
+
+Core: Player's Handbook 2024, Dungeon Master's Guide 2024, Monster Manual 2025, SRD 5.2.1.
+Broad supplements: Xanathar's, Tasha's, Monsters of the Multiverse, Fizban's, Bigby, Book of Many Things.
+Current revised supplements: Forgotten Realms: Heroes of Faerûn, Eberron: Forge of the Artificer, Ravenloft: The Horrors Within, Arcana Unleashed.
+Setting-dependent references: Forgotten Realms: Adventures in Faerûn, Eberron: Rising from the Last War, Van Richten's, Planescape, Dragonlance, Ravnica, Theros, Strixhaven. Enable setting-specific rules when appropriate, not globally by default.
+
+## Precedence and limitations
+Use the newest verified official version of each option, not a blanket ban on old books. Older unrevised options can be adapted to the revised core. Ignore old species ability increases; use background increases; adapt old backgrounds according to PHB chapter 2. Subclasses use revised class progression; verify any adaptations case by case. Never import optional class features, setting-specific feats, or house rules automatically. No UA or third-party rules by default. Known replacement mappings are deliberately limited to a small reviewed set (Artificer, Orc, Goliath, Champion and Evoker); catalogue order is not a comprehensive replacement table. Same-year versions require review. A missing current record blocks older explicitly superseded versions. Manual-verified means reference is available, not executable. Engine code changes and regression tests are required before a mechanic may be reported as automated.
+
+References:
+- https://www.dndbeyond.com/posts/1819-d-d-adventurers-league-update-for-the-2024-core (compatibility guidance, used as guidance not an obligation to follow organized-play rules)
+- https://www.dndbeyond.com/changelog/ (legacy and revised options)
+- https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character
+- https://www.dndbeyond.com/sources/dnd/br-2024/character-origins
+- https://www.dndbeyond.com/sources/dnd/au
+- https://www.dndbeyond.com/sources/dnd/rthw
+
+## Runtime
+`engine.rulePolicy().defaultProfile()`, `validateProfile(profile)`, `select(profile,key)`. Change via rulesProfile transaction outside combat with explicit player approval. No actual option payload execution from save data. `characterDraft(input)` derives level-one scores, proficiency, HP, save proficiencies and background feat from standard array or point buy for 12 core classes, 9 SRD species and 4 SRD backgrounds. It deliberately does not create a playable character until species traits, proficiencies, equipment, feats and class features are implemented and validated. Draft transaction preserves the current PC. Old v0.1 saves without rules remain readable; initialize policy explicitly before changing it.

@@ -1,5 +1,89 @@
 // Pure engine: inject RNG for tests; default Math.random for gameplay.
 export function engine(random=Math.random){
+ function sourceCatalog(){
+ return {
+  srd:{title:"System Reference Document 5.2.1",year:2025,kind:"core",access:"cc-by",scope:["core rules","classes","spells","monsters","items"],url:"https://www.dndbeyond.com/srd"},
+  phb24:{title:"Player's Handbook (2024)",year:2024,kind:"core",access:"reference",scope:["player options","spells","equipment"]},
+  dmg24:{title:"Dungeon Master's Guide (2024)",year:2024,kind:"core",access:"reference",scope:["DM rules","magic items","bastions","campaigns"]},
+  mm25:{title:"Monster Manual (2025)",year:2025,kind:"core",access:"reference",scope:["monsters","encounters"]},
+  xge:{title:"Xanathar's Guide to Everything",year:2017,kind:"legacy",access:"reference",scope:["subclasses","spells","downtime","tools"]},
+  tce:{title:"Tasha's Cauldron of Everything",year:2020,kind:"legacy",access:"reference",scope:["subclasses","artificer","feats","spells","patrons","sidekicks"]},
+  mpmm:{title:"Mordenkainen Presents: Monsters of the Multiverse",year:2022,kind:"legacy",access:"reference",scope:["species","monsters"]},
+  ftd:{title:"Fizban's Treasury of Dragons",year:2021,kind:"legacy",access:"reference",scope:["dragons","subclasses","spells","items"]},
+  vrgr:{title:"Van Richten's Guide to Ravenloft",year:2021,kind:"setting",access:"reference",scope:["horror","lineages","dark gifts"]},
+  eberron:{title:"Eberron: Rising from the Last War",year:2019,kind:"setting",access:"reference",scope:["artificer","species","patrons","setting"]},
+  bmt:{title:"The Book of Many Things",year:2023,kind:"legacy",access:"reference",scope:["feats","items","encounters"]},
+  planescape:{title:"Planescape: Adventures in the Multiverse",year:2023,kind:"setting",access:"reference",scope:["backgrounds","feats","planes","monsters"]},
+  dragonlance:{title:"Dragonlance: Shadow of the Dragon Queen",year:2022,kind:"setting",access:"reference",scope:["backgrounds","feats","setting"]},
+  bigby:{title:"Bigby Presents: Glory of the Giants",year:2023,kind:"legacy",access:"reference",scope:["subclasses","feats","giants","items"]},
+  ggr:{title:"Guildmasters' Guide to Ravnica",year:2018,kind:"setting",access:"reference",scope:["species","guilds","backgrounds"]},
+  theros:{title:"Mythic Odysseys of Theros",year:2020,kind:"setting",access:"reference",scope:["species","piety","monsters"]},
+  strixhaven:{title:"Strixhaven: A Curriculum of Chaos",year:2021,kind:"setting",access:"reference",scope:["backgrounds","feats","spells"]},
+  frhof:{title:"Forgotten Realms: Heroes of Faerûn",year:2025,kind:"revised",access:"reference",scope:["subclasses","backgrounds","feats","spells"]},
+  frad:{title:"Forgotten Realms: Adventures in Faerûn",year:2025,kind:"setting",access:"reference",scope:["setting","adventures","DM resources"]},
+  efoa:{title:"Eberron: Forge of the Artificer",year:2025,kind:"revised",access:"reference",scope:["artificer","subclasses","species","setting"]},
+  rthw:{title:"Ravenloft: The Horrors Within",year:2026,kind:"revised",access:"reference",scope:["subclasses","species","dark gifts","horror","monsters"],url:"https://www.dndbeyond.com/sources/dnd/rthw"},
+  au:{title:"Arcana Unleashed",year:2026,kind:"revised",access:"reference",scope:["subclasses","spells","feats","backgrounds","factions","patrons","items"],url:"https://www.dndbeyond.com/sources/dnd/au"}
+ };
+}
+ function rulePolicy(){
+ const books=sourceCatalog();
+ const defaults=["srd","phb24","dmg24","mm25","xge","tce","mpmm","ftd","bmt","bigby","frhof","efoa","au"];
+ const core=["srd","phb24","dmg24","mm25"];
+ const requiredLatest={"class:artificer":"efoa","species:goliath":"phb24","species:orc":"phb24","subclass:fighter:champion":"phb24","subclass:wizard:evoker":"phb24"};
+ const kinds=["class","subclass","species","background","feat","spell","monster","item","rule"];
+ const defaultProfile=()=>({edition:"2024",enabled:[...defaults],options:[],houseRules:[]});
+ function assert(ok,msg){if(!ok)throw Error(msg)}
+ function validateProfile(p){
+  assert(p&&p.edition==="2024"&&Array.isArray(p.enabled)&&Array.isArray(p.options)&&Array.isArray(p.houseRules),"invalid rules profile");
+  assert(new Set(p.enabled).size===p.enabled.length&&p.enabled.every(k=>Object.hasOwn(books,k))&&core.every(k=>p.enabled.includes(k)),"invalid enabled sources");
+  const ids=new Set();
+  for(const o of p.options){
+   assert(o&&typeof o.key==="string"&&kinds.includes(o.key.split(":")[0])&&/^[a-z][a-z0-9:-]*$/.test(o.key)&&typeof o.name==="string"&&o.name.trim()&&Object.hasOwn(books,o.source)&&typeof o.version==="string"&&o.version.trim(),"invalid option");
+   assert(["reference","manual-verified","implemented"].includes(o.status)&&typeof o.locator==="string"&&o.locator.trim(),"option needs provenance");
+   assert(o.status!=="implemented","supplement implementation requires reviewed engine code, not save metadata");
+   assert(o.compatibility==="2024"||o.compatibility==="adapted-legacy"||o.compatibility==="unreviewed","invalid compatibility");
+   const id=o.key+"@"+o.source+"@"+o.version;assert(!ids.has(id),"duplicate option version");ids.add(id);
+  }
+  for(const h of p.houseRules)assert(h&&typeof h.id==="string"&&h.id.trim()&&typeof h.text==="string"&&h.text.trim(),"invalid house rule");
+  return p;
+ }
+ function select(p,key){
+  validateProfile(p);
+  const versions=p.options.filter(o=>o.key===key&&p.enabled.includes(o.source));
+  const required=requiredLatest[key];
+  if(required&&!p.enabled.includes(required))return {status:"unavailable",reason:"revised source not enabled",required};
+  if(required&&!versions.some(o=>o.source===required))return {status:"reference-required",required,reason:"revised option must be verified"};
+  const ranked=versions.filter(o=>!required||o.source===required).sort((a,b)=>books[b.source].year-books[a.source].year);
+  if(!ranked.length)return {status:"reference-required",reason:"option not registered"};
+  const newest=ranked[0];if(ranked.length>1&&books[ranked[1].source].year===books[newest.source].year)return {status:"review-required",reason:"same-year versions need explicit resolution"};
+  if(newest.compatibility==="unreviewed"||newest.status==="reference")return {status:"review-required",option:newest};
+  return {status:"manual-only",option:newest};
+ }
+ return {books,core,defaultProfile,validateProfile,select};
+}
+ function characterDraft(input){
+ const abilities=["str","dex","con","int","wis","cha"];
+ const classes={barbarian:[12,["str","con"]],bard:[8,["dex","cha"]],cleric:[8,["wis","cha"]],druid:[8,["int","wis"]],fighter:[10,["str","con"]],monk:[8,["str","dex"]],paladin:[10,["wis","cha"]],ranger:[10,["str","dex"]],rogue:[8,["dex","int"]],sorcerer:[6,["con","cha"]],warlock:[8,["wis","cha"]],wizard:[6,["int","wis"]]};
+ const backgrounds={acolyte:{abilities:["int","wis","cha"],feat:"Magic Initiate (Cleric)",skills:["insight","religion"]},criminal:{abilities:["dex","con","int"],feat:"Alert",skills:["sleight-of-hand","stealth"]},sage:{abilities:["con","int","wis"],feat:"Magic Initiate (Wizard)",skills:["arcana","history"]},soldier:{abilities:["str","dex","con"],feat:"Savage Attacker",skills:["athletics","intimidation"]}};
+ const species=["dragonborn","dwarf","elf","gnome","goliath","halfling","human","orc","tiefling"];
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+ check(input&&typeof input.name==="string"&&input.name.trim().length>0&&input.name.length<=100,"name required");
+ check(Object.hasOwn(classes,input.class),"unsupported class draft; verify supplemental options first");
+ check(Object.hasOwn(backgrounds,input.background)&&species.includes(input.species),"unsupported origin draft");
+ check(input.scores&&Object.keys(input.scores).length===6&&abilities.every(k=>Number.isInteger(input.scores[k])&&input.scores[k]>=8&&input.scores[k]<=15),"invalid base scores");
+ const values=abilities.map(k=>input.scores[k]);
+ if(input.method==="standard")check(values.slice().sort((a,b)=>a-b).join(",")==="8,10,12,13,14,15","invalid standard array");
+ else if(input.method==="point-buy"){const cost=[0,1,2,3,4,5,7,9];check(values.reduce((n,v)=>n+cost[v-8],0)===27,"point buy must spend 27 points")}
+ else check(false,"only standard array and point buy supported");
+ const bg=backgrounds[input.background],boosts=input.boosts;
+ check(boosts&&Object.keys(boosts).every(k=>bg.abilities.includes(k))&&Object.values(boosts).every(x=>Number.isInteger(x)&&x>=1&&x<=2)&&Object.values(boosts).reduce((n,x)=>n+x,0)===3,"invalid background boosts");
+ const scores=Object.fromEntries(abilities.map(k=>[k,input.scores[k]+(boosts[k]??0)]));
+ const mods=Object.fromEntries(abilities.map(k=>[k,Math.floor((scores[k]-10)/2)]));
+ const [hitDie,saveProficiencies]=classes[input.class];
+ return {status:"draft",name:input.name,class:input.class,species:input.species,background:input.background,level:1,baseScores:{...input.scores},scores,mods,hitDie,maxHp:Math.max(1,hitDie+mods.con),proficiency:2,saveProficiencies,backgroundSkills:bg.skills,originFeat:bg.feat,source:"srd",pending:["species traits and choices","class features and choices","skills and languages","equipment and proficiencies","origin feat choices and mechanics","spell choices if applicable","engine support validation"],readyForPlay:false};
+}
+ const policy=rulePolicy();
  const copy=x=>JSON.parse(JSON.stringify(x));
  const fail=m=>{throw Error(m)};
  const check=(b,m)=>{if(!b)fail(m)};
@@ -13,7 +97,7 @@ export function engine(random=Math.random){
  const occupied=(s,p,id)=>Object.values(s.actors).some(a=>a.id!==id&&a.hp>0&&a.pos.x===p.x&&a.pos.y===p.y);
  const point=(s,p)=>p&&int(p.x,0,s.map.width-1)&&int(p.y,0,s.map.height-1);
  function validate(s){
-  check(s.schema===1&&int(s.revision,0,Number.MAX_SAFE_INTEGER),"invalid schema/revision");
+  check(s.schema===1&&int(s.revision,0,Number.MAX_SAFE_INTEGER),"invalid schema/revision");if(s.rules)policy.validateProfile(s.rules);if(s.characterDraft)check(s.characterDraft.status==="draft"&&s.characterDraft.readyForPlay===false,"invalid character draft");
   check(s.map&&int(s.map.width,1,200)&&int(s.map.height,1,200)&&Array.isArray(s.map.walls)&&Array.isArray(s.map.difficult),"invalid map");
   check(Object.values(s.actors).filter(a=>a.control==="player").length===1,"exactly one player");
   for(const [id,a] of Object.entries(s.actors)){
@@ -37,7 +121,7 @@ export function engine(random=Math.random){
   return {id,name,control,level:1,xp:0,hp:12,maxHp:12,tempHp:0,ac:14,speed:30,pos:{x,y},ability:{str:2,dex:2,con:2,int:0,wis:0,cha:0},proficiency:2,attack:{name:"Sword",bonus:4,dice:1,sides:8,mod:2,range:5,type:"slashing"},hitDie:8,hitDice:1,slots:{},maxSlots:{},spells:[],inventory:[],gold:0,conditions:[],concentration:null,death:{success:0,failure:0,dead:false,stable:false},known:[],relationships:{},personality:null,...over};
  }
  function demo(){
-  return validate({schema:1,revision:0,clock:{day:1,minute:540},location:"Briarwatch",scene:{present:["pc","mira","aldric","nyssa"],summary:"The party meets at the old tollhouse."},map:{width:12,height:10,walls:[{x:5,y:3},{x:5,y:4}],difficult:[{x:4,y:5}]},actors:{
+  return validate({schema:1,revision:0,rules:policy.defaultProfile(),clock:{day:1,minute:540},location:"Briarwatch",scene:{present:["pc","mira","aldric","nyssa"],summary:"The party meets at the old tollhouse."},map:{width:12,height:10,walls:[{x:5,y:3},{x:5,y:4}],difficult:[{x:4,y:5}]},actors:{
    pc:actor("pc","Player","player",2,5,{hp:12,maxHp:12,ac:18,hitDie:10,inventory:[{id:"healing-potion",qty:2}]}),
    mira:actor("mira","Mira","companion",2,4,{hp:10,maxHp:10,personality:"Pragmatic scout; dry humour; dislikes needless cruelty."}),
    aldric:actor("aldric","Aldric","companion",2,6,{hp:10,maxHp:10,personality:"Patient healer; protects the innocent.",slots:{1:2},maxSlots:{1:2},spells:["cure-wounds","healing-word","bless"],spellAbility:"wis",ability:{str:1,dex:0,con:2,int:0,wis:3,cha:1}}),
@@ -100,6 +184,17 @@ export function engine(random=Math.random){
    case "shortRest":{check(!c&&a.hp>0&&int(cmd.dice,0,a.hitDice),"invalid short rest");const dice=cmd.dice?roll(cmd.dice,a.hitDie):[];a.hitDice-=cmd.dice;heal(a,sum(dice.map(d=>Math.max(0,d+a.ability.con))));details.dice=dice;break}
    case "longRest":{check(!c&&a.hp>0&&cmd.dmApproved===true,"long rest requires DM eligibility");heal(a,a.maxHp);a.hitDice=a.level;a.slots=copy(a.maxSlots);a.concentration=null;break}
    case "travel":{check(!c&&typeof cmd.location==="string"&&int(cmd.minutes,1,10080),"invalid travel");s.location=cmd.location;const minutes=s.clock.minute+cmd.minutes;s.clock.day+=Math.floor(minutes/1440);s.clock.minute=minutes%1440;s.world.locations[cmd.location]={...(s.world.locations[cmd.location]||{}),visited:true};break}
+   case "rulesProfile":{
+    check(!c,"source policy cannot change during combat");check(cmd.playerApproved===true,"source policy needs player approval");const p=copy(cmd.profile);policy.validateProfile(p);s.rules=p;details.enabled=p.enabled;break
+   }
+   case "draftCharacter":{
+    check(!c&&cmd.playerApproved===true,"draft requires explicit player choices outside combat");s.characterDraft=characterDraft(cmd.input);details.draft=s.characterDraft;break
+   }
+   case "relationship":{
+    check(a&&s.actors[cmd.target]&&cmd.target!==a.id&&typeof cmd.reason==="string"&&cmd.reason.trim()&&int(cmd.delta,-5,5),"invalid relationship");
+    const old=a.relationships[cmd.target]??{trust:0,history:[]};check(typeof old.trust==="number"&&Array.isArray(old.history),"invalid prior relationship");
+    const trust=Math.min(100,Math.max(-100,old.trust+cmd.delta));a.relationships[cmd.target]={trust,history:[...old.history,{revision:s.revision+1,delta:trust-old.trust,reason:cmd.reason}]};details.trust=trust;break
+   }
    case "journal":{check(typeof cmd.summary==="string"&&Array.isArray(cmd.present)&&cmd.present.every(id=>s.actors[id]),"invalid scene");s.scene={summary:cmd.summary,present:cmd.present};break}
    case "knowledge":{check(a&&typeof cmd.fact==="string"&&typeof cmd.source==="string","knowledge needs source");a.known.push({fact:cmd.fact,source:cmd.source,revision:s.revision+1});break}
    case "quest":{const q=s.quests[cmd.quest];check(q&&int(cmd.progress,0,q.target)&&["active","completed","failed"].includes(cmd.status),"invalid quest update");q.progress=cmd.progress;q.status=cmd.status;break}
@@ -129,5 +224,5 @@ export function engine(random=Math.random){
   }
   return command("endTurn");
  }
- return {demo,validate,resolve,hud,roll,d20,distance,propose};
+ return {demo,validate,resolve,hud,roll,d20,distance,propose,sourceCatalog,rulePolicy,characterDraft};
 }
