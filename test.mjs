@@ -21,3 +21,18 @@ function tests(engine){
  return {assertions:n,revision:s.revision};
 }
 console.log(JSON.stringify(tests(engine)));
+
+function extraTests(engine){
+ const e=engine(()=>0.5);let s=e.demo(),n=0;function ok(v,m){if(!v)throw Error(m);n++}
+ function go(type,extra={}){let r=e.resolve(s,{id:"x"+s.revision,expectedRevision:s.revision,type,...extra});s=r.state;return r.details}
+ go("start",{participants:["pc","mira","aldric","nyssa","raider"]});
+ while(s.combat.order[s.combat.index]!=="nyssa")go("endTurn",{actor:s.combat.order[s.combat.index]});
+ const hits=go("cast",{actor:"nyssa",spell:"magic-missile",targets:["raider","raider","raider"]});ok(hits.hits[0].damage===12&&s.actors.raider.hp===0,"missile damage");ok(s.actors.nyssa.slots[1]===1,"slot");
+ go("endCombat");s.actors.pc.hp=1;go("start",{participants:["aldric","pc"]});
+ while(s.combat.order[s.combat.index]!=="aldric")go("endTurn",{actor:s.combat.order[s.combat.index]});
+ const p=e.propose(s,"aldric");ok(p.spell==="healing-word","AI heal decision");const rr=e.resolve(s,p);s=rr.state;ok(s.actors.pc.hp===10&&s.actors.aldric.slots[1]===1,"heal");
+ let refused=false;try{go("cast",{actor:"aldric",spell:"bless",targets:["aldric","pc"]})}catch{refused=true}ok(refused,"one slot per turn");
+ go("endTurn",{actor:"aldric"});go("endTurn",{actor:"pc"});go("cast",{actor:"aldric",spell:"bless",targets:["aldric","pc"]});ok(s.actors.aldric.concentration.spell==="bless","concentration tracking");
+ return {assertions:n,revision:s.revision};
+}
+console.log(JSON.stringify(extraTests(engine)));

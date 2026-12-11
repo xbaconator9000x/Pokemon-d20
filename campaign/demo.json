@@ -161,12 +161,12 @@
         "y": 6
       },
       "ability": {
-        "str": 2,
-        "dex": 2,
+        "str": 1,
+        "dex": 0,
         "con": 2,
         "int": 0,
-        "wis": 0,
-        "cha": 0
+        "wis": 3,
+        "cha": 1
       },
       "proficiency": 2,
       "attack": {
@@ -187,7 +187,9 @@
         "1": 2
       },
       "spells": [
-        "cure-wounds"
+        "cure-wounds",
+        "healing-word",
+        "bless"
       ],
       "inventory": [],
       "gold": 0,
@@ -201,7 +203,8 @@
       },
       "known": [],
       "relationships": {},
-      "personality": "Patient healer; protects the innocent."
+      "personality": "Patient healer; protects the innocent.",
+      "spellAbility": "wis"
     },
     "nyssa": {
       "id": "nyssa",
@@ -219,11 +222,11 @@
         "y": 5
       },
       "ability": {
-        "str": 2,
+        "str": -1,
         "dex": 2,
         "con": 2,
-        "int": 0,
-        "wis": 0,
+        "int": 3,
+        "wis": 1,
         "cha": 0
       },
       "proficiency": 2,
@@ -245,7 +248,8 @@
         "1": 2
       },
       "spells": [
-        "magic-missile"
+        "magic-missile",
+        "fire-bolt"
       ],
       "inventory": [],
       "gold": 0,
@@ -259,7 +263,8 @@
       },
       "known": [],
       "relationships": {},
-      "personality": "Curious scholar; guarded and ambitious."
+      "personality": "Curious scholar; guarded and ambitious.",
+      "spellAbility": "int"
     },
     "raider": {
       "id": "raider",
