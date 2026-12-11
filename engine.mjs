@@ -83,6 +83,17 @@ export function engine(random=Math.random){
  const [hitDie,saveProficiencies]=classes[input.class];
  return {status:"draft",name:input.name,class:input.class,species:input.species,background:input.background,level:1,baseScores:{...input.scores},scores,mods,hitDie,maxHp:Math.max(1,hitDie+mods.con),proficiency:2,saveProficiencies,backgroundSkills:bg.skills,originFeat:bg.feat,source:input.class==="artificer"?"efoa":"srd",...(input.class==="artificer"?{spellAbility:"int",subclassOptions:["alchemist","armorer","artillerist","battle-smith","cartographer"],subclassLevel:3}:{}),pending:["species traits and choices","class features and choices","skills and languages","equipment and proficiencies","origin feat choices and mechanics","spell choices if applicable","engine support validation"],readyForPlay:false};
 }
+ function starterBuild(input,choices){
+ const d=characterDraft(input);
+ if(d.class!=="fighter"||d.species!=="human"||d.background!=="soldier")throw Error("starter finalization supports Human Soldier Fighter only");
+ const allowed=["acrobatics","animal-handling","history","insight","persuasion","perception","survival"],all=["acrobatics","animal-handling","arcana","athletics","deception","history","insight","intimidation","investigation","medicine","nature","perception","performance","persuasion","religion","sleight-of-hand","stealth","survival"];
+ if(!choices||!Array.isArray(choices.classSkills)||choices.classSkills.length!==2||new Set(choices.classSkills).size!==2||!choices.classSkills.every(k=>allowed.includes(k))||!all.includes(choices.humanSkill)||[...choices.classSkills,...d.backgroundSkills].includes(choices.humanSkill))throw Error("choose distinct skill proficiencies");
+ if(!["small","medium"].includes(choices.size)||choices.style!=="defense"||choices.humanFeat!=="tough"||choices.equipment!=="sword-and-board")throw Error("unsupported starter choices");
+ if(!Array.isArray(choices.languages)||choices.languages.length!==2||new Set(choices.languages).size!==2||!choices.languages.every(x=>["draconic","dwarvish","elvish","giant","gnomish","goblin","halfling","orc","common-sign-language"].includes(x)))throw Error("choose two standard languages other than Common");
+ if(!["dice-set","dragonchess-set","playing-card-set","three-dragon-ante-set"].includes(choices.gamingSet))throw Error("choose gaming set proficiency");
+ if(d.scores.str<13)throw Error("starter armor requires Strength 13 to avoid speed penalty");
+ return {name:d.name,class:"fighter",species:"human",background:"soldier",level:1,scores:d.scores,ability:d.mods,proficiency:2,maxHp:d.maxHp+2,hp:d.maxHp+2,ac:19,speed:30,size:choices.size,hitDie:10,hitDice:1,saveProficiencies:d.saveProficiencies,skills:[...d.backgroundSkills,...choices.classSkills,choices.humanSkill],languages:["common",...choices.languages],toolProficiencies:[choices.gamingSet],feats:["savage-attacker","tough","defense"],heroicInspiration:false,masteries:["longsword","greatsword","mace"],resources:{secondWind:{current:2,max:2}},attack:{id:"longsword",name:"Longsword",bonus:d.mods.str+2,dice:1,sides:8,mod:d.mods.str,range:5,type:"slashing",melee:true,mastery:"sap"},equipment:{armor:"chain-mail",shield:true,weapon:"longsword"},inventory:[{id:"chain-mail",qty:1},{id:"shield",qty:1},{id:"longsword",qty:1},{id:"greatsword",qty:1},{id:"mace",qty:1},{id:"explorers-pack",qty:1},{id:choices.gamingSet,qty:1}],gold:205-75-10-15-50-5-10-(choices.gamingSet==="dragonchess-set"?1:choices.gamingSet==="three-dragon-ante-set"?1:0),status:"starter-supported",manualFeatures:["Heroic Inspiration reroll and transfer","Savage Attacker optional reroll","equipment pack contents and encumbrance","changing weapon and armor outside current supported loadout"]};
+ }
  const policy=rulePolicy();
  const copy=x=>JSON.parse(JSON.stringify(x));
  const fail=m=>{throw Error(m)};
@@ -145,7 +156,7 @@ export function engine(random=Math.random){
  function harm(s,a,n,critical=false){const was=a.concentration;damage(a,n,critical);if(n>0&&was&&a.concentration){const dc=Math.min(30,Math.max(10,Math.floor(n/2))),die=d20().value,extra=bless(s,a.id),total=die+a.ability.con+extra+(a.saveProficiencies?.includes("con")?a.proficiency:0);if(total<dc)a.concentration=null;return {dc,die,extra,total,maintained:!!a.concentration}}return null}
  function mitigate(a,n,type){if(a.immunities?.includes(type))return 0;if(a.resistances?.includes(type))n=Math.floor(n/2);if(a.vulnerabilities?.includes(type))n*=2;return n}
  function heal(a,n){check(int(n,0,100000)&&!a.death.dead,"invalid healing");a.hp=Math.min(a.maxHp,a.hp+n);if(a.hp)a.death={success:0,failure:0,dead:false,stable:false}}
- function resetTurn(s){const c=s.combat,a=entity(s,c.order[c.index]);c.economy={action:true,bonus:true,move:speed(a),slotSpent:false};c.reactions[a.id]=true;a.dodging=false;
+ function resetTurn(s){const c=s.combat,a=entity(s,c.order[c.index]);if(a.sapUntil&&c.round>=a.sapUntil.round&&a.id===a.sapUntil.actor)delete a.sapUntil;for(const t of Object.values(s.actors))if(t.sapUntil?.actor===a.id&&c.round>=t.sapUntil.round)delete t.sapUntil;c.economy={action:true,bonus:true,move:speed(a),slotSpent:false};c.reactions[a.id]=true;a.dodging=false;
   let result=null;if(a.hp===0&&!a.death.dead&&!a.death.stable){const r=d20().value;result=r;if(r===20)heal(a,1);else if(r<10){a.death.failure=Math.min(3,a.death.failure+(r===1?2:1));if(a.death.failure===3)a.death.dead=true}else{a.death.success++;if(a.death.success===3){a.death.stable=true;a.death.success=0;a.death.failure=0}}}
   for(const p of Object.values(s.actors)){if(p.concentration&&c.round>=p.concentration.expiresRound&&a.id===p.id)p.concentration=null}
   return result;
@@ -166,9 +177,9 @@ export function engine(random=Math.random){
  function attackMode(s,a,t,mode,ranged=false){const close=ranged&&Object.values(s.actors).some(p=>hostile(a,p)&&capable(p)&&distance(a.pos,p.pos)<=5&&sight(s,p.pos,a.pos));return modeWith(mode,has(t,"blinded","restrained","stunned","paralyzed","unconscious")||(has(t,"prone")&&distance(a.pos,t.pos)<=5),has(a,"blinded","poisoned","prone","restrained")||(has(t,"prone")&&distance(a.pos,t.pos)>5)||(dodgeActive(t)&&sight(s,t.pos,a.pos))||close)}
  function weaponAttack(s,a,t,cmd){
   check(t.id!==a.id&&t.hp>0&&distance(a.pos,t.pos)<=a.attack.range&&sight(s,a.pos,t.pos),"target invalid/out of range");
-  check([0,2,5].includes(cmd.cover??0),"invalid cover");const mode=attackMode(s,a,t,cmd.mode??0,a.attack.range>10&&!a.attack.melee);
+  check([0,2,5].includes(cmd.cover??0),"invalid cover");const mode=attackMode(s,a,t,modeWith(cmd.mode??0,false,!!a.sapUntil),a.attack.range>10&&!a.attack.melee);delete a.sapUntil;
   const r=d20(mode),blessBonus=bless(s,a.id),total=r.value+a.attack.bonus+blessBonus,hit=r.value===20||(r.value!==1&&total>=t.ac+(cmd.cover??0));const critical=hit&&(r.value===20||(distance(a.pos,t.pos)<=5&&has(t,"paralyzed","unconscious")));let dealt=0,raw=0,dice=[],concentration=null;
-  if(hit){dice=roll(a.attack.dice*(critical?2:1),a.attack.sides);raw=Math.max(0,sum(dice)+a.attack.mod);dealt=mitigate(t,raw,a.attack.type);concentration=harm(s,t,dealt,critical)}
+  if(hit){dice=roll(a.attack.dice*(critical?2:1),a.attack.sides);raw=Math.max(0,sum(dice)+a.attack.mod);dealt=mitigate(t,raw,a.attack.type);concentration=harm(s,t,dealt,critical);if(a.attack.mastery==="sap"&&t.hp>0&&s.combat)t.sapUntil={actor:a.id,round:s.combat.round+1}} 
   return {...r,mode,total,blessBonus,hit,critical,damageDice:dice,rawDamage:raw,damage:dealt,concentration,targetHp:t.hp};
  }
  function stepCost(s,a,p,from=a.pos){check(point(s,p)&&distance(from,p)===5&&!blocked(s,p)&&!occupied(s,p,a.id),"illegal movement");if(p.x!==from.x&&p.y!==from.y)check(!blocked(s,{x:p.x,y:from.y})&&!blocked(s,{x:from.x,y:p.y}),"blocked corner");return 5+(s.map.difficult.some(w=>w.x===p.x&&w.y===p.y)?5:0)+(has(a,"prone")?5:0)}
@@ -228,11 +239,12 @@ export function engine(random=Math.random){
    case "check":{check(a&&a.hp>0&&Object.hasOwn(a.ability,cmd.ability)&&int(cmd.dc,1,40)&&[0,1,2].includes(cmd.proficiency??0),"invalid check");const r=d20(modeWith(cmd.mode??0,false,has(a,"poisoned"))),total=r.value+a.ability[cmd.ability]+a.proficiency*(cmd.proficiency??0);Object.assign(details,{...r,total,success:total>=cmd.dc});break}
    case "potion":{check(a&&a.hp>0,"invalid actor");if(c){active(s,a.id);spend(c,"bonus")}const p=a.inventory.find(i=>i.id==="healing-potion"&&i.qty>0);check(p,"no potion");p.qty--;const dice=roll(2,4);heal(a,sum(dice)+2);Object.assign(details,{dice,hp:a.hp});break}
    case "shortRest":{check(!c&&a.hp>0&&int(cmd.dice,0,a.hitDice),"invalid short rest");const dice=cmd.dice?roll(cmd.dice,a.hitDie):[];a.hitDice-=cmd.dice;heal(a,sum(dice.map(d=>Math.max(0,d+a.ability.con))));if(a.resources?.secondWind)a.resources.secondWind.current=Math.min(a.resources.secondWind.max,a.resources.secondWind.current+1);details.dice=dice;break}
-   case "longRest":{check(!c&&a.hp>0&&cmd.dmApproved===true,"long rest requires DM eligibility");heal(a,a.maxHp);a.hitDice=a.level;a.slots=copy(a.maxSlots);a.concentration=null;if(a.resources?.secondWind)a.resources.secondWind.current=a.resources.secondWind.max;break}
+   case "longRest":{check(!c&&a.hp>0&&cmd.dmApproved===true,"long rest requires DM eligibility");heal(a,a.maxHp);a.hitDice=a.level;a.slots=copy(a.maxSlots);a.concentration=null;if(a.resources?.secondWind)a.resources.secondWind.current=a.resources.secondWind.max;if(a.species==="human")a.heroicInspiration=true;break}
    case "travel":{check(!c&&typeof cmd.location==="string"&&int(cmd.minutes,1,10080),"invalid travel");s.location=cmd.location;const minutes=s.clock.minute+cmd.minutes;s.clock.day+=Math.floor(minutes/1440);s.clock.minute=minutes%1440;s.world.locations[cmd.location]={...(s.world.locations[cmd.location]||{}),visited:true};break}
    case "rulesProfile":{
     check(!c,"source policy cannot change during combat");check(cmd.playerApproved===true,"source policy needs player approval");const p=copy(cmd.profile);policy.validateProfile(p);s.rules=p;details.enabled=p.enabled;break
    }
+   case "finalizeStarter":{check(!c&&cmd.playerApproved===true&&s.characterDraft&&cmd.input,"finalization requires player-approved draft");const d=characterDraft(cmd.input);check(JSON.stringify(d)===JSON.stringify(s.characterDraft),"input differs from saved draft");const b=starterBuild(cmd.input,cmd.choices);const pc=Object.values(s.actors).find(x=>x.control==="player");check(!pc.characterFinalized&&pc.xp===0&&pc.level===1,"cannot replace an established character");Object.assign(pc,b,{characterFinalized:true});s.characterDraft=null;details.character=pc.name;details.manualFeatures=b.manualFeatures;break}
    case "draftCharacter":{
     check(!c&&cmd.playerApproved===true,"draft requires explicit player choices outside combat");check(cmd.input?.class!=="artificer"||(s.rules??policy.defaultProfile()).enabled.includes("efoa"),"Artificer source disabled");s.characterDraft=characterDraft(cmd.input);details.draft=s.characterDraft;break
    }
@@ -271,5 +283,5 @@ export function engine(random=Math.random){
   }
   return command("endTurn");
  }
- return {demo,validate,resolve,hud,roll,d20,distance,propose,sourceCatalog,rulePolicy,characterDraft};
+ return {demo,validate,resolve,hud,roll,d20,distance,propose,sourceCatalog,rulePolicy,characterDraft,starterBuild};
 }

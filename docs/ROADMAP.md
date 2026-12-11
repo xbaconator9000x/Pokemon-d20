@@ -20,3 +20,5 @@ Player requirement: Artificer is the thirteenth playable base class, not an opti
 Campaign is for private personal play. Public engine repository must not contain personal campaign saves or wholesale commercial sourcebook text; private campaign can use lawfully accessible published rules. Do not artificially restrict private gameplay to SRD options.
 
 P1 progress: Artificer is available in the draft builder (source-gated, subclass metadata); typed damage defenses, basic conditions, stand, Second Wind and item transfer implemented. Complete legal builds and Artificer active features remain required. Verify reference details against final books before implementing. Condition duration automation, unconscious target attacks, spell-specific triggers and full class features remain gaps.
+
+P4 partial gate: restricted Human Soldier Fighter starter finalization and deterministic combat-to-reward-to-reload scenario pass. Full legal character builder and all class mechanics (especially Artificer) remain mandatory. No fresh-conversation live campaign test yet.

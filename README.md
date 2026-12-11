@@ -33,3 +33,7 @@ Movement now pauses before leaving an enemy's melee reach for an opportunity-att
 
 ## v0.4
 Artificer draft (2025 source, five subclass choices, Intelligence casting metadata); nine supported condition labels with partial automatic effects; typed damage resistance/immunity/vulnerability; standing from prone; Fighter Second Wind and rest recovery; approved loot grants and party transfers; companion secret knowledge removed from HUD. Conditions are DM-adjudicated and manually removed until a source-specific duration system is implemented. No full playable character finalization yet. Artificer features beyond draft remain unimplemented. See roadmap.
+
+## v0.5 — Restricted starter character vertical slice
+
+A player-approved Human Soldier Fighter draft can now be finalized into an engine actor, choosing skills, languages and size within the supported loadout (Defense, Tough, sword and shield). Implements derived AC/HP, Second Wind and Longsword Sap; a regression scenario runs creation → combat → victory → XP/loot → rest → serialize/reload. This is a constrained starter, not full RAW finalization: Savage Attacker and Heroic Inspiration reroll choice handling, alternate weapons/masteries, encumbrance, pack contents and complete gear economy are still manual or pending. Artificer remains a draft only.

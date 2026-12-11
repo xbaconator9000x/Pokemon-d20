@@ -112,3 +112,18 @@ function mechanicsTests(engine){
  return {assertions:n,revision:s.revision};
 }
 console.log(JSON.stringify(mechanicsTests(engine)));
+
+function starterTests(engine){
+ const e=engine(()=>0.5);let s=e.demo(),n=0;const ok=(b,m)=>{if(!b)throw Error(m);n++};
+ const input={name:"Rowan",class:"fighter",species:"human",background:"soldier",method:"standard",scores:{str:15,dex:14,con:13,int:8,wis:10,cha:12},boosts:{str:2,con:1}};
+ const choices={classSkills:["perception","survival"],humanSkill:"medicine",size:"medium",style:"defense",humanFeat:"tough",equipment:"sword-and-board",languages:["dwarvish","elvish"],gamingSet:"dice-set"};
+ function go(type,extra={}){const r=e.resolve(s,{type,id:"starter-"+s.revision,expectedRevision:s.revision,...extra});s=r.state;return r.details}
+ go("draftCharacter",{input,playerApproved:true});go("finalizeStarter",{input,choices,playerApproved:true});ok(s.actors.pc.characterFinalized&&s.actors.pc.hp===14&&s.actors.pc.ac===19&&s.actors.pc.attack.bonus===5,"finalization");
+ ok(s.actors.pc.skills.length===5&&s.characterDraft===null,"skills and draft consumed");
+ s.actors.raider.pos={x:3,y:5};go("start",{participants:["pc","raider"]});const hit=go("attack",{actor:"pc",target:"raider"});ok(hit.hit&&s.actors.raider.sapUntil.actor==="pc","sap applied");
+ s=JSON.parse(JSON.stringify(s));go("endTurn",{actor:"pc"});const reply=go("attack",{actor:"raider",target:"pc"});ok(reply.mode===-1&&!s.actors.raider.sapUntil,"sap consumed");
+ go("endTurn",{actor:"raider"});go("attack",{actor:"pc",target:"raider"});ok(s.actors.raider.hp===0,"enemy killed");go("endCombat");go("quest",{quest:"tollhouse",progress:1,status:"completed"});go("reward",{actor:"pc",xp:50,gold:8,reason:"tollhouse victory"});go("grantItem",{actor:"pc",item:"healing-potion",qty:1,reason:"recovered loot",dmApproved:true});go("shortRest",{actor:"pc",dice:0});
+ const loaded=e.validate(JSON.parse(JSON.stringify(s)));ok(loaded.quests.tollhouse.status==="completed"&&loaded.actors.pc.xp===50&&loaded.actors.pc.gold===s.actors.pc.gold,"campaign progression");
+ ok(JSON.stringify(e.hud(loaded))===JSON.stringify(e.hud(s)),"HUD resume");return {assertions:n,revision:s.revision};
+}
+console.log(JSON.stringify(starterTests(engine)));
