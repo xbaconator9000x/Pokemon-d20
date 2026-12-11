@@ -37,3 +37,5 @@ Artificer draft (2025 source, five subclass choices, Intelligence casting metada
 ## v0.5 — Restricted starter character vertical slice
 
 A player-approved Human Soldier Fighter draft can now be finalized into an engine actor, choosing skills, languages and size within the supported loadout (Defense, Tough, sword and shield). Implements derived AC/HP, Second Wind and Longsword Sap; a regression scenario runs creation → combat → victory → XP/loot → rest → serialize/reload. This is a constrained starter, not full RAW finalization: Savage Attacker and Heroic Inspiration reroll choice handling, alternate weapons/masteries, encumbrance, pack contents and complete gear economy are still manual or pending. Artificer remains a draft only.
+
+CI workflow runs regression tests and the standalone CLI smoke test on pushes; CI status must be checked before claiming a pass. Additional regression fixes: attack advantage/disadvantage cancellation with Sap and unconscious targets. Starter coin accounting remains simplified.

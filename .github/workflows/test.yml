@@ -1,0 +1,24 @@
+name: Engine regression
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - name: CLI smoke test
+        run: |
+          set -eu
+          SAVE=$(mktemp -u)
+          node cli.mjs new "$SAVE"
+          node cli.mjs validate "$SAVE"
+          node cli.mjs apply "$SAVE" '{"id":"ci-start","expectedRevision":0,"type":"start","participants":["pc","mira","aldric","nyssa","raider"]}'
+          node cli.mjs validate "$SAVE"
+          node cli.mjs hud "$SAVE"
+          node demo.mjs
+          rm -f "$SAVE"

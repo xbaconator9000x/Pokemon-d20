@@ -127,3 +127,13 @@ function starterTests(engine){
  ok(JSON.stringify(e.hud(loaded))===JSON.stringify(e.hud(s)),"HUD resume");return {assertions:n,revision:s.revision};
 }
 console.log(JSON.stringify(starterTests(engine)));
+
+function edgeTests(engine){
+ const e=engine(()=>0.5);let s=e.demo(),n=0;const ok=(b,m)=>{if(!b)throw Error(m);n++};function go(type,extra={}){const r=e.resolve(s,{type,id:"edge-"+s.revision,expectedRevision:s.revision,...extra});s=r.state;return r.details}
+ s.actors.pc.pos={x:6,y:5};s.actors.pc.ac=10;s.actors.pc.attack.mastery="sap";s.actors.raider.hp=100;s.actors.raider.maxHp=100;
+ go("start",{participants:["pc","raider"]});go("attack",{actor:"pc",target:"raider"});go("endTurn",{actor:"pc"});
+ go("condition",{actor:"raider",condition:"poisoned",change:"apply",reason:"test",dmApproved:true});const hit=go("attack",{actor:"raider",target:"pc",mode:1});ok(hit.mode===0&&hit.dice.length===1,"advantage and multiple disadvantage cancel");
+ go("endTurn",{actor:"raider"});go("endCombat",{dmReason:"reset test"});s.actors.pc.hp=0;s.actors.pc.death.success=1;s.actors.raider.conditions=[];go("start",{participants:["raider","mira"]});while(s.combat.order[s.combat.index]!=="raider")go("endTurn",{actor:s.combat.order[s.combat.index]});const out=go("attack",{actor:"raider",target:"pc"});ok(out.critical&&s.actors.pc.death.failure===2&&s.actors.pc.death.success===1,"unconscious target critical and death saves retained");
+ return {assertions:n,revision:s.revision};
+}
+console.log(JSON.stringify(edgeTests(engine)));

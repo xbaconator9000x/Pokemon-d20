@@ -103,7 +103,7 @@ export function engine(random=Math.random){
  const roll=(n,s)=>{check(int(n,1,100)&&int(s,2,100),"invalid dice");return Array.from({length:n},()=>1+Math.floor(random()*s))};
  const sum=a=>a.reduce((x,y)=>x+y,0);
  const d20=(mode=0)=>{check([-1,0,1].includes(mode),"invalid roll mode");const dice=roll(mode?2:1,20);return {dice,value:mode===1?Math.max(...dice):mode===-1?Math.min(...dice):dice[0]}};
- const entity=(s,id)=>s.actors[id]||fail("unknown actor "+id);
+ const entity=(s,id)=>Object.hasOwn(s.actors,id)?s.actors[id]:fail("unknown actor "+id);
  const blocked=(s,p)=>s.map.walls.some(w=>w.x===p.x&&w.y===p.y);
  const occupied=(s,p,id)=>Object.values(s.actors).some(a=>a.id!==id&&a.hp>0&&a.pos.x===p.x&&a.pos.y===p.y);
  const point=(s,p)=>p&&int(p.x,0,s.map.width-1)&&int(p.y,0,s.map.height-1);
@@ -174,10 +174,10 @@ export function engine(random=Math.random){
  function speed(a){return has(a,"restrained","stunned","paralyzed","unconscious")?0:a.speed}
  function modeWith(mode,adv,dis){check([-1,0,1].includes(mode),"invalid roll mode");adv=adv||mode===1;dis=dis||mode===-1;return adv===dis?0:adv?1:-1}
  function dodgeActive(a){return !!a.dodging&&capable(a)&&speed(a)>0}
- function attackMode(s,a,t,mode,ranged=false){const close=ranged&&Object.values(s.actors).some(p=>hostile(a,p)&&capable(p)&&distance(a.pos,p.pos)<=5&&sight(s,p.pos,a.pos));return modeWith(mode,has(t,"blinded","restrained","stunned","paralyzed","unconscious")||(has(t,"prone")&&distance(a.pos,t.pos)<=5),has(a,"blinded","poisoned","prone","restrained")||(has(t,"prone")&&distance(a.pos,t.pos)>5)||(dodgeActive(t)&&sight(s,t.pos,a.pos))||close)}
+ function attackMode(s,a,t,mode,ranged=false,extraDis=false){const close=ranged&&Object.values(s.actors).some(p=>hostile(a,p)&&capable(p)&&distance(a.pos,p.pos)<=5&&sight(s,p.pos,a.pos));return modeWith(mode,has(t,"blinded","restrained","stunned","paralyzed","unconscious")||(has(t,"prone")&&distance(a.pos,t.pos)<=5),extraDis||has(a,"blinded","poisoned","prone","restrained")||(has(t,"prone")&&distance(a.pos,t.pos)>5)||(dodgeActive(t)&&sight(s,t.pos,a.pos))||close)}
  function weaponAttack(s,a,t,cmd){
-  check(t.id!==a.id&&t.hp>0&&distance(a.pos,t.pos)<=a.attack.range&&sight(s,a.pos,t.pos),"target invalid/out of range");
-  check([0,2,5].includes(cmd.cover??0),"invalid cover");const mode=attackMode(s,a,t,modeWith(cmd.mode??0,false,!!a.sapUntil),a.attack.range>10&&!a.attack.melee);delete a.sapUntil;
+  check(t.id!==a.id&&!t.death.dead&&distance(a.pos,t.pos)<=a.attack.range&&sight(s,a.pos,t.pos),"target invalid/out of range");
+  check([0,2,5].includes(cmd.cover??0),"invalid cover");const mode=attackMode(s,a,t,cmd.mode??0,a.attack.range>10&&!a.attack.melee,!!a.sapUntil);delete a.sapUntil;
   const r=d20(mode),blessBonus=bless(s,a.id),total=r.value+a.attack.bonus+blessBonus,hit=r.value===20||(r.value!==1&&total>=t.ac+(cmd.cover??0));const critical=hit&&(r.value===20||(distance(a.pos,t.pos)<=5&&has(t,"paralyzed","unconscious")));let dealt=0,raw=0,dice=[],concentration=null;
   if(hit){dice=roll(a.attack.dice*(critical?2:1),a.attack.sides);raw=Math.max(0,sum(dice)+a.attack.mod);dealt=mitigate(t,raw,a.attack.type);concentration=harm(s,t,dealt,critical);if(a.attack.mastery==="sap"&&t.hp>0&&s.combat)t.sapUntil={actor:a.id,round:s.combat.round+1}} 
   return {...r,mode,total,blessBonus,hit,critical,damageDice:dice,rawDamage:raw,damage:dealt,concentration,targetHp:t.hp};
@@ -228,7 +228,7 @@ export function engine(random=Math.random){
     for(const t of ts)check(!t.death.dead&&distance(a.pos,t.pos)<=reach&&sight(s,a.pos,t.pos),"target invalid/out of range");
     spend(c,spell==="healing-word"?"bonus":"action");if(!cantrip){a.slots[level]--;c.economy.slotSpent=true}details.spell=spell;details.level=level;
     if(spell==="cure-wounds"||spell==="healing-word"){check(ts.length===1,"one target");const dice=roll(2*level,spell==="cure-wounds"?8:4),t=ts[0];heal(t,Math.max(0,sum(dice)+mod));Object.assign(details,{dice,target:t.id,hp:t.hp})}
-    if(spell==="fire-bolt"){check(ts.length===1&&ts[0].hp>0,"one living target");const t=ts[0],r=d20(attackMode(s,a,t,cmd.mode??0,true)),extra=bless(s,a.id),total=r.value+a.proficiency+mod+extra,hit=r.value===20||(r.value!==1&&total>=t.ac+(cmd.cover??0));check([0,2,5].includes(cmd.cover??0),"invalid cover");const dice=hit?roll((1+[5,11,17].filter(x=>a.level>=x).length)*(r.value===20?2:1),10):[];const raw=sum(dice),n=mitigate(t,raw,"fire");Object.assign(details,{...r,extra,total,hit,dice,rawDamage:raw,damage:n,concentration:hit?harm(s,t,n,r.value===20):null,targetHp:t.hp})}
+    if(spell==="fire-bolt"){check(ts.length===1&&!ts[0].death.dead,"one living target");const t=ts[0],r=d20(attackMode(s,a,t,cmd.mode??0,true)),extra=bless(s,a.id),total=r.value+a.proficiency+mod+extra,hit=r.value===20||(r.value!==1&&total>=t.ac+(cmd.cover??0));check([0,2,5].includes(cmd.cover??0),"invalid cover");const critical=hit&&(r.value===20||(distance(a.pos,t.pos)<=5&&has(t,"paralyzed","unconscious")));const dice=hit?roll((1+[5,11,17].filter(x=>a.level>=x).length)*(critical?2:1),10):[];const raw=sum(dice),n=mitigate(t,raw,"fire");Object.assign(details,{...r,extra,total,hit,critical,dice,rawDamage:raw,damage:n,concentration:hit?harm(s,t,n,critical):null,targetHp:t.hp})}
     if(spell==="magic-missile"){check(ids.length===level+2,"assign every dart");const die=roll(1,4)[0],group={};for(const t of ts)group[t.id]=(group[t.id]??0)+die+1;details.die=die;details.hits=Object.entries(group).map(([id,n])=>{const t=entity(s,id),dealt=mitigate(t,n,"force");return {id,rawDamage:n,damage:dealt,concentration:harm(s,t,dealt),hp:t.hp}})}
     if(spell==="bless"){check(new Set(ids).size===ids.length&&ids.length<=level+2,"invalid bless targets");a.concentration={spell,targets:ids,expiresRound:c.round+10};details.targets=ids}
     break
