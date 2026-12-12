@@ -28,3 +28,5 @@ P2/P3 progress: configurable campaign creation, progression policies, deduplicat
 P3 progress: deterministic SVG map rendering, mapped example, enemy spawn validation and movement cell discovery. Still required: richer encounter object mechanics, automated vision, vertical maps and fresh-chat native HUD rendering test.
 
 Tactical geometry implemented: pathfinding, terrain height, connector movement, automatic cover and vision on explicitly configured maps, optional high-ground rules. Remaining: drag UI, multi-layer floors, flight/jump/falling, dynamic objects, creature cover and lighting.
+
+Interactive browser demo added with pointer input, confirmed engine path movement, NPC turns and local persistence. Need independent browser/touch QA, deployment/native chat bridge, full vertical mechanics and dynamic objects.

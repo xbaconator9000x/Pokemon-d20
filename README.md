@@ -51,3 +51,6 @@ The SVG source is formatted one element per line for readable source views. Use 
 
 ## v0.8 — Tactical geometry
 Opt-in map elevation/obstacles/connectors/visionRadius layers, 3D grid distance, ray-sampled cover and independent sight/effect blocking, stairs and ladders, pathfinding and moveTo/exploreTo transactions, optional BG3-inspired ±2 ranged modifiers at 10 ft difference, automatic geometric vision on configured maps. Old maps retain their original behavior. Elevation is one walkable surface per cell, not stacked floors; falling, flying, jumping, destruction, full lighting and spell area geometry are not yet implemented. Cover is a sampled approximation; creature cover and fine-grained physical shapes remain pending.
+
+## v0.9 — Interactive tactical demo
+Run `python -m http.server 8000` in the repository root and open `http://localhost:8000/web/` in a browser. Drag or tap a destination, confirm the path through the real engine, end turns, resolve attacks/reactions and save/load locally. The demo uses pointer events for touch/mouse and no external JS dependency. It is not connected to the private cloud campaign. Native chat drag integration is still pending. See assets/watchtower-map.svg for a deterministic geometry example. Browser interaction is implemented but requires independent browser testing.

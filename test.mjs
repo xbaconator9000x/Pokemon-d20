@@ -192,3 +192,13 @@ function tacticalTests(engine){
  ok(e.hud(s).map.elevation.length===3,"elevation projection");ok(e.validate(JSON.parse(JSON.stringify(s))).revision===s.revision,"save restore");return {assertions:n,revision:s.revision}
 }
 console.log(JSON.stringify(tacticalTests(engine)));
+
+function visionTests(engine){
+ const e=engine(()=>.5);let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
+ const m={id:"wall",name:"Wall test",kind:"battlefield",width:7,height:5,scaleFeet:5,walls:[{x:3,y:0},{x:3,y:1},{x:3,y:2},{x:3,y:3},{x:3,y:4}],difficult:[],terrain:[],features:[],discovered:[],links:[],visionRadius:30,elevation:[],obstacles:[]};
+ let s=e.newCampaign({id:"vision-test",title:"Vision",premise:"Test",maps:[m],startMap:"wall",player:{name:"PC",pos:{x:1,y:2}},companions:[]});
+ const view=e.hud(s).map;ok(view.visible.some(p=>p.x===3&&p.y===2),"near wall face visible");ok(!view.visible.some(p=>p.x===4&&p.y===2),"behind wall hidden");ok(!view.discovered.some(p=>p.x===4&&p.y===2),"hidden geometry not discovered");ok(e.renderMap(view).includes("Wall test"),"rendered vision");
+ const demo=e.demo();ok(e.hud(demo).map.tokens.some(t=>t.id==="pc"),"legacy token projection");
+ return {assertions:n,revision:s.revision}
+}
+console.log(JSON.stringify(visionTests(engine)));

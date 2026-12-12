@@ -35,3 +35,5 @@ Read docs/CAMPAIGN_CONFIG.md and the current config on every resume. A fresh cam
 Render a map on new location, meaningful movement, combat exchange or user request. World/region maps can be shown through mapProjection by ID. Use the exact projected data (not a newly imagined layout); engine.renderMap can produce SVG, or reproduce the same positions as native chat UI. Never use generated artwork as authoritative collision geometry. Keep repeated maps compact and render only changed layers when practical.
 
 For geometry-enabled maps, use planPath for destination previews, moveTo to commit combat movement, exploreTo outside combat. Never bypass queued opportunity reactions. Consult coverBetween and distance3 for targeting; physical cover cannot be overridden downward by a manual bonus. The optional heightRule is player-configurable. Do not imply that flight, falling, jumping or destructible terrain are supported yet.
+
+The standalone browser demo is local only. Do not claim that dragging a token inside native ChatGPT updates the authoritative private save until the bridge has been implemented and verified.
