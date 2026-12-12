@@ -49,3 +49,5 @@ Character imports: use ddbReview for raw user-provided DDB JSON; obtain reviewed
 Owned companions are player-directed, not autonomous NPCs. Ask the player for owned pet actions and reactions; never use propose for them. Register with explicit current HP/hit dice/repair uses and approved ownership; use petTransfer/Attune/Upgrade for reviewed eligibility and actual rest/upgrade conditions. Steel Defender's sequential phase is a documented approximation of its owner's turn. Keep item effects manual until implemented.
 
 Use focusCompanion to interleave player-owned actors in new shared turns. Do not end an actor until the player is finished with that actor's actions/movement; ending closes its phase until next round. Persist the group and pending reactions. No autonomous choices for player-owned creatures.
+
+Battle Smith can spend one attack via commandRend, then focus the pet for Rend. If a normal attack opens a deflect pending reaction, ask owner whether to use it, then resolve deflectAttack with choice deflect/decline and playerApproved. Never choose for them. Spell and opportunity attacks still require manual Deflect Attack adjudication.

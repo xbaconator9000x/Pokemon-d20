@@ -96,3 +96,5 @@ Owned companion sheet: `/web/pets.html` loads private campaign JSON and displays
 
 ### Shared owner/companion turn
 New combats create a shared turn group for each owner and owned companions. `focusCompanion` with player approval switches between available actors without resetting action, movement, bonus or reaction budgets. Ending an actor's phase closes that actor; the next initiative entry starts only once the group finishes. Existing saves with older sequential combat remain supported. Deflect Attack and attack substitution remain separate work.
+
+Battle Smith level 5: normal weapon Attack action allows two attacks; commandRend trades one for the defender's Rend (not Repair), preserving the owner's bonus action. Deflect Attack opens a saved pre-roll player decision on eligible ordinary attack actions, spending the pet's reaction only on acceptance. Opportunity and spell attack interrupts are not yet wired, and the implementation currently filters hostile attackers. See tests for scope.
