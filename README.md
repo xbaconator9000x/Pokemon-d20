@@ -116,3 +116,11 @@ Expanded compatibility index: all 1,059 independently selectable SRD catalogue r
 Import UI displays source-review findings and allows explicit opt-in sources or separate acknowledgement of unresolved references. Tagged transfers preserve provenance and source-profile changes reject disabling sources of tagged owned items/actors. Browser verification pending.
 
 Source access manifest: 44 requested/previously requested titles, 10 publisher indexes verified, selected heading references and explicit missing-content status. `source-locator.mjs` formats section-based citations without claiming access. Commercial prose and private adventure trees are not bundled.
+
+## Private entity resolution
+
+[The local inventory lookup](docs/SOURCEBOOKS.md#resolve-a-private-entity-inventory)
+distinguishes exact source records, unresolved or ambiguous references, SRD
+heading leads, and matches to the engine's open reference catalogue. It does not
+auto-select editions or enable mechanics. Keep the inventory and adventure
+data private; no commercial corpus is bundled.

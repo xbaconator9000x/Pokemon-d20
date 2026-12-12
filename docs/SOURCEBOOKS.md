@@ -38,7 +38,35 @@ Critical Role: `egtw` official setting, `cotn` official adventure, `tcsr` publis
 `rulePolicy().compatibility(profile,key,source)` separates rules eligibility from source availability and automation. Unrevised enabled older options are eligible by default pending exact replacement/source review; approved third-party options remain explicitly third-party. The replacement index covers the 12 core classes, 48 PHB subclasses, 10 species, 16 backgrounds, selected renamed and common spells, and existing revised Artificer mappings. Aliases resolve known renamed subclasses and spells. Official records take precedence over unrelated third-party entries with the same key; do not infer supersession from a matching label alone. SRD equivalents are allowed as revised references. This is not a comprehensive monster/spell/item/feat replacement index. `legacyOrigin` handles reviewed legacy background ASI choices and retained or verified Origin feat, ignoring species ASIs. `legacySubclassLevels` gives earliest unlock level only; exact revised class feature schedule and overlapping features need review. Existing character saves are not automatically rewritten. The resolver is advisory for DM/source selection, not a universal enforcement layer on every character or encounter command. Source: official PHB update, D&D Beyond changelog, Creating a Character sidebar and campaign conversion article; see data/compatibility/replacements.json.
 
 ### Expanded catalogue compatibility
-The engine index links all 1,059 non-summon catalogue records (two embedded summon records are not independently selectable). Official SRD conversion guide pp. 11–15 supplies renames and recommended substitutes. A same-name revised SRD record is a candidate, not proof of identical identity, especially for third-party material. Suggested substitute creatures are not automatic replacements. Explicit source references can be checked in character import, encounter spawn, loot grant and supported spell cast. Existing untagged saves and custom encounter/loot definitions remain compatible. Character imports with unresolved source names require separate manualSourceApproved acknowledgement; this does not authorize explicitly disabled or superseded source references. No automatic feature execution. The full commercial source corpus is not accessible or indexed; no claim of exhaustive official coverage.
+The engine index links all 1,059 non-summon catalogue records (two embedded summon records are not independently selectable). Official SRD conversion guide pp. 11–15 supplies renames and recommended substitutes. A same-name revised SRD record is a candidate, not proof of identical identity, especially for third-party material. Suggested substitute creatures are not automatic replacements. Explicit source references can be checked in character import, encounter spawn, loot grant and supported spell cast. Existing untagged saves and custom encounter/loot definitions remain compatible. Character imports with unresolved source names require separate manualSourceApproved acknowledgement; this does not authorize explicitly disabled or superseded source references. No automatic feature execution. The built-in engine does not bundle or index the full commercial source corpus; no claim of exhaustive official coverage.
 
 ## Source access and heading citations
 `data/sources/access-manifest.json` tracks the requested 43 books/adventures plus Wildemount. The supplied 5etools indexes exposed only their JavaScript-rendered shells to the reader. Ten publisher-hosted contents pages were independently inspected; only selected public heading locators are recorded, not complete chapter trees or commercial rule text. The actual Oozekin and harvesting sections could not be retrieved (inaccessible / marketplace redirect). Use `sourceLocator(manifest,id,headings,{dm})` to format citations by source title and exact section path, not page number. A verified heading never certifies its rule content; inspect the actual authorized source before a ruling. Keep adventure section paths, private source files, and chapter graphs outside public GitHub; do not put spoiler-bearing paths in player HUD. Pending sources remain pending rather than inferred from titles. Source access review is independent of rule eligibility and engine automation.
+
+## Resolve a private entity inventory
+
+Use Python 3.12+ with the inventory ZIP or database on your own machine. The
+optional official SRD PDF heading index is also read locally. No web requests,
+sourcebook extraction, or changes to a campaign save are made.
+
+```sh
+python tools/resolve_entity_inventory.py ~/private/DungeonMaster-Entity-Inventory.zip \
+  --srd ~/private/DungeonMaster-SRD-Index.zip --lookup item "Potion of Healing" --source XDMG
+```
+
+Without `--lookup`, the command returns aggregate reference counts. Use
+`--dm` only for private audits: it includes adventure-linked records and can
+show exact file pointers in lookup results. Without it, adventure input folders
+and their companion datasets are excluded, and no section locations are printed.
+Neither mode emits rule text. Keep input databases and output containing private
+locators out of GitHub. This is a local CLI filter, not authentication.
+
+An exact structured record means the named source has a matching key in the
+private inventory. An explicit source with no record is never silently replaced.
+A source-less reference may be ambiguous or have a single candidate that still
+requires review. The output separately lists exact-name, category-scoped matches
+to the engine's shipped open SRD catalogue and exact SRD section heading leads
+when a heading index is provided. Those candidates are not assertions that
+editions are interchangeable. Check `rulePolicy().compatibility()` separately
+and consult the source before adjudicating; finding a record does not make
+its mechanics executable.
