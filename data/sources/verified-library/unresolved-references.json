@@ -1,0 +1,84 @@
+{
+  "source": "srd521",
+  "method": "Quoted see-heading mentions; candidates matched by normalised bookmark title, using nearest bookmark on physical page (not precise section attribution). Unquoted references were not fully audited.",
+  "embeddedLinksDetected": 0,
+  "detectedCases": {
+    "one-heading-candidate": 65,
+    "not-matched-to-bookmark": 4
+  },
+  "unresolved": [
+    {
+      "nearSection": "srd521:classes/druid",
+      "mentionedHeading": "Known Forms",
+      "candidates": [],
+      "status": "not-matched-to-bookmark"
+    },
+    {
+      "nearSection": "srd521:equipment/adventuring-gear",
+      "mentionedHeading": "Malnutrition",
+      "candidates": [],
+      "status": "not-matched-to-bookmark"
+    },
+    {
+      "nearSection": "srd521:gameplay-toolbox/creating-a-background",
+      "mentionedHeading": "Vehicles.",
+      "candidates": [],
+      "status": "not-matched-to-bookmark"
+    },
+    {
+      "nearSection": "srd521:magic-items/sentient-magic-items",
+      "mentionedHeading": "Conflict",
+      "candidates": [],
+      "status": "not-matched-to-bookmark"
+    }
+  ],
+  "otherSources": {
+    "status": "not-auditable-without-substantive-source",
+    "ids": [
+      "phb24",
+      "dmg24",
+      "mm25",
+      "xge",
+      "tce",
+      "mpmm",
+      "ftd",
+      "bigby",
+      "bmt",
+      "efoa",
+      "frhof",
+      "vrgr",
+      "eberron",
+      "planescape",
+      "ggr",
+      "theros",
+      "rthw",
+      "frad",
+      "au",
+      "egtw",
+      "cos",
+      "bgdia",
+      "cotn",
+      "wdh",
+      "wdmm",
+      "toa",
+      "idrotf",
+      "oota",
+      "twbtw",
+      "lmop",
+      "pabtso",
+      "skt",
+      "gos",
+      "tftyp",
+      "cm",
+      "jttrc",
+      "kftgv",
+      "dragonlance",
+      "strixhaven",
+      "hgtmh1",
+      "hgtmh2",
+      "gsb1",
+      "gsb2",
+      "tcsr"
+    ]
+  }
+}

@@ -1,0 +1,5876 @@
+{
+  "source": "srd521",
+  "method": "complete embedded PDF outline as supplied by publisher",
+  "chapterIndexCompleteness": "publisher-bookmarks-complete; unbookmarked headings not asserted",
+  "nodes": [
+    {
+      "id": "srd521:system-reference-document-5-2-1",
+      "heading": "System Reference Document 5.2.1",
+      "depth": 1,
+      "path": [
+        "System Reference Document 5.2.1"
+      ],
+      "parent": null
+    },
+    {
+      "id": "srd521:playing-the-game",
+      "heading": "Playing the Game",
+      "depth": 2,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game"
+      ],
+      "parent": "srd521:system-reference-document-5-2-1"
+    },
+    {
+      "id": "srd521:playing-the-game/rhythm-of-play",
+      "heading": "Rhythm of Play",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Rhythm of Play"
+      ],
+      "parent": "srd521:playing-the-game"
+    },
+    {
+      "id": "srd521:playing-the-game/the-six-abilities",
+      "heading": "The Six Abilities",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "The Six Abilities"
+      ],
+      "parent": "srd521:playing-the-game"
+    },
+    {
+      "id": "srd521:playing-the-game/d20-tests",
+      "heading": "D20 Tests",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "D20 Tests"
+      ],
+      "parent": "srd521:playing-the-game"
+    },
+    {
+      "id": "srd521:playing-the-game/d20-tests/ability-checks",
+      "heading": "Ability Checks",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "D20 Tests",
+        "Ability Checks"
+      ],
+      "parent": "srd521:playing-the-game/d20-tests"
+    },
+    {
+      "id": "srd521:playing-the-game/d20-tests/saving-throws",
+      "heading": "Saving Throws",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "D20 Tests",
+        "Saving Throws"
+      ],
+      "parent": "srd521:playing-the-game/d20-tests"
+    },
+    {
+      "id": "srd521:playing-the-game/d20-tests/attack-rolls",
+      "heading": "Attack Rolls",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "D20 Tests",
+        "Attack Rolls"
+      ],
+      "parent": "srd521:playing-the-game/d20-tests"
+    },
+    {
+      "id": "srd521:playing-the-game/d20-tests/advantage-disadvantage",
+      "heading": "Advantage/Disadvantage",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "D20 Tests",
+        "Advantage/Disadvantage"
+      ],
+      "parent": "srd521:playing-the-game/d20-tests"
+    },
+    {
+      "id": "srd521:playing-the-game/proficiency",
+      "heading": "Proficiency",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Proficiency"
+      ],
+      "parent": "srd521:playing-the-game"
+    },
+    {
+      "id": "srd521:playing-the-game/actions",
+      "heading": "Actions",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Actions"
+      ],
+      "parent": "srd521:playing-the-game"
+    },
+    {
+      "id": "srd521:playing-the-game/actions/bonus-actions",
+      "heading": "Bonus Actions",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Actions",
+        "Bonus Actions"
+      ],
+      "parent": "srd521:playing-the-game/actions"
+    },
+    {
+      "id": "srd521:playing-the-game/actions/reactions",
+      "heading": "Reactions",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Actions",
+        "Reactions"
+      ],
+      "parent": "srd521:playing-the-game/actions"
+    },
+    {
+      "id": "srd521:playing-the-game/social-interaction",
+      "heading": "Social Interaction",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Social Interaction"
+      ],
+      "parent": "srd521:playing-the-game"
+    },
+    {
+      "id": "srd521:playing-the-game/exploration",
+      "heading": "Exploration",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Exploration"
+      ],
+      "parent": "srd521:playing-the-game"
+    },
+    {
+      "id": "srd521:playing-the-game/exploration/vision-and-light",
+      "heading": "Vision and Light",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Exploration",
+        "Vision and Light"
+      ],
+      "parent": "srd521:playing-the-game/exploration"
+    },
+    {
+      "id": "srd521:playing-the-game/exploration/hiding",
+      "heading": "Hiding",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Exploration",
+        "Hiding"
+      ],
+      "parent": "srd521:playing-the-game/exploration"
+    },
+    {
+      "id": "srd521:playing-the-game/exploration/interacting-with-objects",
+      "heading": "Interacting with Objects",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Exploration",
+        "Interacting with Objects"
+      ],
+      "parent": "srd521:playing-the-game/exploration"
+    },
+    {
+      "id": "srd521:playing-the-game/exploration/hazards",
+      "heading": "Hazards",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Exploration",
+        "Hazards"
+      ],
+      "parent": "srd521:playing-the-game/exploration"
+    },
+    {
+      "id": "srd521:playing-the-game/exploration/travel",
+      "heading": "Travel",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Exploration",
+        "Travel"
+      ],
+      "parent": "srd521:playing-the-game/exploration"
+    },
+    {
+      "id": "srd521:playing-the-game/combat",
+      "heading": "Combat",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Combat"
+      ],
+      "parent": "srd521:playing-the-game"
+    },
+    {
+      "id": "srd521:playing-the-game/combat/the-order-of-combat",
+      "heading": "The Order of Combat",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Combat",
+        "The Order of Combat"
+      ],
+      "parent": "srd521:playing-the-game/combat"
+    },
+    {
+      "id": "srd521:playing-the-game/combat/movement-and-position",
+      "heading": "Movement and Position",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Combat",
+        "Movement and Position"
+      ],
+      "parent": "srd521:playing-the-game/combat"
+    },
+    {
+      "id": "srd521:playing-the-game/combat/making-an-attack",
+      "heading": "Making an Attack",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Combat",
+        "Making an Attack"
+      ],
+      "parent": "srd521:playing-the-game/combat"
+    },
+    {
+      "id": "srd521:playing-the-game/combat/cover",
+      "heading": "Cover",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Combat",
+        "Cover"
+      ],
+      "parent": "srd521:playing-the-game/combat"
+    },
+    {
+      "id": "srd521:playing-the-game/combat/ranged-attacks",
+      "heading": "Ranged Attacks",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Combat",
+        "Ranged Attacks"
+      ],
+      "parent": "srd521:playing-the-game/combat"
+    },
+    {
+      "id": "srd521:playing-the-game/combat/melee-attacks",
+      "heading": "Melee Attacks",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Combat",
+        "Melee Attacks"
+      ],
+      "parent": "srd521:playing-the-game/combat"
+    },
+    {
+      "id": "srd521:playing-the-game/combat/mounted-combat",
+      "heading": "Mounted Combat",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Combat",
+        "Mounted Combat"
+      ],
+      "parent": "srd521:playing-the-game/combat"
+    },
+    {
+      "id": "srd521:playing-the-game/combat/underwater-combat",
+      "heading": "Underwater Combat",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Combat",
+        "Underwater Combat"
+      ],
+      "parent": "srd521:playing-the-game/combat"
+    },
+    {
+      "id": "srd521:playing-the-game/damage-and-healing",
+      "heading": "Damage and Healing",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Damage and Healing"
+      ],
+      "parent": "srd521:playing-the-game"
+    },
+    {
+      "id": "srd521:playing-the-game/damage-and-healing/hit-points",
+      "heading": "Hit Points",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Damage and Healing",
+        "Hit Points"
+      ],
+      "parent": "srd521:playing-the-game/damage-and-healing"
+    },
+    {
+      "id": "srd521:playing-the-game/damage-and-healing/damage-rolls",
+      "heading": "Damage Rolls",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Damage and Healing",
+        "Damage Rolls"
+      ],
+      "parent": "srd521:playing-the-game/damage-and-healing"
+    },
+    {
+      "id": "srd521:playing-the-game/damage-and-healing/critical-hits",
+      "heading": "Critical Hits",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Damage and Healing",
+        "Critical Hits"
+      ],
+      "parent": "srd521:playing-the-game/damage-and-healing"
+    },
+    {
+      "id": "srd521:playing-the-game/damage-and-healing/saving-throws-and-damage",
+      "heading": "Saving Throws and Damage",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Damage and Healing",
+        "Saving Throws and Damage"
+      ],
+      "parent": "srd521:playing-the-game/damage-and-healing"
+    },
+    {
+      "id": "srd521:playing-the-game/damage-and-healing/damage-types",
+      "heading": "Damage Types",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Damage and Healing",
+        "Damage Types"
+      ],
+      "parent": "srd521:playing-the-game/damage-and-healing"
+    },
+    {
+      "id": "srd521:playing-the-game/damage-and-healing/resistance-and-vulnerability",
+      "heading": "Resistance and Vulnerability",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Damage and Healing",
+        "Resistance and Vulnerability"
+      ],
+      "parent": "srd521:playing-the-game/damage-and-healing"
+    },
+    {
+      "id": "srd521:playing-the-game/damage-and-healing/immunity",
+      "heading": "Immunity",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Damage and Healing",
+        "Immunity"
+      ],
+      "parent": "srd521:playing-the-game/damage-and-healing"
+    },
+    {
+      "id": "srd521:playing-the-game/damage-and-healing/healing",
+      "heading": "Healing",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Damage and Healing",
+        "Healing"
+      ],
+      "parent": "srd521:playing-the-game/damage-and-healing"
+    },
+    {
+      "id": "srd521:playing-the-game/damage-and-healing/dropping-to-0-hit-points",
+      "heading": "Dropping to 0 Hit Points",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Damage and Healing",
+        "Dropping to 0 Hit Points"
+      ],
+      "parent": "srd521:playing-the-game/damage-and-healing"
+    },
+    {
+      "id": "srd521:playing-the-game/damage-and-healing/temporary-hit-points",
+      "heading": "Temporary Hit Points",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Playing the Game",
+        "Damage and Healing",
+        "Temporary Hit Points"
+      ],
+      "parent": "srd521:playing-the-game/damage-and-healing"
+    },
+    {
+      "id": "srd521:character-creation",
+      "heading": "Character Creation",
+      "depth": 2,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Creation"
+      ],
+      "parent": "srd521:system-reference-document-5-2-1"
+    },
+    {
+      "id": "srd521:character-creation/choose-a-character-sheet",
+      "heading": "Choose a Character Sheet",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Creation",
+        "Choose a Character Sheet"
+      ],
+      "parent": "srd521:character-creation"
+    },
+    {
+      "id": "srd521:character-creation/create-your-character",
+      "heading": "Create Your Character",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Creation",
+        "Create Your Character"
+      ],
+      "parent": "srd521:character-creation"
+    },
+    {
+      "id": "srd521:character-creation/create-your-character/step-1-choose-class",
+      "heading": "Step 1: Choose Class",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Creation",
+        "Create Your Character",
+        "Step 1: Choose Class"
+      ],
+      "parent": "srd521:character-creation/create-your-character"
+    },
+    {
+      "id": "srd521:character-creation/create-your-character/step-2-character-origin",
+      "heading": "Step 2: Character Origin",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Creation",
+        "Create Your Character",
+        "Step 2: Character Origin"
+      ],
+      "parent": "srd521:character-creation/create-your-character"
+    },
+    {
+      "id": "srd521:character-creation/create-your-character/step-3-ability-scores",
+      "heading": "Step 3: Ability Scores",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Creation",
+        "Create Your Character",
+        "Step 3: Ability Scores"
+      ],
+      "parent": "srd521:character-creation/create-your-character"
+    },
+    {
+      "id": "srd521:character-creation/create-your-character/step-4-alignment",
+      "heading": "Step 4: Alignment",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Creation",
+        "Create Your Character",
+        "Step 4: Alignment"
+      ],
+      "parent": "srd521:character-creation/create-your-character"
+    },
+    {
+      "id": "srd521:character-creation/create-your-character/step-5-character-creation-details",
+      "heading": "Step 5: Character Creation Details",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Creation",
+        "Create Your Character",
+        "Step 5: Character Creation Details"
+      ],
+      "parent": "srd521:character-creation/create-your-character"
+    },
+    {
+      "id": "srd521:character-creation/level-advancement",
+      "heading": "Level Advancement",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Creation",
+        "Level Advancement"
+      ],
+      "parent": "srd521:character-creation"
+    },
+    {
+      "id": "srd521:character-creation/starting-at-higher-levels",
+      "heading": "Starting at Higher Levels",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Creation",
+        "Starting at Higher Levels"
+      ],
+      "parent": "srd521:character-creation"
+    },
+    {
+      "id": "srd521:character-creation/multiclassing",
+      "heading": "Multiclassing",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Creation",
+        "Multiclassing"
+      ],
+      "parent": "srd521:character-creation"
+    },
+    {
+      "id": "srd521:character-creation/trinkets",
+      "heading": "Trinkets",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Creation",
+        "Trinkets"
+      ],
+      "parent": "srd521:character-creation"
+    },
+    {
+      "id": "srd521:classes",
+      "heading": "Classes",
+      "depth": 2,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes"
+      ],
+      "parent": "srd521:system-reference-document-5-2-1"
+    },
+    {
+      "id": "srd521:classes/barbarian",
+      "heading": "Barbarian",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Barbarian"
+      ],
+      "parent": "srd521:classes"
+    },
+    {
+      "id": "srd521:classes/barbarian/barbarian-subclass-path-of-the-berserker",
+      "heading": "Barbarian Subclass: Path of the Berserker",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Barbarian",
+        "Barbarian Subclass: Path of the Berserker"
+      ],
+      "parent": "srd521:classes/barbarian"
+    },
+    {
+      "id": "srd521:classes/bard",
+      "heading": "Bard",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Bard"
+      ],
+      "parent": "srd521:classes"
+    },
+    {
+      "id": "srd521:classes/bard/bard-spell-list",
+      "heading": "Bard Spell List",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Bard",
+        "Bard Spell List"
+      ],
+      "parent": "srd521:classes/bard"
+    },
+    {
+      "id": "srd521:classes/bard/bard-subclass-college-of-lore",
+      "heading": "Bard Subclass: College of Lore",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Bard",
+        "Bard Subclass: College of Lore"
+      ],
+      "parent": "srd521:classes/bard"
+    },
+    {
+      "id": "srd521:classes/cleric",
+      "heading": "Cleric",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Cleric"
+      ],
+      "parent": "srd521:classes"
+    },
+    {
+      "id": "srd521:classes/cleric/cleric-spell-list",
+      "heading": "Cleric Spell List",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Cleric",
+        "Cleric Spell List"
+      ],
+      "parent": "srd521:classes/cleric"
+    },
+    {
+      "id": "srd521:classes/cleric/cleric-subclass-life-domain",
+      "heading": "Cleric Subclass: Life Domain",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Cleric",
+        "Cleric Subclass: Life Domain"
+      ],
+      "parent": "srd521:classes/cleric"
+    },
+    {
+      "id": "srd521:classes/druid",
+      "heading": "Druid",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Druid"
+      ],
+      "parent": "srd521:classes"
+    },
+    {
+      "id": "srd521:classes/druid/druid-spell-list",
+      "heading": "Druid Spell List",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Druid",
+        "Druid Spell List"
+      ],
+      "parent": "srd521:classes/druid"
+    },
+    {
+      "id": "srd521:classes/druid/druid-subclass-circle-of-the-land",
+      "heading": "Druid Subclass: Circle of the Land",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Druid",
+        "Druid Subclass: Circle of the Land"
+      ],
+      "parent": "srd521:classes/druid"
+    },
+    {
+      "id": "srd521:classes/fighter",
+      "heading": "Fighter",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Fighter"
+      ],
+      "parent": "srd521:classes"
+    },
+    {
+      "id": "srd521:classes/fighter/fighter-subclass-champion",
+      "heading": "Fighter Subclass: Champion",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Fighter",
+        "Fighter Subclass: Champion"
+      ],
+      "parent": "srd521:classes/fighter"
+    },
+    {
+      "id": "srd521:classes/monk",
+      "heading": "Monk",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Monk"
+      ],
+      "parent": "srd521:classes"
+    },
+    {
+      "id": "srd521:classes/monk/monk-subclass-warrior-of-the-open-hand",
+      "heading": "Monk Subclass: Warrior of the Open Hand",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Monk",
+        "Monk Subclass: Warrior of the Open Hand"
+      ],
+      "parent": "srd521:classes/monk"
+    },
+    {
+      "id": "srd521:classes/paladin",
+      "heading": "Paladin",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Paladin"
+      ],
+      "parent": "srd521:classes"
+    },
+    {
+      "id": "srd521:classes/paladin/paladin-spell-list",
+      "heading": "Paladin Spell List",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Paladin",
+        "Paladin Spell List"
+      ],
+      "parent": "srd521:classes/paladin"
+    },
+    {
+      "id": "srd521:classes/paladin/paladin-subclass-oath-of-devotion",
+      "heading": "Paladin Subclass: Oath of Devotion",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Paladin",
+        "Paladin Subclass: Oath of Devotion"
+      ],
+      "parent": "srd521:classes/paladin"
+    },
+    {
+      "id": "srd521:classes/ranger",
+      "heading": "Ranger",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Ranger"
+      ],
+      "parent": "srd521:classes"
+    },
+    {
+      "id": "srd521:classes/ranger/ranger-spell-list",
+      "heading": "Ranger Spell List",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Ranger",
+        "Ranger Spell List"
+      ],
+      "parent": "srd521:classes/ranger"
+    },
+    {
+      "id": "srd521:classes/ranger/ranger-subclass-hunter",
+      "heading": "Ranger Subclass: Hunter",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Ranger",
+        "Ranger Subclass: Hunter"
+      ],
+      "parent": "srd521:classes/ranger"
+    },
+    {
+      "id": "srd521:classes/rogue",
+      "heading": "Rogue",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Rogue"
+      ],
+      "parent": "srd521:classes"
+    },
+    {
+      "id": "srd521:classes/rogue/rogue-subclass-thief",
+      "heading": "Rogue Subclass: Thief",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Rogue",
+        "Rogue Subclass: Thief"
+      ],
+      "parent": "srd521:classes/rogue"
+    },
+    {
+      "id": "srd521:classes/sorcerer",
+      "heading": "Sorcerer",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Sorcerer"
+      ],
+      "parent": "srd521:classes"
+    },
+    {
+      "id": "srd521:classes/sorcerer/metamagic-options",
+      "heading": "Metamagic Options",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Sorcerer",
+        "Metamagic Options"
+      ],
+      "parent": "srd521:classes/sorcerer"
+    },
+    {
+      "id": "srd521:classes/sorcerer/sorcerer-spell-list",
+      "heading": "Sorcerer Spell List",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Sorcerer",
+        "Sorcerer Spell List"
+      ],
+      "parent": "srd521:classes/sorcerer"
+    },
+    {
+      "id": "srd521:classes/sorcerer/sorcerer-subclass-draconic-sorcery",
+      "heading": "Sorcerer Subclass: Draconic Sorcery",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Sorcerer",
+        "Sorcerer Subclass: Draconic Sorcery"
+      ],
+      "parent": "srd521:classes/sorcerer"
+    },
+    {
+      "id": "srd521:classes/warlock",
+      "heading": "Warlock",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Warlock"
+      ],
+      "parent": "srd521:classes"
+    },
+    {
+      "id": "srd521:classes/warlock/eldritch-invocation-options",
+      "heading": "Eldritch Invocation Options",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Warlock",
+        "Eldritch Invocation Options"
+      ],
+      "parent": "srd521:classes/warlock"
+    },
+    {
+      "id": "srd521:classes/warlock/warlock-spell-list",
+      "heading": "Warlock Spell List",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Warlock",
+        "Warlock Spell List"
+      ],
+      "parent": "srd521:classes/warlock"
+    },
+    {
+      "id": "srd521:classes/warlock/warlock-subclass-fiend-patron",
+      "heading": "Warlock Subclass: Fiend Patron",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Warlock",
+        "Warlock Subclass: Fiend Patron"
+      ],
+      "parent": "srd521:classes/warlock"
+    },
+    {
+      "id": "srd521:classes/wizard",
+      "heading": "Wizard",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Wizard"
+      ],
+      "parent": "srd521:classes"
+    },
+    {
+      "id": "srd521:classes/wizard/wizard-spell-list",
+      "heading": "Wizard Spell List",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Wizard",
+        "Wizard Spell List"
+      ],
+      "parent": "srd521:classes/wizard"
+    },
+    {
+      "id": "srd521:classes/wizard/wizard-subclass-evoker",
+      "heading": "Wizard Subclass: Evoker",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Classes",
+        "Wizard",
+        "Wizard Subclass: Evoker"
+      ],
+      "parent": "srd521:classes/wizard"
+    },
+    {
+      "id": "srd521:character-origins",
+      "heading": "Character Origins",
+      "depth": 2,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Origins"
+      ],
+      "parent": "srd521:system-reference-document-5-2-1"
+    },
+    {
+      "id": "srd521:character-origins/character-backgrounds",
+      "heading": "Character Backgrounds",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Origins",
+        "Character Backgrounds"
+      ],
+      "parent": "srd521:character-origins"
+    },
+    {
+      "id": "srd521:character-origins/character-backgrounds/acolyte",
+      "heading": "Acolyte",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Origins",
+        "Character Backgrounds",
+        "Acolyte"
+      ],
+      "parent": "srd521:character-origins/character-backgrounds"
+    },
+    {
+      "id": "srd521:character-origins/character-backgrounds/criminal",
+      "heading": "Criminal",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Origins",
+        "Character Backgrounds",
+        "Criminal"
+      ],
+      "parent": "srd521:character-origins/character-backgrounds"
+    },
+    {
+      "id": "srd521:character-origins/character-backgrounds/sage",
+      "heading": "Sage",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Origins",
+        "Character Backgrounds",
+        "Sage"
+      ],
+      "parent": "srd521:character-origins/character-backgrounds"
+    },
+    {
+      "id": "srd521:character-origins/character-backgrounds/soldier",
+      "heading": "Soldier",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Origins",
+        "Character Backgrounds",
+        "Soldier"
+      ],
+      "parent": "srd521:character-origins/character-backgrounds"
+    },
+    {
+      "id": "srd521:character-origins/character-species",
+      "heading": "Character Species",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Origins",
+        "Character Species"
+      ],
+      "parent": "srd521:character-origins"
+    },
+    {
+      "id": "srd521:character-origins/character-species/dragonborn",
+      "heading": "Dragonborn",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Origins",
+        "Character Species",
+        "Dragonborn"
+      ],
+      "parent": "srd521:character-origins/character-species"
+    },
+    {
+      "id": "srd521:character-origins/character-species/dwarf",
+      "heading": "Dwarf",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Origins",
+        "Character Species",
+        "Dwarf"
+      ],
+      "parent": "srd521:character-origins/character-species"
+    },
+    {
+      "id": "srd521:character-origins/character-species/elf",
+      "heading": "Elf",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Origins",
+        "Character Species",
+        "Elf"
+      ],
+      "parent": "srd521:character-origins/character-species"
+    },
+    {
+      "id": "srd521:character-origins/character-species/gnome",
+      "heading": "Gnome",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Origins",
+        "Character Species",
+        "Gnome"
+      ],
+      "parent": "srd521:character-origins/character-species"
+    },
+    {
+      "id": "srd521:character-origins/character-species/goliath",
+      "heading": "Goliath",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Origins",
+        "Character Species",
+        "Goliath"
+      ],
+      "parent": "srd521:character-origins/character-species"
+    },
+    {
+      "id": "srd521:character-origins/character-species/halfling",
+      "heading": "Halfling",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Origins",
+        "Character Species",
+        "Halfling"
+      ],
+      "parent": "srd521:character-origins/character-species"
+    },
+    {
+      "id": "srd521:character-origins/character-species/human",
+      "heading": "Human",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Origins",
+        "Character Species",
+        "Human"
+      ],
+      "parent": "srd521:character-origins/character-species"
+    },
+    {
+      "id": "srd521:character-origins/character-species/orc",
+      "heading": "Orc",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Origins",
+        "Character Species",
+        "Orc"
+      ],
+      "parent": "srd521:character-origins/character-species"
+    },
+    {
+      "id": "srd521:character-origins/character-species/tiefling",
+      "heading": "Tiefling",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Character Origins",
+        "Character Species",
+        "Tiefling"
+      ],
+      "parent": "srd521:character-origins/character-species"
+    },
+    {
+      "id": "srd521:feats",
+      "heading": "Feats",
+      "depth": 2,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Feats"
+      ],
+      "parent": "srd521:system-reference-document-5-2-1"
+    },
+    {
+      "id": "srd521:feats/feat-descriptions",
+      "heading": "Feat Descriptions",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Feats",
+        "Feat Descriptions"
+      ],
+      "parent": "srd521:feats"
+    },
+    {
+      "id": "srd521:feats/feat-descriptions/origin-feats",
+      "heading": "Origin Feats",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Feats",
+        "Feat Descriptions",
+        "Origin Feats"
+      ],
+      "parent": "srd521:feats/feat-descriptions"
+    },
+    {
+      "id": "srd521:feats/feat-descriptions/general-feats",
+      "heading": "General Feats",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Feats",
+        "Feat Descriptions",
+        "General Feats"
+      ],
+      "parent": "srd521:feats/feat-descriptions"
+    },
+    {
+      "id": "srd521:feats/feat-descriptions/fighting-style-feats",
+      "heading": "Fighting Style Feats",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Feats",
+        "Feat Descriptions",
+        "Fighting Style Feats"
+      ],
+      "parent": "srd521:feats/feat-descriptions"
+    },
+    {
+      "id": "srd521:feats/feat-descriptions/epic-boon-feats",
+      "heading": "Epic Boon Feats",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Feats",
+        "Feat Descriptions",
+        "Epic Boon Feats"
+      ],
+      "parent": "srd521:feats/feat-descriptions"
+    },
+    {
+      "id": "srd521:equipment",
+      "heading": "Equipment",
+      "depth": 2,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment"
+      ],
+      "parent": "srd521:system-reference-document-5-2-1"
+    },
+    {
+      "id": "srd521:equipment/coins",
+      "heading": "Coins",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment",
+        "Coins"
+      ],
+      "parent": "srd521:equipment"
+    },
+    {
+      "id": "srd521:equipment/weapons",
+      "heading": "Weapons",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment",
+        "Weapons"
+      ],
+      "parent": "srd521:equipment"
+    },
+    {
+      "id": "srd521:equipment/weapons/properties",
+      "heading": "Properties",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment",
+        "Weapons",
+        "Properties"
+      ],
+      "parent": "srd521:equipment/weapons"
+    },
+    {
+      "id": "srd521:equipment/weapons/mastery-properties",
+      "heading": "Mastery Properties",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment",
+        "Weapons",
+        "Mastery Properties"
+      ],
+      "parent": "srd521:equipment/weapons"
+    },
+    {
+      "id": "srd521:equipment/armor",
+      "heading": "Armor",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment",
+        "Armor"
+      ],
+      "parent": "srd521:equipment"
+    },
+    {
+      "id": "srd521:equipment/tools",
+      "heading": "Tools",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment",
+        "Tools"
+      ],
+      "parent": "srd521:equipment"
+    },
+    {
+      "id": "srd521:equipment/adventuring-gear",
+      "heading": "Adventuring Gear",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment",
+        "Adventuring Gear"
+      ],
+      "parent": "srd521:equipment"
+    },
+    {
+      "id": "srd521:equipment/mounts-and-vehicles",
+      "heading": "Mounts and Vehicles",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment",
+        "Mounts and Vehicles"
+      ],
+      "parent": "srd521:equipment"
+    },
+    {
+      "id": "srd521:equipment/lifestyle-expenses",
+      "heading": "Lifestyle Expenses",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment",
+        "Lifestyle Expenses"
+      ],
+      "parent": "srd521:equipment"
+    },
+    {
+      "id": "srd521:equipment/food-drink-and-lodging",
+      "heading": "Food, Drink, and Lodging",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment",
+        "Food, Drink, and Lodging"
+      ],
+      "parent": "srd521:equipment"
+    },
+    {
+      "id": "srd521:equipment/hirelings",
+      "heading": "Hirelings",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment",
+        "Hirelings"
+      ],
+      "parent": "srd521:equipment"
+    },
+    {
+      "id": "srd521:equipment/spellcasting",
+      "heading": "Spellcasting",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment",
+        "Spellcasting"
+      ],
+      "parent": "srd521:equipment"
+    },
+    {
+      "id": "srd521:equipment/magic-items",
+      "heading": "Magic Items",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment",
+        "Magic Items"
+      ],
+      "parent": "srd521:equipment"
+    },
+    {
+      "id": "srd521:equipment/crafting-nonmagical-items",
+      "heading": "Crafting Nonmagical Items",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment",
+        "Crafting Nonmagical Items"
+      ],
+      "parent": "srd521:equipment"
+    },
+    {
+      "id": "srd521:equipment/brewing-potions-of-healing",
+      "heading": "Brewing Potions of Healing",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment",
+        "Brewing Potions of Healing"
+      ],
+      "parent": "srd521:equipment"
+    },
+    {
+      "id": "srd521:equipment/scribing-spell-scrolls",
+      "heading": "Scribing Spell Scrolls",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Equipment",
+        "Scribing Spell Scrolls"
+      ],
+      "parent": "srd521:equipment"
+    },
+    {
+      "id": "srd521:spells",
+      "heading": "Spells",
+      "depth": 2,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Spells"
+      ],
+      "parent": "srd521:system-reference-document-5-2-1"
+    },
+    {
+      "id": "srd521:spells/gaining-spells",
+      "heading": "Gaining Spells",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Spells",
+        "Gaining Spells"
+      ],
+      "parent": "srd521:spells"
+    },
+    {
+      "id": "srd521:spells/casting-spells",
+      "heading": "Casting Spells",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Spells",
+        "Casting Spells"
+      ],
+      "parent": "srd521:spells"
+    },
+    {
+      "id": "srd521:spells/spell-descriptions",
+      "heading": "Spell Descriptions",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Spells",
+        "Spell Descriptions"
+      ],
+      "parent": "srd521:spells"
+    },
+    {
+      "id": "srd521:rules-glossary",
+      "heading": "Rules Glossary",
+      "depth": 2,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Rules Glossary"
+      ],
+      "parent": "srd521:system-reference-document-5-2-1"
+    },
+    {
+      "id": "srd521:gameplay-toolbox",
+      "heading": "Gameplay Toolbox",
+      "depth": 2,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Gameplay Toolbox"
+      ],
+      "parent": "srd521:system-reference-document-5-2-1"
+    },
+    {
+      "id": "srd521:gameplay-toolbox/travel-pace",
+      "heading": "Travel Pace",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Gameplay Toolbox",
+        "Travel Pace"
+      ],
+      "parent": "srd521:gameplay-toolbox"
+    },
+    {
+      "id": "srd521:gameplay-toolbox/creating-a-background",
+      "heading": "Creating a Background",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Gameplay Toolbox",
+        "Creating a Background"
+      ],
+      "parent": "srd521:gameplay-toolbox"
+    },
+    {
+      "id": "srd521:gameplay-toolbox/curses-and-magical-contagions",
+      "heading": "Curses and Magical Contagions",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Gameplay Toolbox",
+        "Curses and Magical Contagions"
+      ],
+      "parent": "srd521:gameplay-toolbox"
+    },
+    {
+      "id": "srd521:gameplay-toolbox/curses-and-magical-contagions/curses",
+      "heading": "Curses",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Gameplay Toolbox",
+        "Curses and Magical Contagions",
+        "Curses"
+      ],
+      "parent": "srd521:gameplay-toolbox/curses-and-magical-contagions"
+    },
+    {
+      "id": "srd521:gameplay-toolbox/curses-and-magical-contagions/magical-contagions",
+      "heading": "Magical Contagions",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Gameplay Toolbox",
+        "Curses and Magical Contagions",
+        "Magical Contagions"
+      ],
+      "parent": "srd521:gameplay-toolbox/curses-and-magical-contagions"
+    },
+    {
+      "id": "srd521:gameplay-toolbox/environmental-effects",
+      "heading": "Environmental Effects",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Gameplay Toolbox",
+        "Environmental Effects"
+      ],
+      "parent": "srd521:gameplay-toolbox"
+    },
+    {
+      "id": "srd521:gameplay-toolbox/fear-and-mental-stress",
+      "heading": "Fear and Mental Stress",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Gameplay Toolbox",
+        "Fear and Mental Stress"
+      ],
+      "parent": "srd521:gameplay-toolbox"
+    },
+    {
+      "id": "srd521:gameplay-toolbox/fear-and-mental-stress/fear-effects",
+      "heading": "Fear Effects",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Gameplay Toolbox",
+        "Fear and Mental Stress",
+        "Fear Effects"
+      ],
+      "parent": "srd521:gameplay-toolbox/fear-and-mental-stress"
+    },
+    {
+      "id": "srd521:gameplay-toolbox/fear-and-mental-stress/mental-stress-effects",
+      "heading": "Mental Stress Effects",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Gameplay Toolbox",
+        "Fear and Mental Stress",
+        "Mental Stress Effects"
+      ],
+      "parent": "srd521:gameplay-toolbox/fear-and-mental-stress"
+    },
+    {
+      "id": "srd521:gameplay-toolbox/poison",
+      "heading": "Poison",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Gameplay Toolbox",
+        "Poison"
+      ],
+      "parent": "srd521:gameplay-toolbox"
+    },
+    {
+      "id": "srd521:gameplay-toolbox/traps",
+      "heading": "Traps",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Gameplay Toolbox",
+        "Traps"
+      ],
+      "parent": "srd521:gameplay-toolbox"
+    },
+    {
+      "id": "srd521:gameplay-toolbox/combat-encounters",
+      "heading": "Combat Encounters",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Gameplay Toolbox",
+        "Combat Encounters"
+      ],
+      "parent": "srd521:gameplay-toolbox"
+    },
+    {
+      "id": "srd521:magic-items",
+      "heading": "Magic Items",
+      "depth": 2,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Magic Items"
+      ],
+      "parent": "srd521:system-reference-document-5-2-1"
+    },
+    {
+      "id": "srd521:magic-items/magic-item-categories",
+      "heading": "Magic Item Categories",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Magic Items",
+        "Magic Item Categories"
+      ],
+      "parent": "srd521:magic-items"
+    },
+    {
+      "id": "srd521:magic-items/magic-item-rarity",
+      "heading": "Magic Item Rarity",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Magic Items",
+        "Magic Item Rarity"
+      ],
+      "parent": "srd521:magic-items"
+    },
+    {
+      "id": "srd521:magic-items/activating-a-magic-item",
+      "heading": "Activating a Magic Item",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Magic Items",
+        "Activating a Magic Item"
+      ],
+      "parent": "srd521:magic-items"
+    },
+    {
+      "id": "srd521:magic-items/the-next-dawn",
+      "heading": "“The Next Dawn”",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Magic Items",
+        "“The Next Dawn”"
+      ],
+      "parent": "srd521:magic-items"
+    },
+    {
+      "id": "srd521:magic-items/cursed-items",
+      "heading": "Cursed Items",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Magic Items",
+        "Cursed Items"
+      ],
+      "parent": "srd521:magic-items"
+    },
+    {
+      "id": "srd521:magic-items/magic-item-resilience",
+      "heading": "Magic Item Resilience",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Magic Items",
+        "Magic Item Resilience"
+      ],
+      "parent": "srd521:magic-items"
+    },
+    {
+      "id": "srd521:magic-items/crafting-magic-items",
+      "heading": "Crafting Magic Items",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Magic Items",
+        "Crafting Magic Items"
+      ],
+      "parent": "srd521:magic-items"
+    },
+    {
+      "id": "srd521:magic-items/sentient-magic-items",
+      "heading": "Sentient Magic Items",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Magic Items",
+        "Sentient Magic Items"
+      ],
+      "parent": "srd521:magic-items"
+    },
+    {
+      "id": "srd521:magic-items/magic-items-a-z",
+      "heading": "Magic Items A–Z",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Magic Items",
+        "Magic Items A–Z"
+      ],
+      "parent": "srd521:magic-items"
+    },
+    {
+      "id": "srd521:monsters",
+      "heading": "Monsters",
+      "depth": 2,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters"
+      ],
+      "parent": "srd521:system-reference-document-5-2-1"
+    },
+    {
+      "id": "srd521:monsters/stat-block-overview",
+      "heading": "Stat Block Overview",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters",
+        "Stat Block Overview"
+      ],
+      "parent": "srd521:monsters"
+    },
+    {
+      "id": "srd521:monsters/parts-of-a-stat-block",
+      "heading": "Parts of a Stat Block",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters",
+        "Parts of a Stat Block"
+      ],
+      "parent": "srd521:monsters"
+    },
+    {
+      "id": "srd521:monsters/running-a-monster",
+      "heading": "Running a Monster",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters",
+        "Running a Monster"
+      ],
+      "parent": "srd521:monsters"
+    },
+    {
+      "id": "srd521:monsters-a-z",
+      "heading": "Monsters A–Z",
+      "depth": 2,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z"
+      ],
+      "parent": "srd521:system-reference-document-5-2-1"
+    },
+    {
+      "id": "srd521:monsters-a-z/aboleth",
+      "heading": "Aboleth",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Aboleth"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/air-elemental",
+      "heading": "Air Elemental",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Air Elemental"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/animated-objects",
+      "heading": "Animated Objects",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Animated Objects"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/animated-objects/animated-armor",
+      "heading": "Animated Armor",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Animated Objects",
+        "Animated Armor"
+      ],
+      "parent": "srd521:monsters-a-z/animated-objects"
+    },
+    {
+      "id": "srd521:monsters-a-z/animated-objects/animated-flying-sword",
+      "heading": "Animated Flying Sword",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Animated Objects",
+        "Animated Flying Sword"
+      ],
+      "parent": "srd521:monsters-a-z/animated-objects"
+    },
+    {
+      "id": "srd521:monsters-a-z/animated-objects/animated-rug-of-smothering",
+      "heading": "Animated Rug of Smothering",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Animated Objects",
+        "Animated Rug of Smothering"
+      ],
+      "parent": "srd521:monsters-a-z/animated-objects"
+    },
+    {
+      "id": "srd521:monsters-a-z/ankheg",
+      "heading": "Ankheg",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Ankheg"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/assassin",
+      "heading": "Assassin",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Assassin"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/awakened-plants",
+      "heading": "Awakened Plants",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Awakened Plants"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/awakened-plants/awakened-shrub",
+      "heading": "Awakened Shrub",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Awakened Plants",
+        "Awakened Shrub"
+      ],
+      "parent": "srd521:monsters-a-z/awakened-plants"
+    },
+    {
+      "id": "srd521:monsters-a-z/awakened-plants/awakened-tree",
+      "heading": "Awakened Tree",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Awakened Plants",
+        "Awakened Tree"
+      ],
+      "parent": "srd521:monsters-a-z/awakened-plants"
+    },
+    {
+      "id": "srd521:monsters-a-z/axe-beak",
+      "heading": "Axe Beak",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Axe Beak"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/azer-sentinel",
+      "heading": "Azer Sentinel",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Azer Sentinel"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/balor",
+      "heading": "Balor",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Balor"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/bandits",
+      "heading": "Bandits",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Bandits"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/bandits/bandit",
+      "heading": "Bandit",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Bandits",
+        "Bandit"
+      ],
+      "parent": "srd521:monsters-a-z/bandits"
+    },
+    {
+      "id": "srd521:monsters-a-z/bandits/bandit-captain",
+      "heading": "Bandit Captain",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Bandits",
+        "Bandit Captain"
+      ],
+      "parent": "srd521:monsters-a-z/bandits"
+    },
+    {
+      "id": "srd521:monsters-a-z/barbed-devil",
+      "heading": "Barbed Devil",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Barbed Devil"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/basilisk",
+      "heading": "Basilisk",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Basilisk"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/bearded-devil",
+      "heading": "Bearded Devil",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Bearded Devil"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/behir",
+      "heading": "Behir",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Behir"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/berserker",
+      "heading": "Berserker",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Berserker"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/black-dragons",
+      "heading": "Black Dragons",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Black Dragons"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/black-dragons/black-dragon-wyrmling",
+      "heading": "Black Dragon Wyrmling",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Black Dragons",
+        "Black Dragon Wyrmling"
+      ],
+      "parent": "srd521:monsters-a-z/black-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/black-dragons/young-black-dragon",
+      "heading": "Young Black Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Black Dragons",
+        "Young Black Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/black-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/black-dragons/adult-black-dragon",
+      "heading": "Adult Black Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Black Dragons",
+        "Adult Black Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/black-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/black-dragons/ancient-black-dragon",
+      "heading": "Ancient Black Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Black Dragons",
+        "Ancient Black Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/black-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/black-pudding",
+      "heading": "Black Pudding",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Black Pudding"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/blink-dog",
+      "heading": "Blink Dog",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Blink Dog"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/blue-dragons",
+      "heading": "Blue Dragons",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Blue Dragons"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/blue-dragons/blue-dragon-wyrmling",
+      "heading": "Blue Dragon Wyrmling",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Blue Dragons",
+        "Blue Dragon Wyrmling"
+      ],
+      "parent": "srd521:monsters-a-z/blue-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/blue-dragons/young-blue-dragon",
+      "heading": "Young Blue Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Blue Dragons",
+        "Young Blue Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/blue-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/blue-dragons/adult-blue-dragon",
+      "heading": "Adult Blue Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Blue Dragons",
+        "Adult Blue Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/blue-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/blue-dragons/ancient-blue-dragon",
+      "heading": "Ancient Blue Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Blue Dragons",
+        "Ancient Blue Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/blue-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/bone-devil",
+      "heading": "Bone Devil",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Bone Devil"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/brass-dragons",
+      "heading": "Brass Dragons",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Brass Dragons"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/brass-dragons/brass-dragon-wyrmling",
+      "heading": "Brass Dragon Wyrmling",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Brass Dragons",
+        "Brass Dragon Wyrmling"
+      ],
+      "parent": "srd521:monsters-a-z/brass-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/brass-dragons/young-brass-dragon",
+      "heading": "Young Brass Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Brass Dragons",
+        "Young Brass Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/brass-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/brass-dragons/adult-brass-dragon",
+      "heading": "Adult Brass Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Brass Dragons",
+        "Adult Brass Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/brass-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/brass-dragons/ancient-brass-dragon",
+      "heading": "Ancient Brass Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Brass Dragons",
+        "Ancient Brass Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/brass-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/bronze-dragons",
+      "heading": "Bronze Dragons",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Bronze Dragons"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/bronze-dragons/bronze-dragon-wyrmling",
+      "heading": "Bronze Dragon Wyrmling",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Bronze Dragons",
+        "Bronze Dragon Wyrmling"
+      ],
+      "parent": "srd521:monsters-a-z/bronze-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/bronze-dragons/young-bronze-dragon",
+      "heading": "Young Bronze Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Bronze Dragons",
+        "Young Bronze Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/bronze-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/bronze-dragons/adult-bronze-dragon",
+      "heading": "Adult Bronze Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Bronze Dragons",
+        "Adult Bronze Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/bronze-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/bronze-dragons/ancient-bronze-dragon",
+      "heading": "Ancient Bronze Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Bronze Dragons",
+        "Ancient Bronze Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/bronze-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/bugbears",
+      "heading": "Bugbears",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Bugbears"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/bugbears/bugbear-stalker",
+      "heading": "Bugbear Stalker",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Bugbears",
+        "Bugbear Stalker"
+      ],
+      "parent": "srd521:monsters-a-z/bugbears"
+    },
+    {
+      "id": "srd521:monsters-a-z/bugbears/bugbear-warrior",
+      "heading": "Bugbear Warrior",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Bugbears",
+        "Bugbear Warrior"
+      ],
+      "parent": "srd521:monsters-a-z/bugbears"
+    },
+    {
+      "id": "srd521:monsters-a-z/bulette",
+      "heading": "Bulette",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Bulette"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/centaur-trooper",
+      "heading": "Centaur Trooper",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Centaur Trooper"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/chain-devil",
+      "heading": "Chain Devil",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Chain Devil"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/chimera",
+      "heading": "Chimera",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Chimera"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/chuul",
+      "heading": "Chuul",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Chuul"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/clay-golem",
+      "heading": "Clay Golem",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Clay Golem"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/cloaker",
+      "heading": "Cloaker",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Cloaker"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/cloud-giant",
+      "heading": "Cloud Giant",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Cloud Giant"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/cockatrice",
+      "heading": "Cockatrice",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Cockatrice"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/commoner",
+      "heading": "Commoner",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Commoner"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/copper-dragons",
+      "heading": "Copper Dragons",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Copper Dragons"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/copper-dragons/copper-dragon-wyrmling",
+      "heading": "Copper Dragon Wyrmling",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Copper Dragons",
+        "Copper Dragon Wyrmling"
+      ],
+      "parent": "srd521:monsters-a-z/copper-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/copper-dragons/young-copper-dragon",
+      "heading": "Young Copper Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Copper Dragons",
+        "Young Copper Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/copper-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/copper-dragons/adult-copper-dragon",
+      "heading": "Adult Copper Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Copper Dragons",
+        "Adult Copper Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/copper-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/copper-dragons/ancient-copper-dragon",
+      "heading": "Ancient Copper Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Copper Dragons",
+        "Ancient Copper Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/copper-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/couatl",
+      "heading": "Couatl",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Couatl"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/crawling-claws-swarm-of",
+      "heading": "Crawling Claws, Swarm of",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Crawling Claws, Swarm of"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/cultists",
+      "heading": "Cultists",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Cultists"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/cultists/cultist",
+      "heading": "Cultist",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Cultists",
+        "Cultist"
+      ],
+      "parent": "srd521:monsters-a-z/cultists"
+    },
+    {
+      "id": "srd521:monsters-a-z/cultists/cultist-fanatic",
+      "heading": "Cultist Fanatic",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Cultists",
+        "Cultist Fanatic"
+      ],
+      "parent": "srd521:monsters-a-z/cultists"
+    },
+    {
+      "id": "srd521:monsters-a-z/darkmantle",
+      "heading": "Darkmantle",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Darkmantle"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/death-dog",
+      "heading": "Death Dog",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Death Dog"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/deva",
+      "heading": "Deva",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Deva"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/djinni",
+      "heading": "Djinni",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Djinni"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/doppelganger",
+      "heading": "Doppelganger",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Doppelganger"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/dragon-turtle",
+      "heading": "Dragon Turtle",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Dragon Turtle"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/dretch",
+      "heading": "Dretch",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Dretch"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/drider",
+      "heading": "Drider",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Drider"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/druid",
+      "heading": "Druid",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Druid"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/dryad",
+      "heading": "Dryad",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Dryad"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/earth-elemental",
+      "heading": "Earth Elemental",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Earth Elemental"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/efreeti",
+      "heading": "Efreeti",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Efreeti"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/erinyes",
+      "heading": "Erinyes",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Erinyes"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/ettercap",
+      "heading": "Ettercap",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Ettercap"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/ettin",
+      "heading": "Ettin",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Ettin"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/fire-elemental",
+      "heading": "Fire Elemental",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Fire Elemental"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/fire-giant",
+      "heading": "Fire Giant",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Fire Giant"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/flesh-golem",
+      "heading": "Flesh Golem",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Flesh Golem"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/frost-giant",
+      "heading": "Frost Giant",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Frost Giant"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/fungi",
+      "heading": "Fungi",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Fungi"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/fungi/shrieker-fungus",
+      "heading": "Shrieker Fungus",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Fungi",
+        "Shrieker Fungus"
+      ],
+      "parent": "srd521:monsters-a-z/fungi"
+    },
+    {
+      "id": "srd521:monsters-a-z/fungi/violet-fungus",
+      "heading": "Violet Fungus",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Fungi",
+        "Violet Fungus"
+      ],
+      "parent": "srd521:monsters-a-z/fungi"
+    },
+    {
+      "id": "srd521:monsters-a-z/gargoyle",
+      "heading": "Gargoyle",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Gargoyle"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/gelatinous-cube",
+      "heading": "Gelatinous Cube",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Gelatinous Cube"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/ghast",
+      "heading": "Ghast",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Ghast"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/ghost",
+      "heading": "Ghost",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Ghost"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/ghoul",
+      "heading": "Ghoul",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Ghoul"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/gibbering-mouther",
+      "heading": "Gibbering Mouther",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Gibbering Mouther"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/glabrezu",
+      "heading": "Glabrezu",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Glabrezu"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/gladiator",
+      "heading": "Gladiator",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Gladiator"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/gnoll-warrior",
+      "heading": "Gnoll Warrior",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Gnoll Warrior"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/goblins",
+      "heading": "Goblins",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Goblins"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/goblins/goblin-minion",
+      "heading": "Goblin Minion",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Goblins",
+        "Goblin Minion"
+      ],
+      "parent": "srd521:monsters-a-z/goblins"
+    },
+    {
+      "id": "srd521:monsters-a-z/goblins/goblin-warrior",
+      "heading": "Goblin Warrior",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Goblins",
+        "Goblin Warrior"
+      ],
+      "parent": "srd521:monsters-a-z/goblins"
+    },
+    {
+      "id": "srd521:monsters-a-z/goblins/goblin-boss",
+      "heading": "Goblin Boss",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Goblins",
+        "Goblin Boss"
+      ],
+      "parent": "srd521:monsters-a-z/goblins"
+    },
+    {
+      "id": "srd521:monsters-a-z/gold-dragons",
+      "heading": "Gold Dragons",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Gold Dragons"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/gold-dragons/gold-dragon-wyrmling",
+      "heading": "Gold Dragon Wyrmling",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Gold Dragons",
+        "Gold Dragon Wyrmling"
+      ],
+      "parent": "srd521:monsters-a-z/gold-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/gold-dragons/young-gold-dragon",
+      "heading": "Young Gold Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Gold Dragons",
+        "Young Gold Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/gold-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/gold-dragons/adult-gold-dragon",
+      "heading": "Adult Gold Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Gold Dragons",
+        "Adult Gold Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/gold-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/gold-dragons/ancient-gold-dragon",
+      "heading": "Ancient Gold Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Gold Dragons",
+        "Ancient Gold Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/gold-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/gorgon",
+      "heading": "Gorgon",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Gorgon"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/gray-ooze",
+      "heading": "Gray Ooze",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Gray Ooze"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/green-dragons",
+      "heading": "Green Dragons",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Green Dragons"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/green-dragons/green-dragon-wyrmling",
+      "heading": "Green Dragon Wyrmling",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Green Dragons",
+        "Green Dragon Wyrmling"
+      ],
+      "parent": "srd521:monsters-a-z/green-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/green-dragons/young-green-dragon",
+      "heading": "Young Green Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Green Dragons",
+        "Young Green Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/green-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/green-dragons/adult-green-dragon",
+      "heading": "Adult Green Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Green Dragons",
+        "Adult Green Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/green-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/green-dragons/ancient-green-dragon",
+      "heading": "Ancient Green Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Green Dragons",
+        "Ancient Green Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/green-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/green-hag",
+      "heading": "Green Hag",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Green Hag"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/grick",
+      "heading": "Grick",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Grick"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/griffon",
+      "heading": "Griffon",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Griffon"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/grimlock",
+      "heading": "Grimlock",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Grimlock"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/guardian-naga",
+      "heading": "Guardian Naga",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Guardian Naga"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/guards",
+      "heading": "Guards",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Guards"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/guards/guard",
+      "heading": "Guard",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Guards",
+        "Guard"
+      ],
+      "parent": "srd521:monsters-a-z/guards"
+    },
+    {
+      "id": "srd521:monsters-a-z/guards/guard-captain",
+      "heading": "Guard Captain",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Guards",
+        "Guard Captain"
+      ],
+      "parent": "srd521:monsters-a-z/guards"
+    },
+    {
+      "id": "srd521:monsters-a-z/half-dragon",
+      "heading": "Half-Dragon",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Half-Dragon"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/harpy",
+      "heading": "Harpy",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Harpy"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/hell-hound",
+      "heading": "Hell Hound",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Hell Hound"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/hezrou",
+      "heading": "Hezrou",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Hezrou"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/hill-giant",
+      "heading": "Hill Giant",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Hill Giant"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/hippogriff",
+      "heading": "Hippogriff",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Hippogriff"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/hobgoblins",
+      "heading": "Hobgoblins",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Hobgoblins"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/hobgoblins/hobgoblin-warrior",
+      "heading": "Hobgoblin Warrior",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Hobgoblins",
+        "Hobgoblin Warrior"
+      ],
+      "parent": "srd521:monsters-a-z/hobgoblins"
+    },
+    {
+      "id": "srd521:monsters-a-z/hobgoblins/hobgoblin-captain",
+      "heading": "Hobgoblin Captain",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Hobgoblins",
+        "Hobgoblin Captain"
+      ],
+      "parent": "srd521:monsters-a-z/hobgoblins"
+    },
+    {
+      "id": "srd521:monsters-a-z/homunculus",
+      "heading": "Homunculus",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Homunculus"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/horned-devil",
+      "heading": "Horned Devil",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Horned Devil"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/hydra",
+      "heading": "Hydra",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Hydra"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/ice-devil",
+      "heading": "Ice Devil",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Ice Devil"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/imp",
+      "heading": "Imp",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Imp"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/incubus",
+      "heading": "Incubus",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Incubus"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/invisible-stalker",
+      "heading": "Invisible Stalker",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Invisible Stalker"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/iron-golem",
+      "heading": "Iron Golem",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Iron Golem"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/knight",
+      "heading": "Knight",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Knight"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/kobold-warrior",
+      "heading": "Kobold Warrior",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Kobold Warrior"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/kraken",
+      "heading": "Kraken",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Kraken"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/lamia",
+      "heading": "Lamia",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Lamia"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/lemure",
+      "heading": "Lemure",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Lemure"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/lich",
+      "heading": "Lich",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Lich"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/mages",
+      "heading": "Mages",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Mages"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/mages/mage",
+      "heading": "Mage",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Mages",
+        "Mage"
+      ],
+      "parent": "srd521:monsters-a-z/mages"
+    },
+    {
+      "id": "srd521:monsters-a-z/mages/archmage",
+      "heading": "Archmage",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Mages",
+        "Archmage"
+      ],
+      "parent": "srd521:monsters-a-z/mages"
+    },
+    {
+      "id": "srd521:monsters-a-z/magmin",
+      "heading": "Magmin",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Magmin"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/manticore",
+      "heading": "Manticore",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Manticore"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/marilith",
+      "heading": "Marilith",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Marilith"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/medusa",
+      "heading": "Medusa",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Medusa"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/mephits",
+      "heading": "Mephits",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Mephits"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/mephits/dust-mephit",
+      "heading": "Dust Mephit",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Mephits",
+        "Dust Mephit"
+      ],
+      "parent": "srd521:monsters-a-z/mephits"
+    },
+    {
+      "id": "srd521:monsters-a-z/mephits/ice-mephit",
+      "heading": "Ice Mephit",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Mephits",
+        "Ice Mephit"
+      ],
+      "parent": "srd521:monsters-a-z/mephits"
+    },
+    {
+      "id": "srd521:monsters-a-z/mephits/magma-mephit",
+      "heading": "Magma Mephit",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Mephits",
+        "Magma Mephit"
+      ],
+      "parent": "srd521:monsters-a-z/mephits"
+    },
+    {
+      "id": "srd521:monsters-a-z/mephits/steam-mephit",
+      "heading": "Steam Mephit",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Mephits",
+        "Steam Mephit"
+      ],
+      "parent": "srd521:monsters-a-z/mephits"
+    },
+    {
+      "id": "srd521:monsters-a-z/merfolk-skirmisher",
+      "heading": "Merfolk Skirmisher",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Merfolk Skirmisher"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/merrow",
+      "heading": "Merrow",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Merrow"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/mimic",
+      "heading": "Mimic",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Mimic"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/minotaur-of-baphomet",
+      "heading": "Minotaur of Baphomet",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Minotaur of Baphomet"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/mummies",
+      "heading": "Mummies",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Mummies"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/mummies/mummy",
+      "heading": "Mummy",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Mummies",
+        "Mummy"
+      ],
+      "parent": "srd521:monsters-a-z/mummies"
+    },
+    {
+      "id": "srd521:monsters-a-z/mummies/mummy-lord",
+      "heading": "Mummy Lord",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Mummies",
+        "Mummy Lord"
+      ],
+      "parent": "srd521:monsters-a-z/mummies"
+    },
+    {
+      "id": "srd521:monsters-a-z/nalfeshnee",
+      "heading": "Nalfeshnee",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Nalfeshnee"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/night-hag",
+      "heading": "Night Hag",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Night Hag"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/nightmare",
+      "heading": "Nightmare",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Nightmare"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/noble",
+      "heading": "Noble",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Noble"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/ochre-jelly",
+      "heading": "Ochre Jelly",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Ochre Jelly"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/ogre",
+      "heading": "Ogre",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Ogre"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/oni",
+      "heading": "Oni",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Oni"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/otyugh",
+      "heading": "Otyugh",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Otyugh"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/owlbear",
+      "heading": "Owlbear",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Owlbear"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/pegasus",
+      "heading": "Pegasus",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Pegasus"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/phase-spider",
+      "heading": "Phase Spider",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Phase Spider"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/pirates",
+      "heading": "Pirates",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Pirates"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/pirates/pirate",
+      "heading": "Pirate",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Pirates",
+        "Pirate"
+      ],
+      "parent": "srd521:monsters-a-z/pirates"
+    },
+    {
+      "id": "srd521:monsters-a-z/pirates/pirate-captain",
+      "heading": "Pirate Captain",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Pirates",
+        "Pirate Captain"
+      ],
+      "parent": "srd521:monsters-a-z/pirates"
+    },
+    {
+      "id": "srd521:monsters-a-z/pit-fiend",
+      "heading": "Pit Fiend",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Pit Fiend"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/planetar",
+      "heading": "Planetar",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Planetar"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/priests",
+      "heading": "Priests",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Priests"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/priests/priest-acolyte",
+      "heading": "Priest Acolyte",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Priests",
+        "Priest Acolyte"
+      ],
+      "parent": "srd521:monsters-a-z/priests"
+    },
+    {
+      "id": "srd521:monsters-a-z/priests/priest",
+      "heading": "Priest",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Priests",
+        "Priest"
+      ],
+      "parent": "srd521:monsters-a-z/priests"
+    },
+    {
+      "id": "srd521:monsters-a-z/pseudodragon",
+      "heading": "Pseudodragon",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Pseudodragon"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/purple-worm",
+      "heading": "Purple Worm",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Purple Worm"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/quasit",
+      "heading": "Quasit",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Quasit"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/rakshasa",
+      "heading": "Rakshasa",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Rakshasa"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/red-dragons",
+      "heading": "Red Dragons",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Red Dragons"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/red-dragons/red-dragon-wyrmling",
+      "heading": "Red Dragon Wyrmling",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Red Dragons",
+        "Red Dragon Wyrmling"
+      ],
+      "parent": "srd521:monsters-a-z/red-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/red-dragons/young-red-dragon",
+      "heading": "Young Red Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Red Dragons",
+        "Young Red Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/red-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/red-dragons/adult-red-dragon",
+      "heading": "Adult Red Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Red Dragons",
+        "Adult Red Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/red-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/red-dragons/ancient-red-dragon",
+      "heading": "Ancient Red Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Red Dragons",
+        "Ancient Red Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/red-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/remorhaz",
+      "heading": "Remorhaz",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Remorhaz"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/roc",
+      "heading": "Roc",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Roc"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/roper",
+      "heading": "Roper",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Roper"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/rust-monster",
+      "heading": "Rust Monster",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Rust Monster"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/sahuagin-warrior",
+      "heading": "Sahuagin Warrior",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Sahuagin Warrior"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/salamander",
+      "heading": "Salamander",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Salamander"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/satyr",
+      "heading": "Satyr",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Satyr"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/scout",
+      "heading": "Scout",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Scout"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/sea-hag",
+      "heading": "Sea Hag",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Sea Hag"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/shadow",
+      "heading": "Shadow",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Shadow"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/shambling-mound",
+      "heading": "Shambling Mound",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Shambling Mound"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/shield-guardian",
+      "heading": "Shield Guardian",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Shield Guardian"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/silver-dragons",
+      "heading": "Silver Dragons",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Silver Dragons"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/silver-dragons/silver-dragon-wyrmling",
+      "heading": "Silver Dragon Wyrmling",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Silver Dragons",
+        "Silver Dragon Wyrmling"
+      ],
+      "parent": "srd521:monsters-a-z/silver-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/silver-dragons/young-silver-dragon",
+      "heading": "Young Silver Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Silver Dragons",
+        "Young Silver Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/silver-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/silver-dragons/adult-silver-dragon",
+      "heading": "Adult Silver Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Silver Dragons",
+        "Adult Silver Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/silver-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/silver-dragons/ancient-silver-dragon",
+      "heading": "Ancient Silver Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Silver Dragons",
+        "Ancient Silver Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/silver-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/skeletons",
+      "heading": "Skeletons",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Skeletons"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/skeletons/skeleton",
+      "heading": "Skeleton",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Skeletons",
+        "Skeleton"
+      ],
+      "parent": "srd521:monsters-a-z/skeletons"
+    },
+    {
+      "id": "srd521:monsters-a-z/skeletons/warhorse-skeleton",
+      "heading": "Warhorse Skeleton",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Skeletons",
+        "Warhorse Skeleton"
+      ],
+      "parent": "srd521:monsters-a-z/skeletons"
+    },
+    {
+      "id": "srd521:monsters-a-z/skeletons/minotaur-skeleton",
+      "heading": "Minotaur Skeleton",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Skeletons",
+        "Minotaur Skeleton"
+      ],
+      "parent": "srd521:monsters-a-z/skeletons"
+    },
+    {
+      "id": "srd521:monsters-a-z/solar",
+      "heading": "Solar",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Solar"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/specter",
+      "heading": "Specter",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Specter"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/sphinxes",
+      "heading": "Sphinxes",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Sphinxes"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/sphinxes/sphinx-of-wonder",
+      "heading": "Sphinx of Wonder",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Sphinxes",
+        "Sphinx of Wonder"
+      ],
+      "parent": "srd521:monsters-a-z/sphinxes"
+    },
+    {
+      "id": "srd521:monsters-a-z/sphinxes/sphinx-of-lore",
+      "heading": "Sphinx of Lore",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Sphinxes",
+        "Sphinx of Lore"
+      ],
+      "parent": "srd521:monsters-a-z/sphinxes"
+    },
+    {
+      "id": "srd521:monsters-a-z/sphinxes/sphinx-of-valor",
+      "heading": "Sphinx of Valor",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Sphinxes",
+        "Sphinx of Valor"
+      ],
+      "parent": "srd521:monsters-a-z/sphinxes"
+    },
+    {
+      "id": "srd521:monsters-a-z/spirit-naga",
+      "heading": "Spirit Naga",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Spirit Naga"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/sprite",
+      "heading": "Sprite",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Sprite"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/spy",
+      "heading": "Spy",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Spy"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/stirge",
+      "heading": "Stirge",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Stirge"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/stone-giant",
+      "heading": "Stone Giant",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Stone Giant"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/stone-golem",
+      "heading": "Stone Golem",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Stone Golem"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/storm-giant",
+      "heading": "Storm Giant",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Storm Giant"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/succubus",
+      "heading": "Succubus",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Succubus"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/tarrasque",
+      "heading": "Tarrasque",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Tarrasque"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/toughs",
+      "heading": "Toughs",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Toughs"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/toughs/tough",
+      "heading": "Tough",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Toughs",
+        "Tough"
+      ],
+      "parent": "srd521:monsters-a-z/toughs"
+    },
+    {
+      "id": "srd521:monsters-a-z/toughs/tough-boss",
+      "heading": "Tough Boss",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Toughs",
+        "Tough Boss"
+      ],
+      "parent": "srd521:monsters-a-z/toughs"
+    },
+    {
+      "id": "srd521:monsters-a-z/treant",
+      "heading": "Treant",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Treant"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/troll",
+      "heading": "Troll",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Troll"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/troll-limb",
+      "heading": "Troll Limb",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Troll Limb"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/unicorn",
+      "heading": "Unicorn",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Unicorn"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/vampires",
+      "heading": "Vampires",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Vampires"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/vampires/vampire-familiar",
+      "heading": "Vampire Familiar",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Vampires",
+        "Vampire Familiar"
+      ],
+      "parent": "srd521:monsters-a-z/vampires"
+    },
+    {
+      "id": "srd521:monsters-a-z/vampires/vampire-spawn",
+      "heading": "Vampire Spawn",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Vampires",
+        "Vampire Spawn"
+      ],
+      "parent": "srd521:monsters-a-z/vampires"
+    },
+    {
+      "id": "srd521:monsters-a-z/vampires/vampire",
+      "heading": "Vampire",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Vampires",
+        "Vampire"
+      ],
+      "parent": "srd521:monsters-a-z/vampires"
+    },
+    {
+      "id": "srd521:monsters-a-z/vrock",
+      "heading": "Vrock",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Vrock"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/warriors",
+      "heading": "Warriors",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Warriors"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/warrior-infantry",
+      "heading": "Warrior Infantry",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Warrior Infantry"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/warrior-veteran",
+      "heading": "Warrior Veteran",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Warrior Veteran"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/water-elemental",
+      "heading": "Water Elemental",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Water Elemental"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/werebear",
+      "heading": "Werebear",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Werebear"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/wereboar",
+      "heading": "Wereboar",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Wereboar"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/wererat",
+      "heading": "Wererat",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Wererat"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/weretiger",
+      "heading": "Weretiger",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Weretiger"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/werewolf",
+      "heading": "Werewolf",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Werewolf"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/white-dragons",
+      "heading": "White Dragons",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "White Dragons"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/white-dragons/white-dragon-wyrmling",
+      "heading": "White Dragon Wyrmling",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "White Dragons",
+        "White Dragon Wyrmling"
+      ],
+      "parent": "srd521:monsters-a-z/white-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/white-dragons/young-white-dragon",
+      "heading": "Young White Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "White Dragons",
+        "Young White Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/white-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/white-dragons/adult-white-dragon",
+      "heading": "Adult White Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "White Dragons",
+        "Adult White Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/white-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/white-dragons/ancient-white-dragon",
+      "heading": "Ancient White Dragon",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "White Dragons",
+        "Ancient White Dragon"
+      ],
+      "parent": "srd521:monsters-a-z/white-dragons"
+    },
+    {
+      "id": "srd521:monsters-a-z/wight",
+      "heading": "Wight",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Wight"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/will-o-wisp",
+      "heading": "Will-o’-Wisp",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Will-o’-Wisp"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/winter-wolf",
+      "heading": "Winter Wolf",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Winter Wolf"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/worg",
+      "heading": "Worg",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Worg"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/wraith",
+      "heading": "Wraith",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Wraith"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/wyvern",
+      "heading": "Wyvern",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Wyvern"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/xorn",
+      "heading": "Xorn",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Xorn"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/zombies",
+      "heading": "Zombies",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Zombies"
+      ],
+      "parent": "srd521:monsters-a-z"
+    },
+    {
+      "id": "srd521:monsters-a-z/zombies/zombie",
+      "heading": "Zombie",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Zombies",
+        "Zombie"
+      ],
+      "parent": "srd521:monsters-a-z/zombies"
+    },
+    {
+      "id": "srd521:monsters-a-z/zombies/ogre-zombie",
+      "heading": "Ogre Zombie",
+      "depth": 4,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Monsters A–Z",
+        "Zombies",
+        "Ogre Zombie"
+      ],
+      "parent": "srd521:monsters-a-z/zombies"
+    },
+    {
+      "id": "srd521:animals",
+      "heading": "Animals",
+      "depth": 2,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals"
+      ],
+      "parent": "srd521:system-reference-document-5-2-1"
+    },
+    {
+      "id": "srd521:animals/allosaurus",
+      "heading": "Allosaurus",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Allosaurus"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/ankylosaurus",
+      "heading": "Ankylosaurus",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Ankylosaurus"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/ape",
+      "heading": "Ape",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Ape"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/archelon",
+      "heading": "Archelon",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Archelon"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/baboon",
+      "heading": "Baboon",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Baboon"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/badger",
+      "heading": "Badger",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Badger"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/bat",
+      "heading": "Bat",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Bat"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/black-bear",
+      "heading": "Black Bear",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Black Bear"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/blood-hawk",
+      "heading": "Blood Hawk",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Blood Hawk"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/boar",
+      "heading": "Boar",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Boar"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/brown-bear",
+      "heading": "Brown Bear",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Brown Bear"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/camel",
+      "heading": "Camel",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Camel"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/cat",
+      "heading": "Cat",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Cat"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/constrictor-snake",
+      "heading": "Constrictor Snake",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Constrictor Snake"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/crab",
+      "heading": "Crab",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Crab"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/crocodile",
+      "heading": "Crocodile",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Crocodile"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/deer",
+      "heading": "Deer",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Deer"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/dire-wolf",
+      "heading": "Dire Wolf",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Dire Wolf"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/draft-horse",
+      "heading": "Draft Horse",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Draft Horse"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/eagle",
+      "heading": "Eagle",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Eagle"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/elephant",
+      "heading": "Elephant",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Elephant"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/elk",
+      "heading": "Elk",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Elk"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/flying-snake",
+      "heading": "Flying Snake",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Flying Snake"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/frog",
+      "heading": "Frog",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Frog"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-ape",
+      "heading": "Giant Ape",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Ape"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-badger",
+      "heading": "Giant Badger",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Badger"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-bat",
+      "heading": "Giant Bat",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Bat"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-boar",
+      "heading": "Giant Boar",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Boar"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-centipede",
+      "heading": "Giant Centipede",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Centipede"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-constrictor-snake",
+      "heading": "Giant Constrictor Snake",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Constrictor Snake"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-crab",
+      "heading": "Giant Crab",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Crab"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-crocodile",
+      "heading": "Giant Crocodile",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Crocodile"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-eagle",
+      "heading": "Giant Eagle",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Eagle"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-elk",
+      "heading": "Giant Elk",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Elk"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-fire-beetle",
+      "heading": "Giant Fire Beetle",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Fire Beetle"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-frog",
+      "heading": "Giant Frog",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Frog"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-goat",
+      "heading": "Giant Goat",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Goat"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-hyena",
+      "heading": "Giant Hyena",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Hyena"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-lizard",
+      "heading": "Giant Lizard",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Lizard"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-octopus",
+      "heading": "Giant Octopus",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Octopus"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-owl",
+      "heading": "Giant Owl",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Owl"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-rat",
+      "heading": "Giant Rat",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Rat"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-scorpion",
+      "heading": "Giant Scorpion",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Scorpion"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-seahorse",
+      "heading": "Giant Seahorse",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Seahorse"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-shark",
+      "heading": "Giant Shark",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Shark"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-spider",
+      "heading": "Giant Spider",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Spider"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-toad",
+      "heading": "Giant Toad",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Toad"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-venomous-snake",
+      "heading": "Giant Venomous Snake",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Venomous Snake"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-vulture",
+      "heading": "Giant Vulture",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Vulture"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-wasp",
+      "heading": "Giant Wasp",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Wasp"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-weasel",
+      "heading": "Giant Weasel",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Weasel"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/giant-wolf-spider",
+      "heading": "Giant Wolf Spider",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Giant Wolf Spider"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/goat",
+      "heading": "Goat",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Goat"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/hawk",
+      "heading": "Hawk",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Hawk"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/hippopotamus",
+      "heading": "Hippopotamus",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Hippopotamus"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/hunter-shark",
+      "heading": "Hunter Shark",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Hunter Shark"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/hyena",
+      "heading": "Hyena",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Hyena"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/jackal",
+      "heading": "Jackal",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Jackal"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/killer-whale",
+      "heading": "Killer Whale",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Killer Whale"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/lion",
+      "heading": "Lion",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Lion"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/lizard",
+      "heading": "Lizard",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Lizard"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/mammoth",
+      "heading": "Mammoth",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Mammoth"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/mastiff",
+      "heading": "Mastiff",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Mastiff"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/mule",
+      "heading": "Mule",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Mule"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/octopus",
+      "heading": "Octopus",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Octopus"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/owl",
+      "heading": "Owl",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Owl"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/panther",
+      "heading": "Panther",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Panther"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/piranha",
+      "heading": "Piranha",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Piranha"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/plesiosaurus",
+      "heading": "Plesiosaurus",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Plesiosaurus"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/polar-bear",
+      "heading": "Polar Bear",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Polar Bear"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/pony",
+      "heading": "Pony",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Pony"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/pteranodon",
+      "heading": "Pteranodon",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Pteranodon"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/rat",
+      "heading": "Rat",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Rat"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/raven",
+      "heading": "Raven",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Raven"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/reef-shark",
+      "heading": "Reef Shark",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Reef Shark"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/rhinoceros",
+      "heading": "Rhinoceros",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Rhinoceros"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/riding-horse",
+      "heading": "Riding Horse",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Riding Horse"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/saber-toothed-tiger",
+      "heading": "Saber-Toothed Tiger",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Saber-Toothed Tiger"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/scorpion",
+      "heading": "Scorpion",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Scorpion"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/seahorse",
+      "heading": "Seahorse",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Seahorse"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/spider",
+      "heading": "Spider",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Spider"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/swarm-of-bats",
+      "heading": "Swarm of Bats",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Swarm of Bats"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/swarm-of-insects",
+      "heading": "Swarm of Insects",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Swarm of Insects"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/swarm-of-piranhas",
+      "heading": "Swarm of Piranhas",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Swarm of Piranhas"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/swarm-of-rats",
+      "heading": "Swarm of Rats",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Swarm of Rats"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/swarm-of-ravens",
+      "heading": "Swarm of Ravens",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Swarm of Ravens"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/swarm-of-venomous-snakes",
+      "heading": "Swarm of Venomous Snakes",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Swarm of Venomous Snakes"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/tiger",
+      "heading": "Tiger",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Tiger"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/triceratops",
+      "heading": "Triceratops",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Triceratops"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/tyrannosaurus-rex",
+      "heading": "Tyrannosaurus Rex",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Tyrannosaurus Rex"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/venomous-snake",
+      "heading": "Venomous Snake",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Venomous Snake"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/vulture",
+      "heading": "Vulture",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Vulture"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/warhorse",
+      "heading": "Warhorse",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Warhorse"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/weasel",
+      "heading": "Weasel",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Weasel"
+      ],
+      "parent": "srd521:animals"
+    },
+    {
+      "id": "srd521:animals/wolf",
+      "heading": "Wolf",
+      "depth": 3,
+      "path": [
+        "System Reference Document 5.2.1",
+        "Animals",
+        "Wolf"
+      ],
+      "parent": "srd521:animals"
+    }
+  ]
+}

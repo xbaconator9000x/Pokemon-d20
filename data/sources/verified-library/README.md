@@ -1,0 +1,2 @@
+# Verified source library
+This directory is a standalone acquisition index, not an engine rules change. The existing source locator and compatibility resolver are unchanged. The exact open SRD PDF is available at the publisher download URL in master-manifest.json; validate its SHA-256 before use. The file path in the manifest is relative to the separately delivered source archive; the PDF itself is not mirrored here. No commercial source text or DM-only chapter files are stored here.
