@@ -34,14 +34,14 @@ export function engine(random=Math.random){
  }
  function applyHomebrewPack(profile,id,enabled=true){
   const packs=homebrewPacks();if(!Object.hasOwn(packs,id)||typeof enabled!=="boolean")throw Error("unknown content pack");const pack=packs[id],p=JSON.parse(JSON.stringify(profile));policy.validateProfile(p);p.homebrewPacks??=[];
-  if(enabled){if(!p.homebrewPacks.includes(id))p.homebrewPacks.push(id);for(const source of pack.sources)if(!p.enabled.includes(source))p.enabled.push(source);for(const o of pack.options)if(!p.options.some(v=>v.key===o.key&&v.source===o.source&&v.version===o.version))p.options.push(o)}
+  if(enabled){if(!p.homebrewPacks.includes(id))p.homebrewPacks.push(id);for(const source of pack.sources)if(!p.enabled.includes(source))p.enabled.push(source);for(const o of pack.options)if(!p.options.some(v=>v.key===o.key&&v.source===o.source&&v.version===o.version))p.options.push({...o,packManaged:id})}
   else p.homebrewPacks=p.homebrewPacks.filter(x=>x!==id);
   // Disabling the pack does not revoke separately enabled books or references.
   return policy.validateProfile(p)
  }
  function artificerOptions(profile){
   policy.validateProfile(profile);if(!profile.enabled.includes("efoa"))return [];
-  const list=["alchemist","armorer","artillerist","battle-smith","cartographer"];if(profile.enabled.includes("rthw")&&((profile.homebrewPacks??[]).includes("artificer-expanded")||profile.options.some(o=>o.key==="subclass:artificer:reanimator"&&o.source==="rthw")))list.push("reanimator");return list
+  const list=["alchemist","armorer","artillerist","battle-smith","cartographer"];if(profile.enabled.includes("rthw")&&((profile.homebrewPacks??[]).includes("artificer-expanded")||profile.options.some(o=>o.key==="subclass:artificer:reanimator"&&o.source==="rthw"&&!o.packManaged)))list.push("reanimator");return list
  }
 
  function rulePolicy(){
@@ -62,6 +62,7 @@ export function engine(random=Math.random){
    assert(["reference","manual-verified","implemented"].includes(o.status)&&typeof o.locator==="string"&&o.locator.trim(),"option needs provenance");
    assert(o.status!=="implemented","supplement implementation requires reviewed engine code, not save metadata");
    assert(o.compatibility==="2024"||o.compatibility==="adapted-legacy"||o.compatibility==="unreviewed","invalid compatibility");
+   if(o.packManaged!==undefined)assert(Object.hasOwn(homebrewPacks(),o.packManaged)&&homebrewPacks()[o.packManaged].options.some(x=>x.key===o.key&&x.source===o.source&&x.version===o.version),"invalid managed option");
    const id=o.key+"@"+o.source+"@"+o.version;assert(!ids.has(id),"duplicate option version");ids.add(id);
   }
   for(const h of p.houseRules)assert(h&&typeof h.id==="string"&&h.id.trim()&&typeof h.text==="string"&&h.text.trim(),"invalid house rule");
@@ -69,7 +70,7 @@ export function engine(random=Math.random){
  }
  function select(p,key){
   validateProfile(p);
-  const versions=p.options.filter(o=>o.key===key&&p.enabled.includes(o.source));
+  const versions=p.options.filter(o=>o.key===key&&p.enabled.includes(o.source)&&(!o.packManaged||(p.homebrewPacks??[]).includes(o.packManaged)));
   const required=requiredLatest[key];
   if(required&&!p.enabled.includes(required))return {status:"unavailable",reason:"revised source not enabled",required};
   if(required&&!versions.some(o=>o.source===required))return {status:"reference-required",required,reason:"revised option must be verified"};

@@ -78,3 +78,5 @@ Initial catalogue-to-encounter bridge: monsterTemplate supports Bandit, Guard an
 
 ## Optional content / Homebrew
 `artificer-expanded` registers the revised Artificer and six subclass references as a campaign-selectable Homebrew pack. Published provenance is retained (Eberron 2025; Reanimator in Ravenloft 2026). Use `homebrewPack` with `enabled:true`, `pack:'artificer-expanded'`, `playerApproved:true` outside combat before drafting. The draft lists all six options. Pack enablement adds reference sources and does not pretend mechanics are automated; disabling the pack does not revoke independently enabled sourcebooks or existing references. No full proprietary text copied. The supplied Classes index is a discovery link, not a blanket import of every linked page.
+
+Optional-content browser: `/web/homebrew.html`. Preview pack enablement and navigate source references; actual campaign changes use `homebrewPack`. Pack-owned references become inactive when disabled; independently registered references remain available. Existing sourcebook enablement remains unchanged.
