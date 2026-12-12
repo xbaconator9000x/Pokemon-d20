@@ -1,0 +1,20 @@
+# Campaign configuration and generation
+
+Use engine.defaultConfig(), validateConfig(), and newCampaign(spec). Generate an original title, premise, connected map registry and explicit companion profiles for each campaign. The DM may author these from player preferences; do not start until the player approves the configuration and character. Each campaign gets its own private save and ID; never overwrite an old campaign. The initial actor statistics are placeholders, not legal character builds. Only finalize supported builds or clearly agree to manual adjudication.
+
+Config options:
+- progression: xp or milestone; xpDistribution: individual or equal-party (each living party member receives the specified amount, not a split pool).
+- skillCheckXP: 0–1000; successful DM-designated meaningful checks with stable challenge IDs only, one award per challenge. Failed checks and repeated farming do not grant XP. XP thresholds and milestones queue pending levels; no automatic features or level-up choices.
+- genre: balanced, dungeon-crawler, sandbox, political, mystery, survival. Difficulty: gentle, standard, hard, lethal. These guide encounter design, not secret dice or HP alteration.
+- rulings: strict, flexible, rule-of-cool. Strict exceptions need player approval. A ruling records intent, rules reference, explanation, decision and any conditions. It does not grant arbitrary state changes: resolve supported actions afterward. If unsupported, explain and agree on adjudication rather than inventing an engine result.
+- mapDetail: simple, detailed, illustrated; fogOfWar; enemyHP hidden/exact.
+- companionAgency: independent/tactical-orders; conflict: low/organic/high. These are DM behavioral instructions, not forced conflict or automatic obedience.
+- worldClock: in-game only. notes: freely configurable campaign preferences.
+
+Use configure with explicit player approval outside combat. No retroactive XP conversion. In XP mode, reward with a unique awardId. In milestone mode, milestone queues advancement for explicitly named characters or all living party members. Changes are event logged.
+
+Maps: layered cells for terrain, walls, difficult ground and features; discovered cells and hidden features are distinct. Map IDs, links, geometry and token positions persist. registerMap/linkMaps/enterMap/revealMap/revealFeature are validated. Local map transitions use explicit party placement and in-world minutes. World/region map layers are overview data only, not tactical movement; map rendering is separate. Do not imply real visual line-of-sight/fog automation: the DM adjudicates visibility and reveals cells. Never expose undiscovered map contents or NPC secrets. New-map encounter spawning and multi-floor pathfinding remain pending.
+
+NPCs: store distinctive voice, worldview, motive, fear, boundary, flaw, values and goals. Changes require reason and preserve prior profile. Maintain directional relationships and knowledge. Conflict records can involve party members and non-party NPCs; preserve origin, parties and consequences. Do not manufacture conflict just to fill a scene. Let NPCs disagree, negotiate, refuse and change through earned events. Never decide the PC's inner state. These records inform GPT; they are not a fully autonomous narrative simulation.
+
+Resolution: understand intent; offer an explicit ruling only where needed; use checks with stated stakes, alternatives, noncombat outcomes and meaningful consequences. Record adjudication before applying supported mechanical actions. Do not treat narrative suggestions as completed transactions.

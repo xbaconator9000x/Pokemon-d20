@@ -137,3 +137,26 @@ function edgeTests(engine){
  return {assertions:n,revision:s.revision};
 }
 console.log(JSON.stringify(edgeTests(engine)));
+
+function campaignTests(engine){
+ const e=engine(()=>0.5);let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
+ const profile={voice:"Clipped",worldview:"Duty matters",motive:"Find missing brother",fear:"Failure",boundary:"No harm to prisoners",flaw:"Stubborn",values:["loyalty","justice"],goals:["Find brother"]};
+ const room=(id,name)=>({id,name,kind:"dungeon",width:8,height:6,scaleFeet:5,walls:[],difficult:[],terrain:[{x:1,y:1,type:"stone"},{x:4,y:4,type:"mud"}],features:[{id:"hidden-chest",kind:"chest",label:"Secret chest",x:4,y:4,hidden:true}],discovered:[{x:1,y:1}],links:[]});
+ const a=room("hall","Hall"),b=room("crypt","Crypt");a.links.push({to:"crypt",label:"Stairs",hidden:false});
+ const spec={id:"test-campaign",title:"Vault",premise:"Explore the vault",config:{...e.defaultConfig(),genre:"dungeon-crawler",xpDistribution:"equal-party",skillCheckXP:25},maps:[a,b],startMap:"hall",player:{name:"Hero",pos:{x:1,y:1}},companions:[{id:"ally",name:"Ally",pos:{x:2,y:1},profile}]};
+ let s=e.newCampaign(spec);const go=(type,extra={})=>{const r=e.resolve(s,{type,id:"c-"+s.revision,expectedRevision:s.revision,...extra});s=r.state;return r.details};
+ const reject=(type,extra)=>{let bad=false;const before=JSON.stringify(s);try{go(type,extra)}catch{bad=true}ok(bad&&JSON.stringify(s)===before,"reject "+type)};
+ ok(s.config.genre==="dungeon-crawler"&&s.revision===0,"new campaign");ok(!e.hud(s).map.features.length&&e.hud(s).map.terrain.length===1,"fog projection");
+ go("check",{actor:"pc",ability:"str",dc:5,challengeId:"door",meaningful:true});ok(s.actors.pc.xp===25&&s.actors.ally.xp===25,"equal award");
+ go("check",{actor:"pc",ability:"str",dc:5,challengeId:"door",meaningful:true});ok(s.actors.pc.xp===25,"no farming");
+ go("reward",{actor:"pc",xp:275,awardId:"quest-one",reason:"quest"});ok(s.progress.pendingLevels.pc===2&&s.progress.pendingLevels.ally===2&&s.actors.pc.level===1,"pending level not automatic");
+ reject("configure",{config:{...s.config,progression:"milestone"}});
+ go("configure",{config:{...s.config,progression:"milestone",rulings:"strict"},playerApproved:true});reject("reward",{actor:"pc",xp:10,awardId:"no-xp",reason:"quest"});
+ go("milestone",{milestoneId:"vault",reason:"quest completed",recipients:["pc"],dmApproved:true});ok(s.progress.pendingLevels.pc===3&&s.progress.pendingLevels.ally===2,"individual milestone");reject("milestone",{milestoneId:"vault",reason:"repeat",dmApproved:true});
+ reject("enterMap",{mapId:"crypt",positions:{pc:{x:1,y:1}},minutes:2});go("enterMap",{mapId:"crypt",positions:{pc:{x:1,y:1},ally:{x:2,y:1}},minutes:2,playerApproved:true});ok(s.activeMap==="crypt"&&s.clock.minute===542,"map transition");
+ go("revealMap",{cells:[{x:4,y:4}],dmApproved:true});ok(!e.hud(s).map.features.length,"secret not exposed by terrain reveal");go("revealFeature",{feature:"hidden-chest",dmApproved:true});ok(e.hud(s).map.features[0].id==="hidden-chest","reveal feature");
+ go("npcProfile",{npcId:"ally",name:"Ally",profile,dmApproved:true});go("conflict",{conflictId:"prisoner",parties:["pc","ally"],cause:"Prisoner decision",consequence:"Ally refuses",status:"active",dmApproved:true});ok(s.world.conflicts.prisoner.status==="active"&&!e.hud(s).party[1].profile,"secret profile");
+ reject("ruling",{intent:"Swing chandelier",decision:"allow",reason:"creative",ruleReference:"DM discretion",dmApproved:true});go("ruling",{intent:"Swing chandelier",decision:"conditional",reason:"plausible",ruleReference:"DM discretion",conditions:"Athletics DC 12",playerApproved:true,dmApproved:true});ok(s.world.rulings.length===1&&s.world.rulings[0].conditions==="Athletics DC 12","ruling logged");
+ const saved=JSON.parse(JSON.stringify(s));ok(JSON.stringify(e.hud(saved))===JSON.stringify(e.hud(s)),"resume");const other=e.newCampaign({...spec,id:"other"});ok(other.revision===0&&other.actors.pc.xp===0,"independent campaigns");return {assertions:n,revision:s.revision}
+}
+console.log(JSON.stringify(campaignTests(engine)));

@@ -105,17 +105,17 @@ export function engine(random=Math.random){
  const d20=(mode=0)=>{check([-1,0,1].includes(mode),"invalid roll mode");const dice=roll(mode?2:1,20);return {dice,value:mode===1?Math.max(...dice):mode===-1?Math.min(...dice):dice[0]}};
  const entity=(s,id)=>Object.hasOwn(s.actors,id)?s.actors[id]:fail("unknown actor "+id);
  const blocked=(s,p)=>s.map.walls.some(w=>w.x===p.x&&w.y===p.y);
- const occupied=(s,p,id)=>Object.values(s.actors).some(a=>a.id!==id&&a.hp>0&&a.pos.x===p.x&&a.pos.y===p.y);
+ const occupied=(s,p,id)=>Object.values(s.actors).some(a=>onMap(s,a)&&a.id!==id&&a.hp>0&&a.pos.x===p.x&&a.pos.y===p.y);
  const point=(s,p)=>p&&int(p.x,0,s.map.width-1)&&int(p.y,0,s.map.height-1);
  function validate(s){
-  check(s.schema===1&&int(s.revision,0,Number.MAX_SAFE_INTEGER),"invalid schema/revision");if(s.rules)policy.validateProfile(s.rules);if(s.characterDraft)check(s.characterDraft.status==="draft"&&s.characterDraft.readyForPlay===false,"invalid character draft");
+  check(s.schema===1&&int(s.revision,0,Number.MAX_SAFE_INTEGER),"invalid schema/revision");if(s.rules)policy.validateProfile(s.rules);if(s.config)validateConfig(s.config);if(s.maps){check(Object.hasOwn(s.maps,s.activeMap),"active map missing");for(const [id,m] of Object.entries(s.maps)){mapSpec(m);check(id===m.id&&m.links.every(l=>Object.hasOwn(s.maps,l.to)),"invalid map registry")}const m=s.maps[s.activeMap];check(m.scaleFeet===5&&s.map.width===m.width&&s.map.height===m.height&&JSON.stringify(s.map.walls)===JSON.stringify(m.walls)&&JSON.stringify(s.map.difficult)===JSON.stringify(m.difficult),"active geometry mismatch");}if(s.progress){check(Array.isArray(s.progress.awards)&&Array.isArray(s.progress.milestones)&&s.progress.pendingLevels&&new Set(s.progress.awards.map(a=>a.id)).size===s.progress.awards.length,"invalid progress ledger");}if(s.characterDraft)check(s.characterDraft.status==="draft"&&s.characterDraft.readyForPlay===false,"invalid character draft");
   check(s.map&&int(s.map.width,1,200)&&int(s.map.height,1,200)&&Array.isArray(s.map.walls)&&Array.isArray(s.map.difficult),"invalid map");
   check(Object.values(s.actors).filter(a=>a.control==="player").length===1,"exactly one player");
   for(const [id,a] of Object.entries(s.actors)){
    check(a.id===id&&["player","companion","enemy"].includes(a.control),"invalid actor");
    check(int(a.hp,0,a.maxHp)&&int(a.maxHp,1,100000)&&int(a.tempHp,0,100000),"invalid HP");
-   check(int(a.ac,1,100)&&int(a.speed,0,500)&&point(s,a.pos)&&!blocked(s,a.pos),"invalid statistics or position");
-   check(!a.hp||!occupied(s,a.pos,a.id),"overlapping actors");
+   check(int(a.ac,1,100)&&int(a.speed,0,500)&&(onMap(s,a)?point(s,a.pos)&&!blocked(s,a.pos):Object.hasOwn(s.maps,a.mapId)&&int(a.pos.x,0,s.maps[a.mapId].width-1)&&int(a.pos.y,0,s.maps[a.mapId].height-1)),"invalid statistics or position");
+   check(!onMap(s,a)||!a.hp||!occupied(s,a.pos,a.id),"overlapping actors");if(a.profile)profileSpec(a.profile);
    check(int(a.level,1,20)&&int(a.xp,0,1000000)&&int(a.gold,0,100000000),"invalid progression");
    check(int(a.death.success,0,3)&&int(a.death.failure,0,3)&&!(a.hp>0&&(a.death.success||a.death.failure||a.death.dead||a.death.stable)),"invalid death saves");
    check(Array.isArray(a.conditions)&&a.conditions.every(x=>["prone","poisoned","blinded","restrained","incapacitated","stunned","paralyzed","unconscious","deafened"].includes(x))&&new Set(a.conditions).size===a.conditions.length&&Array.isArray(a.inventory)&&Array.isArray(a.known)&&Array.isArray(a.spells)&&a.slots&&a.maxSlots,"invalid trackers");
@@ -131,6 +131,64 @@ export function engine(random=Math.random){
  function actor(id,name,control,x,y,over={}){
   return {id,name,control,level:1,xp:0,hp:12,maxHp:12,tempHp:0,ac:14,speed:30,pos:{x,y},ability:{str:2,dex:2,con:2,int:0,wis:0,cha:0},proficiency:2,attack:{name:"Sword",bonus:4,dice:1,sides:8,mod:2,range:5,type:"slashing"},hitDie:8,hitDice:1,slots:{},maxSlots:{},spells:[],inventory:[],gold:0,conditions:[],concentration:null,death:{success:0,failure:0,dead:false,stable:false},known:[],relationships:{},personality:null,...over};
  }
+
+ function key(x){return typeof x==="string"&&/^[a-z0-9][a-z0-9-]{0,79}$/.test(x)&&!["constructor","prototype"].includes(x)}
+ function words(x,max=2000){return typeof x==="string"&&x.trim().length>0&&x.length<=max}
+ function defaultConfig(){return {progression:"xp",xpDistribution:"individual",skillCheckXP:0,awardPolicy:"one-per-challenge",genre:"balanced",difficulty:"standard",rulings:"flexible",mapDetail:"detailed",fogOfWar:true,enemyHP:"hidden",companionAgency:"independent",conflict:"organic",worldClock:"in-game",notes:""}}
+ function validateConfig(c){
+  check(c&&typeof c==="object"&&!Array.isArray(c)&&Object.keys(c).length===Object.keys(defaultConfig()).length&&Object.keys(defaultConfig()).every(k=>Object.hasOwn(c,k)),"invalid campaign configuration");
+  for(const [k,values] of Object.entries({progression:["xp","milestone"],xpDistribution:["individual","equal-party"],awardPolicy:["one-per-challenge"],genre:["balanced","dungeon-crawler","sandbox","political","mystery","survival"],difficulty:["gentle","standard","hard","lethal"],rulings:["strict","flexible","rule-of-cool"],mapDetail:["simple","detailed","illustrated"],enemyHP:["hidden","exact"],companionAgency:["independent","tactical-orders"],conflict:["low","organic","high"],worldClock:["in-game"]}))check(values.includes(c[k]),"invalid campaign option: "+k);
+  check(int(c.skillCheckXP,0,1000)&&typeof c.fogOfWar==="boolean"&&typeof c.notes==="string"&&c.notes.length<=4000,"invalid settings");return c
+ }
+ function settings(s){return s.config??defaultConfig()}
+ function participants(s){return Object.values(s.actors).filter(a=>a.control!=="enemy"&&!a.death.dead)}
+ function progress(s){return s.progress??(s.progress={awards:[],milestones:[],pendingLevels:{}})}
+ const xpThresholds=[0,300,900,2700,6500,14000,23000,34000,48000,64000,85000,100000,120000,140000,165000,195000,225000,265000,305000,355000];
+ function queueLevel(s,a){const pr=progress(s);let target=a.level;while(target<20&&a.xp>=xpThresholds[target])target++;if(target>a.level)pr.pendingLevels[a.id]=Math.max(pr.pendingLevels[a.id]??0,target)}
+ function awardXP(s,id,amount,awardId,reason){
+  check(key(awardId)&&int(amount,0,100000)&&words(reason),"invalid XP award");const pr=progress(s);check(!pr.awards.some(x=>x.id===awardId),"challenge already rewarded");
+  check(settings(s).progression==="xp","XP disabled in milestone campaign");
+  const actor=entity(s,id);check(actor.control!=="enemy"&&!actor.death.dead,"invalid XP recipient");const recipients=settings(s).xpDistribution==="equal-party"?participants(s):[actor];
+  for(const a of recipients){a.xp+=amount;queueLevel(s,a)}
+  pr.awards.push({id:awardId,amount,recipients:recipients.map(a=>a.id),reason,revision:s.revision+1});return recipients.map(a=>a.id)
+ }
+ function cellKey(p){return p.x+","+p.y}
+ const terrainTypes=["grass","earth","stone","wood","sand","water","mud","snow","lava","road","carpet","rubble","vegetation"];
+ function mapSpec(m){
+  check(m&&key(m.id)&&words(m.name,100)&&["world","region","settlement","interior","dungeon","battlefield"].includes(m.kind)&&int(m.width,1,120)&&int(m.height,1,120),"invalid map identity or dimensions");
+  check([5,10,30,100,500,5280].includes(m.scaleFeet)&&(["interior","dungeon","battlefield"].includes(m.kind)?m.scaleFeet===5:true),"invalid map scale");
+  const at=p=>p&&int(p.x,0,m.width-1)&&int(p.y,0,m.height-1);
+  for(const k of ["walls","difficult","terrain","features","discovered"]){check(Array.isArray(m[k])&&m[k].length<=14400&&m[k].every(at),"invalid map layer "+k)}
+  for(const k of ["walls","difficult","terrain","discovered"])check(new Set(m[k].map(cellKey)).size===m[k].length,"duplicate map cell: "+k);
+  check(m.terrain.every(t=>terrainTypes.includes(t.type)),"invalid terrain type");
+  check(m.features.every(f=>key(f.id)&&words(f.label,100)&&["door","stairs","tree","pillar","water","furniture","landmark","trap","chest","light","cover","bridge","exit"].includes(f.kind)&&typeof f.hidden==="boolean"),"invalid map feature");
+  check(new Set(m.features.map(f=>f.id)).size===m.features.length,"duplicate map feature");
+  check(Array.isArray(m.links)&&m.links.every(l=>key(l.to)&&words(l.label,100)&&typeof l.hidden==="boolean"),"invalid map links");
+  return m
+ }
+ function currentMap(s){return s.maps?.[s.activeMap]??null}
+ function onMap(s,a){return !s.maps||a.mapId===s.activeMap}
+ function mapProjection(s,id=s.activeMap){
+  if(!s.maps)return copy(s.map);
+  check(Object.hasOwn(s.maps,id),"unknown map");const m=s.maps[id],fog=settings(s).fogOfWar,seen=new Set(m.discovered.map(cellKey)),visible=p=>!fog||seen.has(cellKey(p));
+  return {id:m.id,name:m.name,kind:m.kind,width:m.width,height:m.height,scaleFeet:m.scaleFeet,detail:settings(s).mapDetail,discovered:copy(m.discovered),fog,walls:m.walls.filter(visible),difficult:m.difficult.filter(visible),terrain:m.terrain.filter(visible),features:m.features.filter(f=>!f.hidden&&visible(f)),links:m.links.filter(l=>!l.hidden&&s.maps[l.to]?.discovered.length>0),tokens:id===s.activeMap?Object.values(s.actors).filter(a=>onMap(s,a)&&(a.control!=="enemy"||visible(a.pos)&&s.combat?.order.includes(a.id))).map(a=>({id:a.id,name:a.name,control:a.control,pos:copy(a.pos)})):[]}
+ }
+ function profileSpec(v){
+  check(v&&words(v.voice,300)&&words(v.worldview,500)&&words(v.motive,500)&&words(v.fear,500)&&words(v.boundary,500)&&words(v.flaw,500)&&Array.isArray(v.values)&&v.values.length>=2&&v.values.length<=10&&v.values.every(x=>words(x,100))&&Array.isArray(v.goals)&&v.goals.length>=1&&v.goals.length<=10&&v.goals.every(x=>words(x,300)),"incomplete NPC personality");
+  return v
+ }
+ function newCampaign(spec){
+  check(spec&&key(spec.id)&&words(spec.title,150)&&words(spec.premise,2000),"invalid campaign identity");const config=validateConfig(copy(spec.config??defaultConfig()));
+  check(Array.isArray(spec.maps)&&spec.maps.length>=1&&spec.maps.length<=100,"campaign needs authored maps");
+  const maps={};for(const m of spec.maps){mapSpec(m);check(!Object.hasOwn(maps,m.id),"duplicate map");maps[m.id]=copy(m)}for(const m of Object.values(maps))for(const l of m.links)check(Object.hasOwn(maps,l.to),"unresolved map link");
+  check(Object.hasOwn(maps,spec.startMap),"unknown starting map");
+  const m=maps[spec.startMap];check(m.scaleFeet===5,"start on a local map");check(Array.isArray(spec.companions)&&spec.companions.length<=5,"invalid party");check(spec.player&&words(spec.player.name,100)&&spec.player.pos,"player placeholder required");
+  const roster=[{id:"pc",name:spec.player.name,pos:spec.player.pos,control:"player"},...spec.companions.map(x=>({...x,control:"companion"}))],actors={};
+  for(const r of roster){check(key(r.id)&&!Object.hasOwn(actors,r.id)&&words(r.name,100)&&r.pos,"invalid roster");if(r.control==="companion")profileSpec(r.profile);actors[r.id]=actor(r.id,r.name,r.control,r.pos.x,r.pos.y,{mapId:m.id,...(r.profile?{profile:copy(r.profile)}:{})})}
+  for(const a of Object.values(actors))if(!m.discovered.some(p=>cellKey(p)===cellKey(a.pos)))m.discovered.push(copy(a.pos));
+  return validate({schema:1,revision:0,campaign:{id:spec.id,title:spec.title,premise:spec.premise},config,progress:{awards:[],milestones:[],pendingLevels:{}},rules:policy.defaultProfile(),clock:{day:1,minute:540},location:m.name,scene:{present:Object.keys(actors),summary:spec.premise},map:{width:m.width,height:m.height,walls:copy(m.walls),difficult:copy(m.difficult)},maps,activeMap:m.id,actors,combat:null,quests:{},world:{locations:{[m.name]:{visited:true}},factions:{},scheduled:[],rumours:[],npcs:{},conflicts:{},rulings:[]},events:[]})
+ }
+
  function demo(){
   return validate({schema:1,revision:0,rules:policy.defaultProfile(),clock:{day:1,minute:540},location:"Briarwatch",scene:{present:["pc","mira","aldric","nyssa"],summary:"The party meets at the old tollhouse."},map:{width:12,height:10,walls:[{x:5,y:3},{x:5,y:4}],difficult:[{x:4,y:5}]},actors:{
    pc:actor("pc","Player","player",2,5,{hp:12,maxHp:12,ac:18,hitDie:10,inventory:[{id:"healing-potion",qty:2}]}),
@@ -174,9 +232,9 @@ export function engine(random=Math.random){
  function speed(a){return has(a,"restrained","stunned","paralyzed","unconscious")?0:a.speed}
  function modeWith(mode,adv,dis){check([-1,0,1].includes(mode),"invalid roll mode");adv=adv||mode===1;dis=dis||mode===-1;return adv===dis?0:adv?1:-1}
  function dodgeActive(a){return !!a.dodging&&capable(a)&&speed(a)>0}
- function attackMode(s,a,t,mode,ranged=false,extraDis=false){const close=ranged&&Object.values(s.actors).some(p=>hostile(a,p)&&capable(p)&&distance(a.pos,p.pos)<=5&&sight(s,p.pos,a.pos));return modeWith(mode,has(t,"blinded","restrained","stunned","paralyzed","unconscious")||(has(t,"prone")&&distance(a.pos,t.pos)<=5),extraDis||has(a,"blinded","poisoned","prone","restrained")||(has(t,"prone")&&distance(a.pos,t.pos)>5)||(dodgeActive(t)&&sight(s,t.pos,a.pos))||close)}
+ function attackMode(s,a,t,mode,ranged=false,extraDis=false){const close=ranged&&Object.values(s.actors).some(p=>onMap(s,p)&&hostile(a,p)&&capable(p)&&distance(a.pos,p.pos)<=5&&sight(s,p.pos,a.pos));return modeWith(mode,has(t,"blinded","restrained","stunned","paralyzed","unconscious")||(has(t,"prone")&&distance(a.pos,t.pos)<=5),extraDis||has(a,"blinded","poisoned","prone","restrained")||(has(t,"prone")&&distance(a.pos,t.pos)>5)||(dodgeActive(t)&&sight(s,t.pos,a.pos))||close)}
  function weaponAttack(s,a,t,cmd){
-  check(t.id!==a.id&&!t.death.dead&&distance(a.pos,t.pos)<=a.attack.range&&sight(s,a.pos,t.pos),"target invalid/out of range");
+  check(onMap(s,t)&&t.id!==a.id&&!t.death.dead&&distance(a.pos,t.pos)<=a.attack.range&&sight(s,a.pos,t.pos),"target invalid/out of range");
   check([0,2,5].includes(cmd.cover??0),"invalid cover");const mode=attackMode(s,a,t,cmd.mode??0,a.attack.range>10&&!a.attack.melee,!!a.sapUntil);delete a.sapUntil;
   const r=d20(mode),blessBonus=bless(s,a.id),total=r.value+a.attack.bonus+blessBonus,hit=r.value===20||(r.value!==1&&total>=t.ac+(cmd.cover??0));const critical=hit&&(r.value===20||(distance(a.pos,t.pos)<=5&&has(t,"paralyzed","unconscious")));let dealt=0,raw=0,dice=[],concentration=null;
   if(hit){dice=roll(a.attack.dice*(critical?2:1),a.attack.sides);raw=Math.max(0,sum(dice)+a.attack.mod);dealt=mitigate(t,raw,a.attack.type);concentration=harm(s,t,dealt,critical);if(a.attack.mastery==="sap"&&t.hp>0&&s.combat)t.sapUntil={actor:a.id,round:s.combat.round+1}} 
@@ -196,7 +254,7 @@ export function engine(random=Math.random){
   const s=copy(input),c=s.combat,details={};const a=cmd.actor?entity(s,cmd.actor):null;
   if(c?.pending)check(cmd.type==="opportunity","resolve pending reaction before continuing");
   switch(cmd.type){
-   case "start":{check(!c,"already in combat");check(Array.isArray(cmd.participants)&&new Set(cmd.participants).size===cmd.participants.length&&cmd.participants.length>=2,"invalid participants");const entries=cmd.participants.map(id=>{const p=entity(s,id);check(p.hp>0&&!p.death.dead,"unavailable participant");const die=d20();return {id,die:die.value,total:die.value+p.ability.dex}}).sort((x,y)=>y.total-x.total||x.id.localeCompare(y.id));s.combat={round:1,index:0,order:entries.map(x=>x.id),initiative:entries,reactions:Object.fromEntries(entries.map(x=>[x.id,true]))};resetTurn(s);details.initiative=entries;break}
+   case "start":{check(!c,"already in combat");check(Array.isArray(cmd.participants)&&new Set(cmd.participants).size===cmd.participants.length&&cmd.participants.length>=2,"invalid participants");const entries=cmd.participants.map(id=>{const p=entity(s,id);check(onMap(s,p)&&p.hp>0&&!p.death.dead,"unavailable participant");const die=d20();return {id,die:die.value,total:die.value+p.ability.dex}}).sort((x,y)=>y.total-x.total||x.id.localeCompare(y.id));s.combat={round:1,index:0,order:entries.map(x=>x.id),initiative:entries,reactions:Object.fromEntries(entries.map(x=>[x.id,true]))};resetTurn(s);details.initiative=entries;break}
    case "move":{active(s,a.id);check(speed(a)>0,"speed is zero");check(Array.isArray(cmd.path)&&cmd.path.length>0,"path required");let total=0,from=a.pos;for(const p of cmd.path){total+=stepCost(s,a,p,from);from=p}check(c.economy.move>=total,"movement exceeded");Object.assign(details,advancePath(s,a,cmd.path));break}
    case "opportunity":{
     check(c?.pending?.type==="opportunity"&&a?.id===c.pending.reactors[0],"wrong reaction actor");check(["attack","decline"].includes(cmd.choice),"reaction choice required");
@@ -225,7 +283,7 @@ export function engine(random=Math.random){
     const spell=cmd.spell,level=cmd.level??(spell==="fire-bolt"?0:1),cantrip=spell==="fire-bolt",mod=a.ability[a.spellAbility??"int"];check(Number.isInteger(mod),"invalid spell ability");
     check(cantrip?level===0:int(level,1,9)&&a.slots[level]>0&&!c.economy.slotSpent,"slot unavailable");
     const ids=cmd.targets??[cmd.target];check(Array.isArray(ids)&&ids.length>0,"targets required");const ts=ids.map(id=>entity(s,id));const reach=spell==="cure-wounds"?5:spell==="healing-word"?60:spell==="bless"?30:120;
-    for(const t of ts)check(!t.death.dead&&distance(a.pos,t.pos)<=reach&&sight(s,a.pos,t.pos),"target invalid/out of range");
+    for(const t of ts)check(onMap(s,t)&&!t.death.dead&&distance(a.pos,t.pos)<=reach&&sight(s,a.pos,t.pos),"target invalid/out of range");
     spend(c,spell==="healing-word"?"bonus":"action");if(!cantrip){a.slots[level]--;c.economy.slotSpent=true}details.spell=spell;details.level=level;
     if(spell==="cure-wounds"||spell==="healing-word"){check(ts.length===1,"one target");const dice=roll(2*level,spell==="cure-wounds"?8:4),t=ts[0];heal(t,Math.max(0,sum(dice)+mod));Object.assign(details,{dice,target:t.id,hp:t.hp})}
     if(spell==="fire-bolt"){check(ts.length===1&&!ts[0].death.dead,"one living target");const t=ts[0],r=d20(attackMode(s,a,t,cmd.mode??0,true)),extra=bless(s,a.id),total=r.value+a.proficiency+mod+extra,hit=r.value===20||(r.value!==1&&total>=t.ac+(cmd.cover??0));check([0,2,5].includes(cmd.cover??0),"invalid cover");const critical=hit&&(r.value===20||(distance(a.pos,t.pos)<=5&&has(t,"paralyzed","unconscious")));const dice=hit?roll((1+[5,11,17].filter(x=>a.level>=x).length)*(critical?2:1),10):[];const raw=sum(dice),n=mitigate(t,raw,"fire");Object.assign(details,{...r,extra,total,hit,critical,dice,rawDamage:raw,damage:n,concentration:hit?harm(s,t,n,critical):null,targetHp:t.hp})}
@@ -236,11 +294,11 @@ export function engine(random=Math.random){
    case "dash":active(s,a.id);spend(c,"action");c.economy.move+=speed(a);break;
    case "endTurn":{check(c&&c.order[c.index]===a.id,"not current turn");c.index++;if(c.index===c.order.length){c.index=0;c.round++}details.nextActor=c.order[c.index];details.deathSave=resetTurn(s);break}
    case "endCombat":{check(c,"no combat");check(!Object.values(s.actors).some(p=>p.control==="enemy"&&p.hp>0&&c.order.includes(p.id))||cmd.dmReason,"active enemies require DM reason");s.combat=null;details.reason=cmd.dmReason||"enemies defeated";break}
-   case "check":{check(a&&a.hp>0&&Object.hasOwn(a.ability,cmd.ability)&&int(cmd.dc,1,40)&&[0,1,2].includes(cmd.proficiency??0),"invalid check");const r=d20(modeWith(cmd.mode??0,false,has(a,"poisoned"))),total=r.value+a.ability[cmd.ability]+a.proficiency*(cmd.proficiency??0);Object.assign(details,{...r,total,success:total>=cmd.dc});break}
+   case "check":{check(a&&a.hp>0&&Object.hasOwn(a.ability,cmd.ability)&&int(cmd.dc,1,40)&&[0,1,2].includes(cmd.proficiency??0),"invalid check");const r=d20(modeWith(cmd.mode??0,false,has(a,"poisoned"))),total=r.value+a.ability[cmd.ability]+a.proficiency*(cmd.proficiency??0);Object.assign(details,{...r,total,success:total>=cmd.dc});if(details.success&&s.config&&settings(s).progression==="xp"&&settings(s).skillCheckXP>0&&cmd.challengeId&&cmd.meaningful===true){const pr=progress(s);if(!pr.awards.some(x=>x.id===cmd.challengeId)){details.xpRecipients=awardXP(s,a.id,settings(s).skillCheckXP,cmd.challengeId,"Meaningful skill check: "+cmd.ability);details.xpAward=settings(s).skillCheckXP}}break}
    case "potion":{check(a&&a.hp>0,"invalid actor");if(c){active(s,a.id);spend(c,"bonus")}const p=a.inventory.find(i=>i.id==="healing-potion"&&i.qty>0);check(p,"no potion");p.qty--;const dice=roll(2,4);heal(a,sum(dice)+2);Object.assign(details,{dice,hp:a.hp});break}
    case "shortRest":{check(!c&&a.hp>0&&int(cmd.dice,0,a.hitDice),"invalid short rest");const dice=cmd.dice?roll(cmd.dice,a.hitDie):[];a.hitDice-=cmd.dice;heal(a,sum(dice.map(d=>Math.max(0,d+a.ability.con))));if(a.resources?.secondWind)a.resources.secondWind.current=Math.min(a.resources.secondWind.max,a.resources.secondWind.current+1);details.dice=dice;break}
    case "longRest":{check(!c&&a.hp>0&&cmd.dmApproved===true,"long rest requires DM eligibility");heal(a,a.maxHp);a.hitDice=a.level;a.slots=copy(a.maxSlots);a.concentration=null;if(a.resources?.secondWind)a.resources.secondWind.current=a.resources.secondWind.max;if(a.species==="human")a.heroicInspiration=true;break}
-   case "travel":{check(!c&&typeof cmd.location==="string"&&int(cmd.minutes,1,10080),"invalid travel");s.location=cmd.location;const minutes=s.clock.minute+cmd.minutes;s.clock.day+=Math.floor(minutes/1440);s.clock.minute=minutes%1440;s.world.locations[cmd.location]={...(s.world.locations[cmd.location]||{}),visited:true};break}
+   case "travel":{check(!s.maps,"mapped campaigns use enterMap");check(!c&&typeof cmd.location==="string"&&int(cmd.minutes,1,10080),"invalid travel");s.location=cmd.location;const minutes=s.clock.minute+cmd.minutes;s.clock.day+=Math.floor(minutes/1440);s.clock.minute=minutes%1440;s.world.locations[cmd.location]={...(s.world.locations[cmd.location]||{}),visited:true};break}
    case "rulesProfile":{
     check(!c,"source policy cannot change during combat");check(cmd.playerApproved===true,"source policy needs player approval");const p=copy(cmd.profile);policy.validateProfile(p);s.rules=p;details.enabled=p.enabled;break
    }
@@ -256,12 +314,22 @@ export function engine(random=Math.random){
    case "journal":{check(typeof cmd.summary==="string"&&Array.isArray(cmd.present)&&cmd.present.every(id=>s.actors[id]),"invalid scene");s.scene={summary:cmd.summary,present:cmd.present};break}
    case "knowledge":{check(a&&typeof cmd.fact==="string"&&typeof cmd.source==="string","knowledge needs source");a.known.push({fact:cmd.fact,source:cmd.source,revision:s.revision+1});break}
    case "quest":{const q=s.quests[cmd.quest];check(q&&int(cmd.progress,0,q.target)&&["active","completed","failed"].includes(cmd.status),"invalid quest update");q.progress=cmd.progress;q.status=cmd.status;break}
-   case "reward":{check(a&&int(cmd.xp??0,0,100000)&&int(cmd.gold??0,0,100000)&&typeof cmd.reason==="string","invalid reward");a.xp+=cmd.xp??0;a.gold+=cmd.gold??0;break}
+   case "reward":{check(a&&int(cmd.xp??0,0,100000)&&int(cmd.gold??0,0,100000)&&words(cmd.reason),"invalid reward");if(cmd.xp){if(s.config){details.recipients=awardXP(s,a.id,cmd.xp,cmd.awardId,cmd.reason)}else a.xp+=cmd.xp;}a.gold+=cmd.gold??0;break}
+   case "configure":{check(!c&&cmd.playerApproved===true,"configuration changes require approval outside combat");const cfg=validateConfig(copy(cmd.config));s.config=cfg;details.config=copy(cfg);break}
+   case "milestone":{check(!c&&settings(s).progression==="milestone"&&key(cmd.milestoneId)&&words(cmd.reason)&&cmd.dmApproved===true,"invalid milestone");const pr=progress(s);check(!pr.milestones.some(m=>m.id===cmd.milestoneId),"duplicate milestone");const eligible=participants(s),ids=cmd.recipients??eligible.map(a=>a.id);check(Array.isArray(ids)&&ids.length&&new Set(ids).size===ids.length&&ids.every(id=>eligible.some(a=>a.id===id)),"invalid milestone recipients");for(const id of ids){const p=entity(s,id);pr.pendingLevels[id]=Math.min(20,Math.max(p.level,pr.pendingLevels[id]??0)+1)}pr.milestones.push({id:cmd.milestoneId,reason:cmd.reason,recipients:ids,revision:s.revision+1});details.pendingLevels=copy(pr.pendingLevels);break}
+   case "registerMap":{check(!c&&s.maps&&cmd.dmApproved===true,"map registration requires a mapped campaign");const m=mapSpec(copy(cmd.map));check(!Object.hasOwn(s.maps,m.id)&&m.links.every(l=>l.to===m.id||Object.hasOwn(s.maps,l.to)),"duplicate map or unknown link");s.maps[m.id]=m;break}
+   case "linkMaps":{check(!c&&s.maps&&cmd.dmApproved===true&&Object.hasOwn(s.maps,cmd.from)&&Object.hasOwn(s.maps,cmd.to)&&cmd.from!==cmd.to&&words(cmd.label,100)&&typeof cmd.hidden==="boolean","invalid map link");const a=s.maps[cmd.from];check(!a.links.some(l=>l.to===cmd.to),"duplicate link");a.links.push({to:cmd.to,label:cmd.label,hidden:cmd.hidden});break}
+   case "enterMap":{check(!c&&s.maps&&Object.hasOwn(s.maps,cmd.mapId)&&cmd.playerApproved===true&&int(cmd.minutes,0,10080),"invalid map entry");const m=s.maps[cmd.mapId],old=currentMap(s);check(m.scaleFeet===5&&(m.id===old.id||old.links.some(l=>l.to===m.id&&!l.hidden)),"map must be connected and local");const pc=Object.values(s.actors).find(a=>a.control==="player");check(cmd.positions&&Object.hasOwn(cmd.positions,pc.id)&&Object.keys(cmd.positions).every(id=>Object.hasOwn(s.actors,id)&&onMap(s,s.actors[id])&&s.actors[id].control!=="enemy"),"invalid travelling party");s.activeMap=m.id;s.map={width:m.width,height:m.height,walls:copy(m.walls),difficult:copy(m.difficult)};for(const [id,pos] of Object.entries(cmd.positions)){const a=entity(s,id);a.mapId=m.id;a.pos=copy(pos);if(!m.discovered.some(p=>cellKey(p)===cellKey(pos)))m.discovered.push(copy(pos))}s.location=m.name;const minutes=s.clock.minute+cmd.minutes;s.clock.day+=Math.floor(minutes/1440);s.clock.minute=minutes%1440;s.scene={present:Object.keys(cmd.positions),summary:"Arrived at "+m.name};s.world.locations[m.name]={visited:true};break}
+   case "revealMap":{check(s.maps&&cmd.dmApproved===true&&Array.isArray(cmd.cells)&&cmd.cells.length<=14400,"invalid discovery");const m=currentMap(s);for(const pos of cmd.cells){check(int(pos.x,0,m.width-1)&&int(pos.y,0,m.height-1),"invalid discovery cell");if(!m.discovered.some(p=>cellKey(p)===cellKey(pos)))m.discovered.push(copy(pos))}break}
+   case "revealFeature":{check(s.maps&&cmd.dmApproved===true,"invalid feature reveal");const f=currentMap(s).features.find(f=>f.id===cmd.feature);check(f&&currentMap(s).discovered.some(p=>cellKey(p)===cellKey(f)),"feature location not discovered");f.hidden=false;break}
+   case "npcProfile":{check(cmd.dmApproved===true&&key(cmd.npcId)&&words(cmd.name,100)&&cmd.npcId!=="pc","invalid NPC profile");profileSpec(cmd.profile);s.world.npcs??={};const prev=s.world.npcs[cmd.npcId];check(!prev||words(cmd.reason),"personality change requires reason");const target=s.actors[cmd.npcId];check(!target||target.control!=="player","player personality is theirs");s.world.npcs[cmd.npcId]={name:cmd.name,profile:copy(cmd.profile),history:[...(prev?.history??[]),{revision:s.revision+1,reason:cmd.reason??"introduced",previous:prev?.profile??null}]};if(target)target.profile=copy(cmd.profile);break}
+   case "conflict":{check(cmd.dmApproved===true&&key(cmd.conflictId)&&Array.isArray(cmd.parties)&&cmd.parties.length>=2&&new Set(cmd.parties).size===cmd.parties.length&&cmd.parties.every(id=>Object.hasOwn(s.actors,id)||Object.hasOwn(s.world.npcs??{},id))&&words(cmd.cause)&&words(cmd.consequence)&&["latent","active","resolved","escalated"].includes(cmd.status),"invalid conflict");s.world.conflicts??={};const prev=s.world.conflicts[cmd.conflictId];if(prev)check(JSON.stringify(prev.parties)===JSON.stringify(cmd.parties),"conflict identity changed");s.world.conflicts[cmd.conflictId]={parties:copy(cmd.parties),cause:prev?.cause??cmd.cause,status:cmd.status,history:[...(prev?.history??[]),{revision:s.revision+1,consequence:cmd.consequence,status:cmd.status}]};break}
+   case "ruling":{check(cmd.dmApproved===true&&words(cmd.intent)&&words(cmd.reason)&&["raw","allow","conditional","deny"].includes(cmd.decision)&&words(cmd.ruleReference,500),"invalid DM ruling");check(cmd.decision!=="conditional"||words(cmd.conditions),"conditional ruling requires conditions");check(settings(s).rulings!=="strict"||["raw","deny"].includes(cmd.decision)||cmd.playerApproved===true,"strict campaign exception needs approval");s.world.rulings??=[];s.world.rulings.push({revision:s.revision+1,intent:cmd.intent,decision:cmd.decision,reason:cmd.reason,ruleReference:cmd.ruleReference,conditions:cmd.conditions??null});details.decision=cmd.decision;break}
    default:fail("unsupported command: "+cmd.type);
   }
   s.revision++;s.events.push({revision:s.revision,id:cmd.id,command:copy(cmd),details});return {state:validate(s),details};
  }
- function hud(s){validate(s);return {revision:s.revision,clock:s.clock,location:s.location,scene:s.scene,combat:s.combat,characterDraft:s.characterDraft??null,party:Object.values(s.actors).filter(a=>a.control!=="enemy").map(({known,relationships,personality,...publicActor})=>publicActor),enemies:Object.values(s.actors).filter(a=>a.control==="enemy"&&s.combat?.order.includes(a.id)).map(a=>({id:a.id,name:a.name,pos:a.pos,defeated:a.death.dead,wounded:a.hp<a.maxHp})),map:s.map,quests:s.quests}}
+ function hud(s){validate(s);const map=mapProjection(s);return {revision:s.revision,campaign:s.campaign??null,config:settings(s),progress:s.progress??null,clock:s.clock,location:s.location,scene:s.scene,combat:s.combat,characterDraft:s.characterDraft??null,party:Object.values(s.actors).filter(a=>a.control!=="enemy").map(({known,relationships,personality,profile,...publicActor})=>publicActor),enemies:Object.values(s.actors).filter(a=>a.control==="enemy"&&s.combat?.order.includes(a.id)&&(!s.maps||map.tokens.some(t=>t.id===a.id))).map(a=>({id:a.id,name:a.name,pos:a.pos,defeated:a.death.dead,wounded:a.hp<a.maxHp,...(settings(s).enemyHP==="exact"?{hp:a.hp,maxHp:a.maxHp,ac:a.ac}:{})})),map,quests:s.quests}}
  function propose(s,id){
   validate(s);const a=entity(s,id),c=s.combat;check(c&&a.control!=="player","NPC turns only");
   const command=(type,extra={})=>({type,actor:id,id:"npc-"+s.revision+"-"+id,expectedRevision:s.revision,...extra});
@@ -283,5 +351,5 @@ export function engine(random=Math.random){
   }
   return command("endTurn");
  }
- return {demo,validate,resolve,hud,roll,d20,distance,propose,sourceCatalog,rulePolicy,characterDraft,starterBuild};
+ return {demo,validate,resolve,hud,roll,d20,distance,propose,sourceCatalog,rulePolicy,characterDraft,starterBuild,defaultConfig,validateConfig,newCampaign,mapProjection};
 }
