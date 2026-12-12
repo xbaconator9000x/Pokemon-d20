@@ -1,0 +1,30 @@
+{
+  "curse-of-strahd": {
+    "id": "curse-of-strahd",
+    "title": "Curse of Strahd",
+    "publisher": "Wizards of the Coast",
+    "year": 2016,
+    "edition": "2014-5e",
+    "levels": [
+      1,
+      10
+    ],
+    "genre": "gothic horror",
+    "url": "https://www.dndbeyond.com/sources/dnd/cos",
+    "availability": "source-required"
+  },
+  "descent-into-avernus": {
+    "id": "descent-into-avernus",
+    "title": "Baldur's Gate: Descent into Avernus",
+    "publisher": "Wizards of the Coast",
+    "year": 2019,
+    "edition": "2014-5e",
+    "levels": [
+      1,
+      13
+    ],
+    "genre": "dark fantasy",
+    "url": "https://www.dndbeyond.com/sources/dnd/bgdia",
+    "availability": "source-required"
+  }
+}

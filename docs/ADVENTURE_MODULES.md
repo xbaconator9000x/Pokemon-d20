@@ -1,0 +1,9 @@
+# Published adventure modules
+
+Public registry: Curse of Strahd and Baldur's Gate: Descent into Avernus. Both require an authorized source; this repository does not contain their adventure text, maps, encounters or secrets.
+
+A private pack has schema dmgpt-adventure-1, id, title, kind (published/original), edition, version, sourceUrl for published, entry, and nodes [{id,title,locator,links,playerTitle?,level?}]. Nodes can branch and cycle. Locators identify actual sections in a privately accessible source; never fabricate a locator. Keep private packs and raw saves out of GitHub.
+
+Attach with attachAdventure (playerApproved, dmApproved, authorizedSource for published). At each scene, inspect the source and record reviewAdventureNode with exact locator, reason, dmApproved and sourceInspected. adventureGate reports the review ledger state; it cannot independently verify access or fidelity. Stop and request missing source instead of improvising published facts. Use advanceAdventure for player-approved transitions and review each revisit. Record discovered facts with adventureDiscovery; keep undiscovered information and plans out of player-facing projection. Record rules/difficulty/consequence changes via adventureAdaptation. Difficulty and table preferences require player approval. Original 2014 narrative can use revised 2024 combat with explicit conversions. No automatic encounter imports or chapter maps yet.
+
+The DM protocol is a workflow requirement, not a universal mechanical block on all engine commands. Raw save and events are DM-private; hud exposes only adventure title, optional player-facing location and explicitly revealed discoveries. Other existing HUD fields have their own visibility rules. Local interfaces do not provide authenticated multiplayer or secure server-side access control.
