@@ -57,3 +57,6 @@ Run `python -m http.server 8000` in the repository root and open `http://localho
 
 ### Environmental interaction
 Doors have persistent open/closed/locked state and change collision and both occlusion channels. An adjacent actor may open/close an unlocked door using one free object interaction per turn (additional Utilize actions not implemented). `forcedDrop` resolves a DM-confirmed adjacent ledge displacement, typed fall damage and prone per 2024 rules, not an automatic shove or jumping implementation. Source: https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary . The browser now renders a ghost token while dragging before confirmation.
+
+## Isometric map view
+The browser demo now defaults to a 2.5D isometric projection, with an optional overhead toggle. Raised platforms, wall faces, stairs, obstacles and tokens derive from the same projected map and movement state. Click/drag picking uses data coordinates on SVG faces. See assets/watchtower-isometric.svg and the mobile PNG artifact when generated. This is a depth-sorted 2D renderer, not stacked-floor 3D; browser/touch QA remains pending.

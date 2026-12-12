@@ -215,3 +215,8 @@ function environmentTests(engine){
  return {assertions:n,revision:s.revision}
 }
 console.log(JSON.stringify(environmentTests(engine)));
+
+function isoTests(engine){
+ const e=engine(()=>.5);let n=0;const ok=(b,m)=>{if(!b)throw Error(m);n++};const m={name:"Tower & court",width:4,height:3,scaleFeet:5,fog:true,discovered:[{x:0,y:0},{x:1,y:0},{x:2,y:0}],visible:[{x:0,y:0},{x:1,y:0},{x:2,y:0}],elevation:[{x:1,y:0,z:10}],walls:[{x:2,y:0}],features:[{x:3,y:1,kind:"chest",label:"Secret",hidden:true}],tokens:[{name:"Player",control:"player",pos:{x:0,y:0}},{name:"Hidden guard",control:"enemy",pos:{x:3,y:1}}]};const svg=e.renderIsometric(m,{path:[{x:1,y:0}]});ok(svg.includes("Tower &amp; court"),"escaped title");ok(svg.includes("+10ft")&&svg.includes('data-x="1" data-y="0"'),"elevation and pick coordinates");ok(svg.includes("#a5e2a9"),"route highlight");ok(!svg.includes("Secret")&&!svg.includes("#b64c41"),"fog hides secrets and enemy");ok(svg===e.renderIsometric(JSON.parse(JSON.stringify(m)),{path:[{x:1,y:0}]}),"deterministic rendering");ok(e.renderIsometric(e.hud(e.demo()).map).includes("YOU"),"legacy map support");return {assertions:n,revision:0}
+}
+console.log(JSON.stringify(isoTests(engine)));

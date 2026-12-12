@@ -245,6 +245,50 @@ export function engine(random=Math.random){
  for(const t of m.tokens??[]){const cx=(t.pos.x+.5)*unit,cy=(t.pos.y+.5)*unit;if(m.fog&&t.control==="enemy"&&!seen.has(t.pos.x+","+t.pos.y))continue;const color=t.control==="player"?"#3879bd":t.control==="enemy"?"#a13c37":"#478854";put('<g><title>'+esc(t.name)+'</title>');circle(cx,cy,unit*.35,color,'stroke="#f4ead0" stroke-width="1.7"');text(cx,cy+unit*.11,t.control==="player"?"YOU":t.name.slice(0,2).toUpperCase(),unit*.25,'font-weight="bold" text-anchor="middle"');put('</g>')}
  put('</g>');text(9,H+top+16,"Blue: player  ·  Green: ally  ·  Red: enemy",Math.min(11,W/35));text(9,H+top+30,m.fog?"Dark cells: unexplored":"All mapped cells shown",10);put('</svg>');return parts.join("\n");
 }
+
+ function renderIsometric(m,options={}){
+ const u=options.unit??42;if(!Number.isInteger(u)||u<20||u>80||!m||!Number.isInteger(m.width)||!Number.isInteger(m.height)||m.width<1||m.height<1||m.width>120||m.height>120)throw Error("invalid isometric map");
+ const esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const key=p=>p.x+","+p.y,seen=new Set((m.discovered??[]).map(key)),live=m.visible?new Set(m.visible.map(key)):null,terrain=new Map((m.terrain??[]).map(p=>[key(p),p.type])),heights=new Map((m.elevation??[]).map(p=>[key(p),p.z])),walls=new Set((m.walls??[]).map(key)),rough=new Set((m.difficult??[]).map(key));
+ const obstacles=new Map();for(const o of m.obstacles??[]){if(!o.hidden){const k=key(o);obstacles.set(k,[...(obstacles.get(k)??[]),o])}}
+ const tokens=new Map();for(const t of m.tokens??[]){const k=key(t.pos);if(!m.fog||t.control!=="enemy"||seen.has(k)&&(!live||live.has(k)))tokens.set(k,[...(tokens.get(k)??[]),t])}
+ const features=new Map();for(const f of m.features??[]){if(!f.hidden){const k=key(f);features.set(k,[...(features.get(k)??[]),f])}}
+ const palette={grass:"#637951",earth:"#a18a65",stone:"#8b8b80",wood:"#b29263",sand:"#cbb88b",water:"#497f99",mud:"#80654d",snow:"#c8d3db",lava:"#bd5436",road:"#a99b80",carpet:"#783f52",rubble:"#857d69",vegetation:"#3a593e"};
+ const H=(Math.max(0,...heights.values())+Math.max(10,...(m.obstacles??[]).map(o=>o.height)))*u/7.5+48,originX=m.height*u/2+24,originY=H,W=(m.width+m.height)*u/2+48,V=H+(m.width+m.height)*u/4+Math.max(0,-Math.min(0,...heights.values()))*u/7.5+52;
+ const project=(x,y,z)=>[originX+(x-y)*u/2,originY+(x+y)*u/4-z*u/7.5],parts=[];
+ const poly=(pts,fill,extra="")=>parts.push('<polygon points="'+pts.map(p=>p.join(",")).join(" ")+'" fill="'+fill+'" '+extra+'/>');
+ const line=(a,b,color,width=1,extra="")=>parts.push('<path d="M'+a.join(" ")+' L'+b.join(" ")+'" stroke="'+color+'" stroke-width="'+width+'" fill="none" '+extra+'/>');
+ const ellipse=(p,rx,ry,fill,extra="")=>parts.push('<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" '+extra+'/>');
+ const text=(p,label,size=10,extra="")=>parts.push('<text x="'+p[0]+'" y="'+p[1]+'" fill="#f4efe0" font-size="'+size+'" font-family="system-ui,sans-serif" '+extra+'>'+esc(label)+'</text>');
+ function prism(x,y,z,top,inset,fill,left,right,attrs=""){
+  const a=project(x+inset,y+inset,top),b=project(x+1-inset,y+inset,top),c=project(x+1-inset,y+1-inset,top),d=project(x+inset,y+1-inset,top);
+  const B=project(x+1-inset,y+inset,z),C=project(x+1-inset,y+1-inset,z),D=project(x+inset,y+1-inset,z);
+  if(top>z){poly([b,c,C,B],right,'stroke="#252923" stroke-width=".7" '+attrs);poly([d,c,C,D],left,'stroke="#252923" stroke-width=".7" '+attrs)}
+  poly([a,b,c,d],fill,'stroke="#30372e" stroke-width=".65" '+attrs);
+  return [a,b,c,d]
+ }
+ parts.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+V+'" role="img" aria-label="'+esc((m.name??"Battlefield")+" isometric view")+'">','<rect width="'+W+'" height="'+V+'" fill="#202722"/>');
+ text([12,20],m.name??"Battlefield",15,'font-weight="bold"');text([12,36],"Isometric · "+(m.scaleFeet??5)+" ft / tile",10);
+ const route=new Set((options.path??[]).map(key)),dest=options.destination?key(options.destination):null;
+ // Painter ordering by depth, then x. Only use projected data; no private geometry.
+ for(let depth=0;depth<=m.width+m.height-2;depth++)for(let x=Math.max(0,depth-m.height+1);x<=Math.min(m.width-1,depth);x++){
+  const y=depth-x,k=key({x,y}),known=!m.fog||seen.has(k),z=known?heights.get(k)??0:0,dim=known&&m.fog&&live&&!live.has(k),attrs='data-x="'+x+'" data-y="'+y+'"';
+  parts.push('<g '+attrs+'>');
+  const type=terrain.get(k)??"stone",color=known?(palette[type]??palette.stone):"#303933",floor=prism(x,y,Math.min(-1,z-1),z,0,color,known?"#655b49":"#212b24",known?"#4d493c":"#202a23",attrs);
+  if(known&&m.detail!=="simple"){const [a,b,c,d]=floor;if(type==="wood"){for(const t of [.25,.5,.75])line(project(x+t,y,z+.01),project(x+t,y+1,z+.01),"#685438",.7)}else if(type==="water"){line(project(x+.15,y+.35,z),project(x+.85,y+.35,z),"#91bdca",1);line(project(x+.25,y+.7,z),project(x+.7,y+.7,z),"#91bdca",.8)}else{line(project(x+.1,y+.25,z),project(x+.45,y+.25,z),"#d3d1ae",.7,'opacity=".3"');}}
+  if(known&&rough.has(k))for(const [dx,dy] of [[.25,.25],[.65,.35],[.45,.7]])ellipse(project(x+dx,y+dy,z),u*.09,u*.05,"#5c594e",'stroke="#b1a48a" stroke-width=".6"');
+  if(route.has(k)||dest===k)poly(floor,route.has(k)?"#4eae7644":"#bf565644",'stroke="'+(route.has(k)?"#a5e2a9":"#f18d81")+'" stroke-width="2" '+attrs);
+  if(known&&z)text(project(x+.18,y+.62,z+.15),(z>0?"+":"")+z+"ft",8,'paint-order="stroke" stroke="#33382c" stroke-width="2"');
+  if(known&&walls.has(k)){prism(x,y,z,z+10,.03,"#a3a69a","#656e64","#4e584e",attrs);for(const h of [3,6]){line(project(x+.97,y+.03,z+h),project(x+.97,y+.97,z+h),"#abb1a0",.6);line(project(x+.03,y+.97,z+h),project(x+.97,y+.97,z+h),"#92998c",.6)}}
+  if(known)for(const o of obstacles.get(k)??[]){if(o.open){line(project(x+.1,y+.1,z),project(x+.1,y+.9,z),"#93c99a",2);continue}const glass=!o.blocksSight&&o.blocksEffect,fill=glass?"#92c9d6":"#b6a78a";prism(x,y,z,z+o.height,.14,fill,glass?"#59899a":"#87765b",glass?"#416d7e":"#645641",attrs+(glass?' opacity=".68"':""))}
+  if(known)for(const f of features.get(k)??[]){const center=project(x+.5,y+.5,z);if(f.kind==="tree"){line(center,project(x+.5,y+.5,z+6),"#78563a",4);ellipse(project(x+.5,y+.5,z+6),u*.3,u*.22,"#41633e",'stroke="#2a432f" stroke-width="1"');ellipse(project(x+.4,y+.4,z+8),u*.23,u*.18,"#6b8750")}else if(f.kind==="stairs"){for(let j=0;j<4;j++){const h=j*.8;line(project(x+j*.2,y+.08,z+h),project(x+j*.2,y+.92,z+h),"#f0d49a",2)}}else if(f.kind==="light"){ellipse(project(x+.5,y+.5,z+2),u*.13,u*.09,"#e9b95c",'opacity=".8"')}else if(["furniture","chest","cover","pillar"].includes(f.kind)){prism(x,y,z,z+(f.kind==="pillar"?7:3),.22,"#b28c5f","#846443","#624d37",attrs)}}
+  if(dim)poly(floor,"#11191666",'pointer-events="none"');
+  for(const t of tokens.get(k)??[]){const foot=project(x+.5,y+.5,z+.1),body=project(x+.5,y+.5,z+3.2),color=t.control==="player"?"#478cdd":t.control==="enemy"?"#b64c41":"#5c9e66";ellipse(foot,u*.25,u*.12,"#111b17",'opacity=".7"');ellipse(body,u*.21,u*.28,color,'stroke="#f2e4c7" stroke-width="1.6" '+attrs);text([body[0],body[1]+3],t.control==="player"?"YOU":t.name.slice(0,2).toUpperCase(),8,'text-anchor="middle" font-weight="bold" pointer-events="none"');}
+  parts.push('</g>');
+ }
+ text([12,V-13],"Raised surfaces and walls are drawn from the same tactical geometry.",10);
+ parts.push("</svg>");return parts.join("\n");
+}
  function demo(){
   return validate({schema:1,revision:0,rules:policy.defaultProfile(),clock:{day:1,minute:540},location:"Briarwatch",scene:{present:["pc","mira","aldric","nyssa"],summary:"The party meets at the old tollhouse."},map:{width:12,height:10,walls:[{x:5,y:3},{x:5,y:4}],difficult:[{x:4,y:5}]},actors:{
    pc:actor("pc","Player","player",2,5,{hp:12,maxHp:12,ac:18,hitDie:10,inventory:[{id:"healing-potion",qty:2}]}),
@@ -443,5 +487,5 @@ export function engine(random=Math.random){
   }
   return command("endTurn");
  }
- return {demo,validate,resolve,hud,roll,d20,distance,propose,sourceCatalog,rulePolicy,characterDraft,starterBuild,defaultConfig,validateConfig,newCampaign,mapProjection,renderMap,planPath,coverBetween,distance3,elevation};
+ return {demo,validate,resolve,hud,roll,d20,distance,propose,sourceCatalog,rulePolicy,characterDraft,starterBuild,defaultConfig,validateConfig,newCampaign,mapProjection,renderMap,renderIsometric,planPath,coverBetween,distance3,elevation};
 }
