@@ -1,9 +1,9 @@
 {
   "name": "dungeonmaster-gpt",
-  "version": "0.1.0",
+  "version": "0.10.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node test.mjs"
+    "test": "node test.mjs && node board-test.mjs"
   }
 }

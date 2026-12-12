@@ -66,3 +66,5 @@ The browser demo now defaults to a 2.5D isometric projection, with an optional o
 
 ## Lightweight 3D modular tabletop
 Serve repository root with `python -m http.server 8000` and open `/web/board.html`. Native WebGL, orthographic orbit/tilt/pan/zoom, low-poly procedural reusable mesh catalogue, depth-tested face picking, local player movement and DM asset editing. The fictional Ashen Gate example uses persistent asset transforms and compiled tactical geometry. The local DM toggle is not authentication; multiplayer/private save bridge and browser QA remain pending. Visual detail is intentionally simplified; wall and object collision occupies grid cells, not precise mesh outlines. Use `node board-test.mjs` for pure scene/projection tests.
+
+DM asset dragging now has Move and Resize footprint modes; height is editable in feet. The asset anchor stays fixed when resizing. Both modes preview numeric transforms and require Apply to commit. Browser QA workflow uses headless Chromium and uploads screenshot evidence; inspect the workflow before claiming it passed.

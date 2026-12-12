@@ -1,0 +1,30 @@
+import { chromium } from 'playwright';
+import { mkdir } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+try{
+ const page=await browser.newPage({viewport:{width:1000,height:950}});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8000/web/board.html');
+ await page.waitForFunction(()=>document.querySelector('#stats').textContent.includes('Save 1'));
+ const canvas=page.locator('#canvas');await canvas.waitFor();
+ await mkdir('evidence',{recursive:true});
+ await page.screenshot({path:'evidence/castle-initial.png',fullPage:true});
+ const rect=await canvas.boundingBox();assert(rect&&rect.width>500);
+ const original=await canvas.screenshot();
+ await page.mouse.move(rect.x+12,rect.y+12);await page.mouse.down();await page.mouse.move(rect.x+160,rect.y+72,{steps:8});await page.mouse.up();
+ const rotated=await canvas.screenshot();assert(!original.equals(rotated),'camera drag must change rendered image');
+ assert.match(await page.locator('#stats').innerText(),/Save 1/,'camera cannot advance campaign');
+ await page.screenshot({path:'evidence/castle-rotated.png',fullPage:true});
+ await page.selectOption('#mode','dm');await page.selectOption('#kit','crate');await page.fill('#x','2');await page.fill('#y','9');await page.click('#place');
+ await page.waitForFunction(()=>document.querySelector('#stats').textContent.includes('Save 2'));
+ await page.fill('#width','2');await page.click('#apply');await page.waitForFunction(()=>document.querySelector('#stats').textContent.includes('Save 3'));
+ await page.click('#save');const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('dmgpt-modular-demo')));
+ assert(saved.maps.castle.assets.some(a=>a.asset==='crate'&&a.x===2&&a.y===9&&a.width===2));
+ assert(saved.maps.castle.obstacles.some(o=>o.x===3&&o.y===9&&o.blocksMove));
+ await page.screenshot({path:'evidence/castle-editor.png',fullPage:true});
+ await page.selectOption('#mode','player');assert(await page.locator('#editor').isHidden());
+ await page.click('#reset');await page.click('#load');await page.waitForFunction(()=>document.querySelector('#stats').textContent.includes('Save 3'));
+ assert.deepEqual(errors,[]);
+ console.log('Browser checks passed: initial WebGL render, orbit changes pixels without save mutation, placement, resize, compiled collision, player UI guard and local reload.');
+}finally{await browser.close()}

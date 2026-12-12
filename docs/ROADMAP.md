@@ -38,3 +38,5 @@ Isometric 2.5D renderer and browser perspective toggle implemented, with fog and
 Modular asset catalogue and revision-checked scene-editing transactions implemented. Need orbit view, editor gesture QA, authenticated multiplayer and stacked floors. Human multiplayer remains future scope.
 
 Native WebGL tabletop and local editor added with reusable procedural geometry and orbit camera. Pending independent browser screenshot/gesture verification, pinch QA, resize handles, asset collision/visual alignment refinements, authenticated remote multiplayer and private save bridge.
+
+Added DM footprint resize gesture and browser QA workflow. Verify actual touch hardware separately. Future group play requires actor ownership, per-player visibility, server-side role authorization, invitation/session transport and concurrent save handling; current engine still requires exactly one human PC.
