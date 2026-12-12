@@ -1,0 +1,42 @@
+{
+  "source": "srd-5.2.1",
+  "attribution": {
+    "title": "System Reference Document 5.2.1",
+    "author": "Wizards of the Coast LLC",
+    "url": "https://www.dndbeyond.com/srd",
+    "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "transcription": "https://github.com/webnoodles/dnd-5e24-srd-markdown",
+    "changes": "Structured reference extraction; HTML tables in creature reference text removed after extracting ability modifiers/saves; not independently audited.",
+    "blobs": {
+      "monsters-A-Z.md": "77e5b58eb75b78e9ba513b8e2ead46fb8a99f32a",
+      "animals.md": "d3480e024e9103c26b83239a0faf93b7a71cf50c",
+      "equipment.md": "9d42a6c31f936c8d6a9a7d02f18262399fd1324f",
+      "magic-items.md": "df03c38d9868ebebd4f3e6f8a00590db6d2234ab",
+      "spells.md": "e31641016fe2894e83cf6a052546577cdbd3ce59"
+    }
+  },
+  "counts": {
+    "monster": 330,
+    "magic-item": 260,
+    "spell": 339,
+    "weapon": 38,
+    "armor": 13,
+    "gear": 81
+  },
+  "files": [
+    "monster-1.json",
+    "monster-2.json",
+    "magic-item-1.json",
+    "spell-1.json",
+    "weapon-1.json",
+    "armor-1.json",
+    "gear-1.json"
+  ],
+  "status": "community-transcription-unverified",
+  "limitations": [
+    "Reference entries are not executable rules.",
+    "Not independently verified as complete SRD coverage.",
+    "Tools, mounts, vehicles, subentries and commercial supplements need further indexing.",
+    "Parsed damage formulas may omit conditional effects; consult source reference."
+  ]
+}
