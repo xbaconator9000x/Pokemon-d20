@@ -100,3 +100,5 @@ New combats create a shared turn group for each owner and owned companions. `foc
 Battle Smith level 5: normal weapon Attack action allows two attacks; commandRend trades one for the defender's Rend (not Repair), preserving the owner's bonus action. Deflect Attack opens a saved pre-roll player decision on eligible ordinary attack actions, spending the pet's reaction only on acceptance. Opportunity and spell attack interrupts are not yet wired, and the implementation currently filters hostile attackers. See tests for scope.
 
 3D board now supports selecting and dragging owned companion tokens, shared-turn focus, command/Rend substitution, self-Repair, Dodge and Deflect Attack decisions. The fictional companion demo is selectable separately from the original castle example; it is not a real player save. Private live campaign synchronization remains pending. Browser regression verifies actor selection and companion movement; physical touch QA pending.
+
+Shared-turn focus and Deflect Attack prompts are also available on the standalone companion sheet. Browser CI verification is separate from engine tests.
