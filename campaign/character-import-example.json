@@ -1,0 +1,76 @@
+{
+  "schema": "dmgpt-character-1",
+  "source": "manual-json",
+  "name": "Example Adventurer",
+  "classes": [
+    {
+      "name": "fighter",
+      "level": 5,
+      "subclass": "Champion"
+    }
+  ],
+  "species": "Human",
+  "background": "Soldier",
+  "scores": {
+    "str": 18,
+    "dex": 12,
+    "con": 14,
+    "int": 10,
+    "wis": 10,
+    "cha": 8
+  },
+  "saves": {
+    "str": 7,
+    "dex": 1,
+    "con": 5,
+    "int": 0,
+    "wis": 0,
+    "cha": -1
+  },
+  "xp": 6500,
+  "hp": 34,
+  "maxHp": 44,
+  "tempHp": 0,
+  "ac": 18,
+  "speed": 30,
+  "gold": 20,
+  "attacks": [
+    {
+      "id": "longsword",
+      "name": "Longsword",
+      "bonus": 7,
+      "dice": 1,
+      "sides": 8,
+      "mod": 4,
+      "range": 5,
+      "type": "slashing",
+      "melee": true
+    }
+  ],
+  "spells": [],
+  "features": [
+    "Extra Attack",
+    "Second Wind",
+    "Action Surge"
+  ],
+  "skills": [
+    "Athletics",
+    "Perception"
+  ],
+  "languages": [
+    "Common"
+  ],
+  "slots": {},
+  "maxSlots": {},
+  "inventory": [
+    {
+      "id": "weapon:longsword",
+      "name": "Longsword",
+      "qty": 1,
+      "equipped": true,
+      "attuned": false
+    }
+  ],
+  "hitDice": 3,
+  "initiative": 1
+}
