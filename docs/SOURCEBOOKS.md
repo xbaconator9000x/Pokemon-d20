@@ -27,3 +27,5 @@ Artificer is now available as a level-one draft from efoa, with five subclass id
 
 ### Expanded Artificer optional pack
 See `data/homebrew/artificer-expanded.json`. User-requested Homebrew category is a table-level classification, not a claim that published content is fan-created. Seven references: revised Artificer plus Alchemist, Armorer, Artillerist, Battle Smith, Cartographer and Reanimator. Reanimator belongs to Ravenloft: The Horrors Within (2026), not its 2025 UA draft. Exact supplied Reanimator page could not be fetched; published existence confirmed at https://www.dndbeyond.com/sources/dnd/rthw . Other source pages were available via search indexing. All entries remain reference-only until individual mechanics are audited. No bulk commercial rules text is bundled. The class index is registered for later reviewed additions.
+
+Classification correction: Expanded Artificer is officially published supplemental content, not homebrew. Existing homebrewPacks and homebrewPack identifiers are legacy internal API names retained for compatibility; category is now supplemental. No source text licensing changes.
