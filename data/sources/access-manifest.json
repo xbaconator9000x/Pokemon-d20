@@ -1,0 +1,453 @@
+{
+  "schema": "dmgpt-source-access-1",
+  "checkedOn": "2026-12-12",
+  "discoveryIndexes": [
+    {
+      "url": "https://5e.tools/books.html",
+      "status": "index-shell-only"
+    },
+    {
+      "url": "https://5e.tools/adventures.html",
+      "status": "index-shell-only"
+    }
+  ],
+  "notes": [
+    "Publisher index access is not full source access.",
+    "Adventure section paths stay private; chapter order is not a playable graph.",
+    "The Monster Manual publisher URL uses mm-2024 although publication was in 2025.",
+    "Heading samples are partial locators, not a complete chapter tree."
+  ],
+  "sources": [
+    {
+      "id": "phb24",
+      "title": "Player's Handbook (2024)",
+      "category": "core",
+      "indexStatus": "publisher-index-verified",
+      "contentStatus": "not-verified",
+      "indexUrl": "https://www.dndbeyond.com/sources/dnd/phb-2024",
+      "headingSamples": [
+        [
+          "Chapter 1: Playing the Game",
+          "Combat"
+        ],
+        [
+          "Chapter 2: Creating a Character",
+          "Level Advancement"
+        ]
+      ]
+    },
+    {
+      "id": "dmg24",
+      "title": "Dungeon Master's Guide (2024)",
+      "category": "core",
+      "indexStatus": "publisher-index-verified",
+      "contentStatus": "not-verified",
+      "indexUrl": "https://www.dndbeyond.com/sources/dnd/dmg-2024",
+      "headingSamples": [
+        [
+          "Chapter 2: Running the Game",
+          "Running Combat"
+        ],
+        [
+          "Chapter 3: DM’s Toolbox",
+          "Creating a Magic Item"
+        ],
+        [
+          "Chapter 5: Creating Campaigns"
+        ]
+      ]
+    },
+    {
+      "id": "mm25",
+      "title": "Monster Manual (2025)",
+      "category": "core",
+      "indexStatus": "publisher-index-verified",
+      "contentStatus": "not-verified",
+      "indexUrl": "https://www.dndbeyond.com/sources/dnd/mm-2024",
+      "headingSamples": [
+        [
+          "Introduction: How to Use a Monster",
+          "Parts of a Stat Block"
+        ],
+        [
+          "Appendix B: Monster Lists",
+          "Monster Conversions"
+        ]
+      ]
+    },
+    {
+      "id": "xge",
+      "title": "Xanathar's Guide to Everything",
+      "category": "expanded",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "tce",
+      "title": "Tasha's Cauldron of Everything",
+      "category": "expanded",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "mpmm",
+      "title": "Mordenkainen Presents: Monsters of the Multiverse",
+      "category": "expanded",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "ftd",
+      "title": "Fizban's Treasury of Dragons",
+      "category": "expanded",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "bigby",
+      "title": "Bigby Presents: Glory of the Giants",
+      "category": "expanded",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "bmt",
+      "title": "The Book of Many Things",
+      "category": "expanded",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "efoa",
+      "title": "Eberron: Forge of the Artificer",
+      "category": "expanded",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "frhof",
+      "title": "Forgotten Realms: Heroes of Faerûn",
+      "category": "expanded",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "vrgr",
+      "title": "Van Richten's Guide to Ravenloft",
+      "category": "setting",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "eberron",
+      "title": "Eberron: Rising from the Last War",
+      "category": "setting",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "planescape",
+      "title": "Planescape: Adventures in the Multiverse",
+      "category": "setting",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "ggr",
+      "title": "Guildmasters' Guide to Ravnica",
+      "category": "setting",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "theros",
+      "title": "Mythic Odysseys of Theros",
+      "category": "setting",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "rthw",
+      "title": "Ravenloft: The Horrors Within",
+      "category": "setting",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "frad",
+      "title": "Forgotten Realms: Adventures in Faerûn",
+      "category": "setting",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "au",
+      "title": "Arcana Unleashed",
+      "category": "setting",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "egtw",
+      "title": "Explorer's Guide to Wildemount",
+      "category": "setting",
+      "indexStatus": "publisher-index-verified",
+      "contentStatus": "not-verified",
+      "indexUrl": "https://www.dndbeyond.com/sources/dnd/egtw",
+      "headingSamples": [
+        [
+          "Ch. 4: Character Options",
+          "Subclasses",
+          "Fighter: Echo Knight"
+        ],
+        [
+          "Ch. 4: Character Options",
+          "Subclasses",
+          "Dunamancy Spells"
+        ]
+      ]
+    },
+    {
+      "id": "cos",
+      "title": "Curse of Strahd",
+      "category": "adventure",
+      "indexStatus": "publisher-index-verified",
+      "contentStatus": "not-verified",
+      "indexUrl": "https://www.dndbeyond.com/sources/dnd/cos",
+      "headingSamples": [],
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "bgdia",
+      "title": "Baldur's Gate: Descent into Avernus",
+      "category": "adventure",
+      "indexStatus": "publisher-index-verified",
+      "contentStatus": "not-verified",
+      "indexUrl": "https://www.dndbeyond.com/sources/dnd/bgdia",
+      "headingSamples": [],
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "cotn",
+      "title": "Critical Role: Call of the Netherdeep",
+      "category": "adventure",
+      "indexStatus": "publisher-index-verified",
+      "contentStatus": "not-verified",
+      "indexUrl": "https://www.dndbeyond.com/sources/dnd/cotn",
+      "headingSamples": [],
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "wdh",
+      "title": "Waterdeep: Dragon Heist",
+      "category": "adventure",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified",
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "wdmm",
+      "title": "Waterdeep: Dungeon of the Mad Mage",
+      "category": "adventure",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified",
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "toa",
+      "title": "Tomb of Annihilation",
+      "category": "adventure",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified",
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "idrotf",
+      "title": "Icewind Dale: Rime of the Frostmaiden",
+      "category": "adventure",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified",
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "oota",
+      "title": "Out of the Abyss",
+      "category": "adventure",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified",
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "twbtw",
+      "title": "The Wild Beyond the Witchlight",
+      "category": "adventure",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified",
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "lmop",
+      "title": "Lost Mine of Phandelver",
+      "category": "adventure",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified",
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "pabtso",
+      "title": "Phandelver and Below: The Shattered Obelisk",
+      "category": "adventure",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified",
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "skt",
+      "title": "Storm King's Thunder",
+      "category": "adventure",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified",
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "gos",
+      "title": "Ghosts of Saltmarsh",
+      "category": "adventure",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified",
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "tftyp",
+      "title": "Tales from the Yawning Portal",
+      "category": "adventure",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified",
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "cm",
+      "title": "Candlekeep Mysteries",
+      "category": "adventure",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified",
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "jttrc",
+      "title": "Journeys Through the Radiant Citadel",
+      "category": "adventure",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified",
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "kftgv",
+      "title": "Keys from the Golden Vault",
+      "category": "adventure",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified",
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "dragonlance",
+      "title": "Dragonlance: Shadow of the Dragon Queen",
+      "category": "adventure",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified",
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "strixhaven",
+      "title": "Strixhaven: A Curriculum of Chaos",
+      "category": "adventure",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified",
+      "visibility": "dm-only-section-paths"
+    },
+    {
+      "id": "hgtmh1",
+      "title": "Heliana's Guide to Monster Hunting: Part 1",
+      "category": "partner",
+      "indexStatus": "publisher-index-verified",
+      "contentStatus": "not-verified",
+      "indexUrl": "https://www.dndbeyond.com/sources/dnd/hgtmh1",
+      "headingSamples": [
+        [
+          "Tracking",
+          "Mechanics"
+        ],
+        [
+          "Harvesting",
+          "Harvesting Rules"
+        ],
+        [
+          "Harvesting",
+          "Harvest Tables"
+        ],
+        [
+          "Crafting",
+          "Magic Item Recipes"
+        ]
+      ]
+    },
+    {
+      "id": "hgtmh2",
+      "title": "Heliana's Guide to Monster Hunting: Part 2",
+      "category": "partner",
+      "indexStatus": "publisher-index-verified",
+      "contentStatus": "not-verified",
+      "indexUrl": "https://www.dndbeyond.com/sources/dnd/hgtmh2",
+      "headingSamples": [
+        [
+          "Harvesting",
+          "Harvesting Rules"
+        ],
+        [
+          "Cooking",
+          "Recipes"
+        ],
+        [
+          "Species",
+          "Oozekin"
+        ],
+        [
+          "Classes",
+          "Bard: College of Cuisine"
+        ]
+      ]
+    },
+    {
+      "id": "gsb1",
+      "title": "The Griffon's Saddlebag: Book One",
+      "category": "partner",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "gsb2",
+      "title": "The Griffon's Saddlebag: Book Two",
+      "category": "partner",
+      "indexStatus": "pending",
+      "contentStatus": "not-verified"
+    },
+    {
+      "id": "tcsr",
+      "title": "Tal'Dorei Campaign Setting Reborn",
+      "category": "partner",
+      "indexStatus": "publisher-index-verified",
+      "contentStatus": "not-verified",
+      "indexUrl": "https://www.dndbeyond.com/sources/dnd/tcsr",
+      "headingSamples": [
+        [
+          "Ch. 4: Character Options",
+          "Hemocraft"
+        ],
+        [
+          "Ch. 5: Game Master’s Toolkit",
+          "Magic Items"
+        ]
+      ]
+    }
+  ]
+}
