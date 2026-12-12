@@ -70,3 +70,24 @@ when a heading index is provided. Those candidates are not assertions that
 editions are interchangeable. Check `rulePolicy().compatibility()` separately
 and consult the source before adjudicating; finding a record does not make
 its mechanics executable.
+
+### Item coverage and the first reviewed consumable
+
+Run the lookup with `--item-audit --srd /path/to/DungeonMaster-SRD-Index.zip` to
+count item references by two independent kinds of open evidence: an official
+SRD heading and a same-name structured record in the shipped catalogue.
+The buckets are mutually exclusive. The second table counts only references
+whose explicitly named source is missing. Use `--dm` only for a private
+aggregate across adventure references. No assumption of equivalent rules or
+engine automation is made by this report.
+
+The common SRD 5.2.1 Potion of Healing is a reviewed exception in the engine:
+`grantItem` with `item:"potion-of-healing"` and
+`ruleRef:{key:"gear:potion-of-healing",source:"srd",locator:"gear:potion-of-healing",review:"revised-srd"}`
+uses the normal DM-confirmed loot transaction. Then `potion` with
+`item:"potion-of-healing"` drinks it, or `target:"ally-id"` administers
+it to a living creature in reach (up to 5 ft, no total cover). In combat it
+costs one Bonus Action, removes one dose and restores 2d4 + 2 HP capped at
+maximum. In older saves, omitting `item` still uses the legacy
+`healing-potion` stack. Untagged newly imported items and stronger variants
+are not silently treated as the same potion. No paid-book item is enabled.

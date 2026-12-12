@@ -82,6 +82,14 @@ class ResolverTests(unittest.TestCase):
         self.assertEqual(second['candidate_sources'], ['B'])
         self.assertEqual(second['status'], 'missing_named_record')
 
+    def test_item_audit_keeps_two_evidence_channels_separate(self):
+        root = Path(__file__).resolve().parents[1] / 'data' / 'srd'
+        self.add(11, 'item', 'Unwritten Shield', 'QUEST', 'inline_reference', 'public/book.json')
+        audit = Inventory(self.db, self.srd, catalogue=root).item_audit()
+        self.assertEqual(audit['open_evidence']['heading_and_catalogue'], {'keys': 1, 'occurrences': 1})
+        self.assertEqual(audit['missing_named_source_by_open_evidence']['neither']['keys'], 1)
+        self.assertEqual(audit['mechanics'], 'not_assessed')
+
     def test_database_open_rejects_duplicates_and_is_read_only(self):
         with tempfile.TemporaryDirectory() as tmp:
             disk = Path(tmp) / 'input.sqlite3'

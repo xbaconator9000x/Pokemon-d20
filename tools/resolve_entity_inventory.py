@@ -190,6 +190,34 @@ class Inventory:
             totals.update(counts)
         return {'totals': dict(totals), 'categories': dict(sorted(grouped.items()))}
 
+    def item_audit(self):
+        """Cross-check two sources of open evidence without substituting editions."""
+        buckets = defaultdict(lambda: {'keys': 0, 'occurrences': 0})
+        missing = defaultdict(lambda: {'keys': 0, 'occurrences': 0})
+        for eid, entity in self.entities.items():
+            if entity[0] != 'item':
+                continue
+            references = sum(row[0] != 'structured_record' for row in entity[-1])
+            if not references:
+                continue
+            result = self.resolve(eid)
+            headings, records = result['srd_heading_hints'], result['engine_catalogue_candidates']
+            # Count exact-name matches; even both kinds of evidence are not edition equivalence.
+            coverage = ('heading_and_catalogue' if records and headings else
+                        'catalogue_only' if records else 'heading_only' if headings else 'neither')
+            buckets[coverage]['keys'] += 1
+            buckets[coverage]['occurrences'] += references
+            if result['status'] == 'missing_named_record':
+                missing[coverage]['keys'] += 1
+                missing[coverage]['occurrences'] += references
+        return {
+            'scope': 'reference-bearing item keys, not distinct items',
+            'open_evidence': dict(sorted(buckets.items())),
+            'missing_named_source_by_open_evidence': dict(sorted(missing.items())),
+            'edition_equivalence': 'not_assessed',
+            'mechanics': 'not_assessed',
+        }
+
     def lookup(self, category, name, source=None, *, details=False):
         return [self.resolve(eid, details=details) for eid, e in self.entities.items()
                 if e[0] == category and e[5][1] == norm(name)
@@ -203,9 +231,13 @@ def main():
     p.add_argument('--no-engine-catalogue', action='store_true',
                    help='skip matching against this repository’s open SRD catalogue')
     p.add_argument('--dm', action='store_true', help='private use: include adventure records')
-    p.add_argument('--lookup', nargs=2, metavar=('TYPE', 'NAME'))
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument('--lookup', nargs=2, metavar=('TYPE', 'NAME'))
+    mode.add_argument('--item-audit', action='store_true', help='count independent sources of open item evidence')
     p.add_argument('--source', help='optional explicit source code for lookup')
     args = p.parse_args()
+    if args.item_audit and not args.srd:
+        p.error('--item-audit requires --srd to check official headings')
     if args.source and not args.lookup:
         p.error('--source requires --lookup')
     with ExitStack() as stack:
@@ -215,7 +247,7 @@ def main():
         resolver = Inventory(db, srd, dm=args.dm, catalogue=catalogue)
         value = (
             resolver.lookup(*args.lookup, args.source, details=args.dm)
-            if args.lookup else resolver.summary()
+            if args.lookup else resolver.item_audit() if args.item_audit else resolver.summary()
         )
     print(json.dumps(value, ensure_ascii=False, indent=2))
 

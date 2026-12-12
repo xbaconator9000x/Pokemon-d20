@@ -291,3 +291,29 @@ console.log(JSON.stringify(expandedCompatibilityTests(engine)));
 
 function provenancePersistenceTests(engine){const e=engine(()=>.5),p=e.rulePolicy();let s=e.demo(),n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++},go=(type,extra)=>{const r=e.resolve(s,{type,id:"prov-"+s.revision,expectedRevision:s.revision,...extra});s=r.state;return r.details};ok(p.compatibility(s.rules,"magic-item:bag-of-holding","srd").catalogueId==="magic-item:bag-of-holding","normalized kind");const profile=p.defaultProfile();profile.enabled.push("hgtmh2");go("rulesProfile",{profile,playerApproved:true});const ref={key:"item:test-item",source:"hgtmh2",locator:"synthetic source location",review:"reviewed"};go("grantItem",{actor:"pc",item:"test-item",qty:1,dmApproved:true,reason:"synthetic test",ruleRef:ref});go("transferItem",{actor:"pc",target:"mira",item:"test-item",qty:1,playerApproved:true});ok(s.actors.mira.inventory.at(-1).ruleRef.source==="hgtmh2","transfer retains provenance");let denied=false;try{go("rulesProfile",{profile:p.defaultProfile(),playerApproved:true})}catch{denied=true}ok(denied,"cannot disable source of owned tagged item");return {assertions:n}}
 console.log(JSON.stringify(provenancePersistenceTests(engine)));
+
+function reviewedPotionTests(){
+ let calls=0;const e=engine(()=>{calls++;return .5}), ref={key:"gear:potion-of-healing",source:"srd",locator:"gear:potion-of-healing",review:"revised-srd"};
+ let s=e.demo();
+ const go=(type,cmd={})=>{const r=e.resolve(s,{id:"medicine-"+s.revision,expectedRevision:s.revision,type,actor:"pc",...cmd});s=r.state;return r.details};
+ const reject=(type,cmd={})=>{const before=JSON.stringify(s),n=calls;let err;try{go(type,cmd)}catch(e){err=e}if(!err||JSON.stringify(s)!==before||calls!==n)throw Error("illegal potion should be rejected before any effect or RNG");};
+ go("grantItem",{item:"potion-of-healing",qty:2,dmApproved:true,reason:"test SRD loot",ruleRef:ref});
+ go("start",{participants:["pc","mira","raider"]});
+ while(s.combat.order[s.combat.index]!=="pc")go("endTurn",{actor:s.combat.order[s.combat.index]});
+ s.actors.mira.hp=0;s.actors.mira.death={success:0,failure:1,dead:false,stable:false};
+ reject("potion",{item:"potion-of-healing",target:"raider"});
+ reject("potion",{item:"potion-of-superior-healing"});
+ const d=go("potion",{item:"potion-of-healing",target:"mira"});
+ if(d.target!=="mira"||d.remaining!==1||d.healing!==8||d.hp!==8||s.actors.mira.death.failure!==0||s.combat.economy.bonus||!s.combat.economy.action||s.actors.pc.inventory[0].qty!==2)throw Error("open SRD potion administration did not preserve stock, roll, revival and bonus economy");
+ reject("potion",{item:"potion-of-healing",target:"mira"});
+ s=JSON.parse(JSON.stringify(s));
+ if(e.validate(s).actors.pc.inventory.find(i=>i.id==="potion-of-healing").ruleRef.source!=="srd")throw Error("save lost potion provenance");
+ s=e.demo();
+ go("grantItem",{item:"potion-of-healing",qty:1,dmApproved:true,reason:"untagged potion"});
+ reject("potion",{item:"potion-of-healing"});
+ s.actors.pc.hp=11;
+ const legacy=go("potion");
+ if(legacy.hp!==12||legacy.healing!==1||legacy.remaining!==1)throw Error("legacy potion or max HP cap regressed");
+ return 8;
+}
+console.log(JSON.stringify({reviewedPotionAssertions:reviewedPotionTests()}));
