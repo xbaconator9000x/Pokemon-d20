@@ -6,7 +6,7 @@
     "url": "https://www.dndbeyond.com/srd",
     "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
     "transcription": "https://github.com/webnoodles/dnd-5e24-srd-markdown",
-    "changes": "Structured reference extraction; HTML tables in creature reference text removed after extracting ability modifiers/saves; not independently audited.",
+    "changes": "Structured reference extraction; HTML tables in creature reference text removed after extracting ability modifiers/saves; not independently audited. Animal action sections restored; magic items classified by equipment type, embedded summons linked to parent references. Original IDs retained.",
     "blobs": {
       "monsters-A-Z.md": "77e5b58eb75b78e9ba513b8e2ead46fb8a99f32a",
       "animals.md": "d3480e024e9103c26b83239a0faf93b7a71cf50c",
@@ -17,11 +17,18 @@
   },
   "counts": {
     "monster": 330,
-    "magic-item": 260,
     "spell": 339,
-    "weapon": 38,
-    "armor": 13,
-    "gear": 81
+    "weapon": 71,
+    "armor": 32,
+    "gear": 81,
+    "wondrous-item": 127,
+    "potion": 24,
+    "summon": 2,
+    "rod": 7,
+    "ring": 22,
+    "scroll": 1,
+    "staff": 12,
+    "wand": 13
   },
   "files": [
     "monster-1.json",
@@ -38,5 +45,7 @@
     "Not independently verified as complete SRD coverage.",
     "Tools, mounts, vehicles, subentries and commercial supplements need further indexing.",
     "Parsed damage formulas may omit conditional effects; consult source reference."
-  ]
+  ],
+  "magicalCount": 258,
+  "actionCount": 1329
 }
