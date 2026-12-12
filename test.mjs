@@ -160,3 +160,18 @@ function campaignTests(engine){
  const saved=JSON.parse(JSON.stringify(s));ok(JSON.stringify(e.hud(saved))===JSON.stringify(e.hud(s)),"resume");const other=e.newCampaign({...spec,id:"other"});ok(other.revision===0&&other.actors.pc.xp===0,"independent campaigns");return {assertions:n,revision:s.revision}
 }
 console.log(JSON.stringify(campaignTests(engine)));
+
+function mapTests(engine){
+ const e=engine(()=>0.5);let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
+ const profile={voice:"Dry",worldview:"Order",motive:"Pay debt",fear:"Water",boundary:"No killing captives",flaw:"Pride",values:["honour","duty"],goals:["Return home"]};
+ const m={id:"bridge",name:"Bridge & Gate",kind:"battlefield",width:8,height:6,scaleFeet:5,walls:[{x:0,y:0}],difficult:[{x:3,y:2}],terrain:[{x:3,y:2,type:"rubble"},{x:4,y:2,type:"water"},{x:6,y:5,type:"lava"}],features:[{id:"gate",label:"Oak door",kind:"door",x:2,y:2,hidden:false},{id:"secret",label:"SECRET TREASURE",kind:"chest",x:6,y:5,hidden:true}],discovered:[{x:0,y:0},{x:1,y:2},{x:2,y:2},{x:3,y:2},{x:4,y:2}],links:[]};
+ let s=e.newCampaign({id:"bridge-test",title:"Bridge",premise:"Cross the bridge",maps:[m],startMap:"bridge",player:{name:"PC",pos:{x:1,y:2}},companions:[{id:"ally",name:"Ally",pos:{x:1,y:3},profile}]});
+ const go=(type,extra={})=>{const r=e.resolve(s,{type,id:"map-"+s.revision,expectedRevision:s.revision,...extra});s=r.state;return r.details};
+ const enemy={id:"guard",name:"Gate guard",pos:{x:4,y:2},hp:10,ac:12,speed:30,ability:{str:2,dex:0,con:1,int:0,wis:0,cha:0},attack:{name:"Club",bonus:4,dice:1,sides:4,mod:2,range:5,type:"bludgeoning"}};
+ go("spawnEncounter",{enemies:[enemy],dmApproved:true});ok(s.actors.guard.hp===10&&s.actors.guard.mapId==="bridge","spawned");go("start",{participants:["pc","ally","guard"]});
+ const view=e.hud(s).map,svg=e.renderMap(view);ok(svg.startsWith("<svg")&&svg.endsWith("</svg>"),"valid SVG wrapper");ok(svg.includes("Bridge &amp; Gate")&&svg.includes("Oak door")&&svg.includes("Gate guard"),"escaped labels and visible features");ok(!svg.includes("SECRET TREASURE")&&!svg.includes("#bd5436"),"hidden map data excluded");
+ const simple=e.renderMap({...view,detail:"simple"});ok(simple.length<svg.length,"simple mode cheaper");
+ while(s.combat.order[s.combat.index]!=="pc")go("endTurn",{actor:s.combat.order[s.combat.index]});go("move",{actor:"pc",path:[{x:2,y:3}]});ok(e.hud(s).map.discovered.some(p=>p.x===2&&p.y===3),"movement discovery");ok(e.renderMap(e.hud(JSON.parse(JSON.stringify(s))).map)===e.renderMap(e.hud(s).map),"deterministic map across save");
+ return {assertions:n,revision:s.revision}
+}
+console.log(JSON.stringify(mapTests(engine)));

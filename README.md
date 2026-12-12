@@ -42,3 +42,6 @@ CI workflow runs regression tests and the standalone CLI smoke test on pushes; C
 
 ## v0.6 — Configurable campaigns
 Independent campaign creation from an authored blueprint; persistent DM preferences, XP/milestone progression queues, individual/equal-party XP and deduplicated meaningful skill-check awards; layered maps with linked locations and fog projection; NPC personality profiles, conflicts and explicit DM rulings. See docs/CAMPAIGN_CONFIG.md. Map rendering, encounter spawning on new maps, full level-up and complete class features remain unfinished.
+
+## v0.7 — Layered map renderer and encounter spawning
+Dependency-free SVG renderer using the projected map, with ground textures, wall courses, rough terrain, cover, furniture, trees, doors, stairs, lighting markers, fog and tokens. See assets/tollhouse-map.svg and campaign/mapped-demo.json. Use `node cli.mjs map campaign/mapped-demo.json > map.svg`. Local maps can spawn validated enemy stat blocks and preserve actors across scene transitions. This is a deterministic map drawing, not generated artwork; illustrated preference is reserved for optional art integration. Full LoS, vertical levels, automatic visibility and dynamic object mechanics remain pending.

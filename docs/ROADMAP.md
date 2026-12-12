@@ -24,3 +24,5 @@ P1 progress: Artificer is available in the draft builder (source-gated, subclass
 P4 partial gate: restricted Human Soldier Fighter starter finalization and deterministic combat-to-reward-to-reload scenario pass. Full legal character builder and all class mechanics (especially Artificer) remain mandatory. No fresh-conversation live campaign test yet.
 
 P2/P3 progress: configurable campaign creation, progression policies, deduplicated XP, pending level queues, layered map registry and fog projection, persistent NPC profiles/conflicts/rulings. Still needed: actual level-up finalization, Artificer active features, map renderer, map encounter spawning, independent campaign save provisioning, full companion rules and creative adjudication automation.
+
+P3 progress: deterministic SVG map rendering, mapped example, enemy spawn validation and movement cell discovery. Still required: richer encounter object mechanics, automated vision, vertical maps and fresh-chat native HUD rendering test.

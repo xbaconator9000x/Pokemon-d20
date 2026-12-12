@@ -124,7 +124,7 @@ export function engine(random=Math.random){
    check(int(a.hitDice,0,a.level)&&int(a.hitDie,4,12),"invalid hit dice");for(const key of ["resistances","immunities","vulnerabilities","conditionImmunities"])if(a[key])check(Array.isArray(a[key])&&a[key].every(x=>typeof x==="string"),"invalid defense");if(a.resources?.secondWind)check(int(a.resources.secondWind.current,0,a.resources.secondWind.max)&&int(a.resources.secondWind.max,1,4),"invalid second wind");
    for(const i of a.inventory)check(typeof i.id==="string"&&int(i.qty,0,100000),"invalid inventory");
   }
-  if(s.combat){const c=s.combat;check(int(c.round,1,100000)&&int(c.index,0,c.order.length-1)&&new Set(c.order).size===c.order.length&&c.order.every(id=>s.actors[id]),"invalid initiative");check(c.economy&&typeof c.economy.action==="boolean"&&typeof c.economy.bonus==="boolean"&&int(c.economy.move,0,1000),"invalid action economy");if(c.pending){const p=c.pending;check(p.type==="opportunity"&&p.mover===c.order[c.index]&&Array.isArray(p.path)&&p.path.length>0&&Array.isArray(p.reactors)&&p.reactors.length>0&&new Set(p.reactors).size===p.reactors.length&&p.reactors.every(id=>c.order.includes(id)&&c.reactions[id]),"invalid pending reaction");}}
+  if(s.combat){const c=s.combat;check(int(c.round,1,100000)&&int(c.index,0,c.order.length-1)&&new Set(c.order).size===c.order.length&&c.order.every(id=>Object.hasOwn(s.actors,id)&&onMap(s,s.actors[id])),"invalid initiative");check(c.economy&&typeof c.economy.action==="boolean"&&typeof c.economy.bonus==="boolean"&&int(c.economy.move,0,1000),"invalid action economy");if(c.pending){const p=c.pending;check(p.type==="opportunity"&&p.mover===c.order[c.index]&&Array.isArray(p.path)&&p.path.length>0&&Array.isArray(p.reactors)&&p.reactors.length>0&&new Set(p.reactors).size===p.reactors.length&&p.reactors.every(id=>c.order.includes(id)&&c.reactions[id]),"invalid pending reaction");}}
   check(Array.isArray(s.events)&&s.events.length===s.revision&&s.events.every((e,i)=>e.revision===i+1),"event sequence invalid");
   return s;
  }
@@ -189,6 +189,53 @@ export function engine(random=Math.random){
   return validate({schema:1,revision:0,campaign:{id:spec.id,title:spec.title,premise:spec.premise},config,progress:{awards:[],milestones:[],pendingLevels:{}},rules:policy.defaultProfile(),clock:{day:1,minute:540},location:m.name,scene:{present:Object.keys(actors),summary:spec.premise},map:{width:m.width,height:m.height,walls:copy(m.walls),difficult:copy(m.difficult)},maps,activeMap:m.id,actors,combat:null,quests:{},world:{locations:{[m.name]:{visited:true}},factions:{},scheduled:[],rumours:[],npcs:{},conflicts:{},rulings:[]},events:[]})
  }
 
+
+ function renderMap(m,options={}){
+ const unit=options.unit??36;if(!Number.isInteger(unit)||unit<16||unit>80)throw Error("invalid cell size");
+ if(!m||!Number.isInteger(m.width)||!Number.isInteger(m.height)||m.width<1||m.height<1||m.width>120||m.height>120)throw Error("invalid projected map");
+ const esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
+ const palette={grass:"#526549",earth:"#81705a",stone:"#777b76",wood:"#8e6b47",sand:"#b6a27b",water:"#427d91",mud:"#6c5949",snow:"#c8d3db",lava:"#bd5436",road:"#9b8c72",carpet:"#783f52",rubble:"#757268",vegetation:"#3a593e"};
+ const seen=new Set((m.discovered??[]).map(p=>p.x+","+p.y)),terrain=new Map((m.terrain??[]).map(p=>[p.x+","+p.y,p.type])),walls=new Set((m.walls??[]).map(p=>p.x+","+p.y)),rough=new Set((m.difficult??[]).map(p=>p.x+","+p.y));
+ const W=m.width*unit,H=m.height*unit,top=42,bottom=38,parts=[];
+ const put=x=>parts.push(x),r=(x,y,w,h,fill,extra="")=>put('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" '+extra+'/>');
+ const line=(x1,y1,x2,y2,stroke,extra="")=>put('<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="'+stroke+'" fill="none" '+extra+'/>');
+ const circle=(x,y,rad,fill,extra="")=>put('<circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+fill+'" '+extra+'/>');
+ const text=(x,y,label,size,extra="")=>put('<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="#f0eee5" font-family="system-ui,sans-serif" '+extra+'>'+esc(label)+'</text>');
+ put('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+(H+top+bottom)+'" role="img" aria-label="'+esc(m.name??"Battle map")+'">');
+ r(0,0,W,H+top+bottom,"#222821");text(10,18,m.name??"Battle map",13,'font-weight="bold"');text(10,33,(m.kind??"local")+" | "+(m.scaleFeet??5)+" ft per cell",10);
+ put('<g transform="translate(0 '+top+')">');
+ for(let y=0;y<m.height;y++)for(let x=0;x<m.width;x++){
+  const k=x+","+y,X=x*unit,Y=y*unit,visible=!m.fog||seen.has(k);
+  if(!visible){r(X,Y,unit,unit,"#242825",'stroke="#303630" stroke-width=".6"');continue}
+  const type=terrain.get(k)??"stone",fill=palette[type]??palette.stone;
+  r(X,Y,unit,unit,fill,'stroke="#222821" stroke-opacity=".45" stroke-width=".75"');
+  if(m.detail!=="simple"){
+   const q=(x*31+y*17)%11;
+   if(type==="wood"){for(let j=1;j<4;j++)line(X,Y+j*unit/4,X+unit,Y+j*unit/4,"#4b3c2d",'stroke-opacity=".45"');}
+   else if(type==="water"){for(let j=1;j<3;j++)put('<path d="M'+(X+4)+' '+(Y+j*unit/3)+' q'+(unit/8)+' -4 '+(unit/4)+' 0 t'+(unit/4)+' 0" fill="none" stroke="#a7d6d6" stroke-opacity=".5"/>');}
+   else if(type==="grass"||type==="vegetation"){for(let j=0;j<3;j++)line(X+5+j*unit/4,Y+unit-7-q/2,X+8+j*unit/4,Y+unit-13-q/2,"#344f35",'stroke-width="1.3"');}
+   else{line(X+4,Y+5+q,X+unit*.55,Y+6+q,"#242821",'stroke-opacity=".20"');circle(X+unit*.75,Y+unit*.7,1.5,"#d2c7a5",'opacity=".27"');}
+  }
+  if(rough.has(k)){for(let j=0;j<3;j++){const xx=X+unit*(.2+j*.25),yy=Y+unit*(.4+(j%2)*.25);circle(xx,yy,unit*.09,"#4d4c42",'stroke="#a5a18b" stroke-width=".8"')}}
+  if(walls.has(k)){r(X,Y,unit,unit,"#363c37",'stroke="#181d19" stroke-width="1.2"');line(X,Y+unit/2,X+unit,Y+unit/2,"#787e72");line(X+unit*.5,Y,X+unit*.5,Y+unit/2,"#787e72");line(X+unit*.25,Y+unit/2,X+unit*.25,Y+unit,"#787e72");}
+ }
+ for(const f of m.features??[]){
+  if(f.hidden||m.fog&&!seen.has(f.x+","+f.y))continue;
+  const X=f.x*unit,Y=f.y*unit,cx=X+unit/2,cy=Y+unit/2;
+  put('<g><title>'+esc(f.label)+'</title>');
+  if(f.kind==="tree"){circle(cx,cy,unit*.38,"#304b35",'stroke="#263a28" stroke-width="2"');circle(cx-unit*.1,cy-unit*.12,unit*.21,"#52754b");}
+  else if(f.kind==="pillar"){circle(cx,cy,unit*.33,"#444a47",'stroke="#c4bba7" stroke-width="2"');circle(cx,cy,unit*.19,"#92958b");}
+  else if(f.kind==="door"||f.kind==="exit"){r(X+unit*.1,Y+unit*.27,unit*.8,unit*.46,"#7a4f31",'stroke="#e4c596" stroke-width="1.6"');circle(X+unit*.73,cy,2,"#e4c596");}
+  else if(f.kind==="stairs"){for(let j=0;j<5;j++)line(X+unit*.12,Y+unit*(.15+j*.17),X+unit*.88,Y+unit*(.15+j*.17),"#d1c9b8",'stroke-width="2"');}
+  else if(f.kind==="light"){circle(cx,cy,unit*.46,"#f5c16b",'opacity=".23"');circle(cx,cy,unit*.12,"#f9df92",'stroke="#a75c2d" stroke-width="1.5"');}
+  else if(f.kind==="chest"){r(X+unit*.2,Y+unit*.27,unit*.6,unit*.46,"#704a2c",'rx="2" stroke="#d5b36a" stroke-width="1.6"');r(cx-2,cy-3,4,6,"#d5b36a");}
+  else if(f.kind==="furniture"||f.kind==="cover"||f.kind==="bridge"){r(X+unit*.12,Y+unit*.15,unit*.76,unit*.7,"#785940",'rx="2" stroke="#b69b76" stroke-width="1.4"');line(X+unit*.2,Y+unit*.38,X+unit*.8,Y+unit*.38,"#47392c");}
+  else {circle(cx,cy,unit*.22,"#594f3d",'stroke="#e0c27b" stroke-width="1.4"');text(cx,cy+4,f.kind==="trap"?"!":"•",12,'text-anchor="middle"');}
+  put('</g>');
+ }
+ for(const t of m.tokens??[]){const cx=(t.pos.x+.5)*unit,cy=(t.pos.y+.5)*unit;if(m.fog&&t.control==="enemy"&&!seen.has(t.pos.x+","+t.pos.y))continue;const color=t.control==="player"?"#3879bd":t.control==="enemy"?"#a13c37":"#478854";put('<g><title>'+esc(t.name)+'</title>');circle(cx,cy,unit*.35,color,'stroke="#f4ead0" stroke-width="1.7"');text(cx,cy+unit*.11,t.control==="player"?"YOU":t.name.slice(0,2).toUpperCase(),unit*.25,'font-weight="bold" text-anchor="middle"');put('</g>')}
+ put('</g>');text(9,H+top+16,"Blue: player  ·  Green: ally  ·  Red: enemy",Math.min(11,W/35));text(9,H+top+30,m.fog?"Dark cells: unexplored":"All mapped cells shown",10);put('</svg>');return parts.join("");
+}
  function demo(){
   return validate({schema:1,revision:0,rules:policy.defaultProfile(),clock:{day:1,minute:540},location:"Briarwatch",scene:{present:["pc","mira","aldric","nyssa"],summary:"The party meets at the old tollhouse."},map:{width:12,height:10,walls:[{x:5,y:3},{x:5,y:4}],difficult:[{x:4,y:5}]},actors:{
    pc:actor("pc","Player","player",2,5,{hp:12,maxHp:12,ac:18,hitDie:10,inventory:[{id:"healing-potion",qty:2}]}),
@@ -246,7 +293,7 @@ export function engine(random=Math.random){
   const c=s.combat;let moved=0;
   for(let i=0;i<path.length;i++){const p=path[i],cost=stepCost(s,a,p);check(c.economy.move>=cost,"movement exceeded");
    if(!(skipFirst&&i===0)&&!c.economy.disengaged){const reactors=c.order.filter(id=>eligibleReactor(s,entity(s,id),a,p));if(reactors.length){c.pending={type:"opportunity",mover:a.id,reactors,path:copy(path.slice(i))};return {position:copy(a.pos),moved,pending:copy(c.pending)}}}
-   c.economy.move-=cost;a.pos=copy(p);moved+=cost;
+   c.economy.move-=cost;a.pos=copy(p);if(s.maps&&a.control!=="enemy"){const m=currentMap(s);if(!m.discovered.some(q=>cellKey(q)===cellKey(p)))m.discovered.push(copy(p))}moved+=cost;
   }return {position:copy(a.pos),moved,pending:null}
  }
  function resolve(input,cmd){
@@ -317,6 +364,7 @@ export function engine(random=Math.random){
    case "reward":{check(a&&int(cmd.xp??0,0,100000)&&int(cmd.gold??0,0,100000)&&words(cmd.reason),"invalid reward");if(cmd.xp){if(s.config){details.recipients=awardXP(s,a.id,cmd.xp,cmd.awardId,cmd.reason)}else a.xp+=cmd.xp;}a.gold+=cmd.gold??0;break}
    case "configure":{check(!c&&cmd.playerApproved===true,"configuration changes require approval outside combat");const cfg=validateConfig(copy(cmd.config));s.config=cfg;details.config=copy(cfg);break}
    case "milestone":{check(!c&&settings(s).progression==="milestone"&&key(cmd.milestoneId)&&words(cmd.reason)&&cmd.dmApproved===true,"invalid milestone");const pr=progress(s);check(!pr.milestones.some(m=>m.id===cmd.milestoneId),"duplicate milestone");const eligible=participants(s),ids=cmd.recipients??eligible.map(a=>a.id);check(Array.isArray(ids)&&ids.length&&new Set(ids).size===ids.length&&ids.every(id=>eligible.some(a=>a.id===id)),"invalid milestone recipients");for(const id of ids){const p=entity(s,id);pr.pendingLevels[id]=Math.min(20,Math.max(p.level,pr.pendingLevels[id]??0)+1)}pr.milestones.push({id:cmd.milestoneId,reason:cmd.reason,recipients:ids,revision:s.revision+1});details.pendingLevels=copy(pr.pendingLevels);break}
+   case "spawnEncounter":{check(!c&&s.maps&&cmd.dmApproved===true&&Array.isArray(cmd.enemies)&&cmd.enemies.length>=1&&cmd.enemies.length<=20,"invalid encounter spawn");const ids=[];for(const enemy of cmd.enemies){check(key(enemy.id)&&!Object.hasOwn(s.actors,enemy.id)&&words(enemy.name,100)&&point(s,enemy.pos)&&!blocked(s,enemy.pos)&&!occupied(s,enemy.pos,enemy.id)&&int(enemy.hp,1,10000)&&int(enemy.ac,1,40)&&int(enemy.speed,0,120)&&int(enemy.level??1,1,20)&&enemy.ability&&["str","dex","con","int","wis","cha"].every(k=>int(enemy.ability[k],-10,20))&&enemy.attack&&words(enemy.attack.name,100)&&int(enemy.attack.bonus,-10,25)&&int(enemy.attack.dice,1,20)&&int(enemy.attack.sides,2,20)&&int(enemy.attack.mod,-10,25)&&int(enemy.attack.range,5,300)&&words(enemy.attack.type,40),"invalid enemy stat block");s.actors[enemy.id]=actor(enemy.id,enemy.name,"enemy",enemy.pos.x,enemy.pos.y,{mapId:s.activeMap,hp:enemy.hp,maxHp:enemy.hp,ac:enemy.ac,speed:enemy.speed,level:enemy.level??1,ability:copy(enemy.ability),attack:copy(enemy.attack),...(enemy.resistances?{resistances:copy(enemy.resistances)}:{}),...(enemy.immunities?{immunities:copy(enemy.immunities)}:{})});ids.push(enemy.id)}details.spawned=ids;break}
    case "registerMap":{check(!c&&s.maps&&cmd.dmApproved===true,"map registration requires a mapped campaign");const m=mapSpec(copy(cmd.map));check(!Object.hasOwn(s.maps,m.id)&&m.links.every(l=>l.to===m.id||Object.hasOwn(s.maps,l.to)),"duplicate map or unknown link");s.maps[m.id]=m;break}
    case "linkMaps":{check(!c&&s.maps&&cmd.dmApproved===true&&Object.hasOwn(s.maps,cmd.from)&&Object.hasOwn(s.maps,cmd.to)&&cmd.from!==cmd.to&&words(cmd.label,100)&&typeof cmd.hidden==="boolean","invalid map link");const a=s.maps[cmd.from];check(!a.links.some(l=>l.to===cmd.to),"duplicate link");a.links.push({to:cmd.to,label:cmd.label,hidden:cmd.hidden});break}
    case "enterMap":{check(!c&&s.maps&&Object.hasOwn(s.maps,cmd.mapId)&&cmd.playerApproved===true&&int(cmd.minutes,0,10080),"invalid map entry");const m=s.maps[cmd.mapId],old=currentMap(s);check(m.scaleFeet===5&&(m.id===old.id||old.links.some(l=>l.to===m.id&&!l.hidden)),"map must be connected and local");const pc=Object.values(s.actors).find(a=>a.control==="player");check(cmd.positions&&Object.hasOwn(cmd.positions,pc.id)&&Object.keys(cmd.positions).every(id=>Object.hasOwn(s.actors,id)&&onMap(s,s.actors[id])&&s.actors[id].control!=="enemy"),"invalid travelling party");s.activeMap=m.id;s.map={width:m.width,height:m.height,walls:copy(m.walls),difficult:copy(m.difficult)};for(const [id,pos] of Object.entries(cmd.positions)){const a=entity(s,id);a.mapId=m.id;a.pos=copy(pos);if(!m.discovered.some(p=>cellKey(p)===cellKey(pos)))m.discovered.push(copy(pos))}s.location=m.name;const minutes=s.clock.minute+cmd.minutes;s.clock.day+=Math.floor(minutes/1440);s.clock.minute=minutes%1440;s.scene={present:Object.keys(cmd.positions),summary:"Arrived at "+m.name};s.world.locations[m.name]={visited:true};break}
@@ -329,7 +377,7 @@ export function engine(random=Math.random){
   }
   s.revision++;s.events.push({revision:s.revision,id:cmd.id,command:copy(cmd),details});return {state:validate(s),details};
  }
- function hud(s){validate(s);const map=mapProjection(s);return {revision:s.revision,campaign:s.campaign??null,config:settings(s),progress:s.progress??null,clock:s.clock,location:s.location,scene:s.scene,combat:s.combat,characterDraft:s.characterDraft??null,party:Object.values(s.actors).filter(a=>a.control!=="enemy").map(({known,relationships,personality,profile,...publicActor})=>publicActor),enemies:Object.values(s.actors).filter(a=>a.control==="enemy"&&s.combat?.order.includes(a.id)&&(!s.maps||map.tokens.some(t=>t.id===a.id))).map(a=>({id:a.id,name:a.name,pos:a.pos,defeated:a.death.dead,wounded:a.hp<a.maxHp,...(settings(s).enemyHP==="exact"?{hp:a.hp,maxHp:a.maxHp,ac:a.ac}:{})})),map,quests:s.quests}}
+ function hud(s){validate(s);const map=mapProjection(s);return {revision:s.revision,campaign:s.campaign??null,config:settings(s),progress:s.progress?{pendingLevels:copy(s.progress.pendingLevels),milestoneCount:s.progress.milestones.length,awardCount:s.progress.awards.length}:null,clock:s.clock,location:s.location,scene:s.scene,combat:s.combat,characterDraft:s.characterDraft??null,party:Object.values(s.actors).filter(a=>a.control!=="enemy").map(({known,relationships,personality,profile,...publicActor})=>publicActor),enemies:Object.values(s.actors).filter(a=>a.control==="enemy"&&s.combat?.order.includes(a.id)&&(!s.maps||map.tokens.some(t=>t.id===a.id))).map(a=>({id:a.id,name:a.name,pos:a.pos,defeated:a.death.dead,wounded:a.hp<a.maxHp,...(settings(s).enemyHP==="exact"?{hp:a.hp,maxHp:a.maxHp,ac:a.ac}:{})})),map,quests:s.quests}}
  function propose(s,id){
   validate(s);const a=entity(s,id),c=s.combat;check(c&&a.control!=="player","NPC turns only");
   const command=(type,extra={})=>({type,actor:id,id:"npc-"+s.revision+"-"+id,expectedRevision:s.revision,...extra});
@@ -351,5 +399,5 @@ export function engine(random=Math.random){
   }
   return command("endTurn");
  }
- return {demo,validate,resolve,hud,roll,d20,distance,propose,sourceCatalog,rulePolicy,characterDraft,starterBuild,defaultConfig,validateConfig,newCampaign,mapProjection};
+ return {demo,validate,resolve,hud,roll,d20,distance,propose,sourceCatalog,rulePolicy,characterDraft,starterBuild,defaultConfig,validateConfig,newCampaign,mapProjection,renderMap};
 }

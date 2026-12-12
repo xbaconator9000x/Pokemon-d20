@@ -1,0 +1,1900 @@
+{
+  "schema": 1,
+  "revision": 2,
+  "campaign": {
+    "id": "tollhouse-example",
+    "title": "Briarwatch",
+    "premise": "Investigate the old tollhouse"
+  },
+  "config": {
+    "progression": "xp",
+    "xpDistribution": "individual",
+    "skillCheckXP": 0,
+    "awardPolicy": "one-per-challenge",
+    "genre": "balanced",
+    "difficulty": "standard",
+    "rulings": "flexible",
+    "mapDetail": "detailed",
+    "fogOfWar": true,
+    "enemyHP": "hidden",
+    "companionAgency": "independent",
+    "conflict": "organic",
+    "worldClock": "in-game",
+    "notes": ""
+  },
+  "progress": {
+    "awards": [],
+    "milestones": [],
+    "pendingLevels": {}
+  },
+  "rules": {
+    "edition": "2024",
+    "enabled": [
+      "srd",
+      "phb24",
+      "dmg24",
+      "mm25",
+      "xge",
+      "tce",
+      "mpmm",
+      "ftd",
+      "bmt",
+      "bigby",
+      "frhof",
+      "efoa",
+      "au"
+    ],
+    "options": [],
+    "houseRules": []
+  },
+  "clock": {
+    "day": 1,
+    "minute": 540
+  },
+  "location": "The Old Tollhouse",
+  "scene": {
+    "present": [
+      "pc",
+      "mira"
+    ],
+    "summary": "Investigate the old tollhouse"
+  },
+  "map": {
+    "width": 14,
+    "height": 10,
+    "walls": [
+      {
+        "x": 1,
+        "y": 3
+      },
+      {
+        "x": 2,
+        "y": 3
+      },
+      {
+        "x": 4,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 3
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 8,
+        "y": 3
+      },
+      {
+        "x": 9,
+        "y": 3
+      },
+      {
+        "x": 10,
+        "y": 3
+      },
+      {
+        "x": 12,
+        "y": 3
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 12,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
+      },
+      {
+        "x": 12,
+        "y": 5
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 12,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 7
+      },
+      {
+        "x": 2,
+        "y": 7
+      },
+      {
+        "x": 4,
+        "y": 7
+      },
+      {
+        "x": 5,
+        "y": 7
+      },
+      {
+        "x": 6,
+        "y": 7
+      },
+      {
+        "x": 8,
+        "y": 7
+      },
+      {
+        "x": 9,
+        "y": 7
+      },
+      {
+        "x": 10,
+        "y": 7
+      },
+      {
+        "x": 12,
+        "y": 7
+      }
+    ],
+    "difficult": [
+      {
+        "x": 4,
+        "y": 5
+      },
+      {
+        "x": 5,
+        "y": 5
+      },
+      {
+        "x": 8,
+        "y": 6
+      }
+    ]
+  },
+  "maps": {
+    "old-tollhouse": {
+      "id": "old-tollhouse",
+      "name": "The Old Tollhouse",
+      "kind": "dungeon",
+      "width": 14,
+      "height": 10,
+      "scaleFeet": 5,
+      "walls": [
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 6,
+          "y": 3
+        },
+        {
+          "x": 8,
+          "y": 3
+        },
+        {
+          "x": 9,
+          "y": 3
+        },
+        {
+          "x": 10,
+          "y": 3
+        },
+        {
+          "x": 12,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 12,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 12,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 12,
+          "y": 6
+        },
+        {
+          "x": 1,
+          "y": 7
+        },
+        {
+          "x": 2,
+          "y": 7
+        },
+        {
+          "x": 4,
+          "y": 7
+        },
+        {
+          "x": 5,
+          "y": 7
+        },
+        {
+          "x": 6,
+          "y": 7
+        },
+        {
+          "x": 8,
+          "y": 7
+        },
+        {
+          "x": 9,
+          "y": 7
+        },
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "x": 12,
+          "y": 7
+        }
+      ],
+      "difficult": [
+        {
+          "x": 4,
+          "y": 5
+        },
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 8,
+          "y": 6
+        }
+      ],
+      "terrain": [
+        {
+          "x": 0,
+          "y": 0,
+          "type": "grass"
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "type": "grass"
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": "grass"
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "type": "grass"
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": "grass"
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "type": "grass"
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "type": "grass"
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "type": "grass"
+        },
+        {
+          "x": 8,
+          "y": 0,
+          "type": "grass"
+        },
+        {
+          "x": 9,
+          "y": 0,
+          "type": "grass"
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "type": "grass"
+        },
+        {
+          "x": 11,
+          "y": 0,
+          "type": "grass"
+        },
+        {
+          "x": 12,
+          "y": 0,
+          "type": "grass"
+        },
+        {
+          "x": 13,
+          "y": 0,
+          "type": "grass"
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "type": "grass"
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "type": "grass"
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "grass"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": "grass"
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "type": "grass"
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "type": "grass"
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "type": "grass"
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "type": "grass"
+        },
+        {
+          "x": 8,
+          "y": 1,
+          "type": "grass"
+        },
+        {
+          "x": 9,
+          "y": 1,
+          "type": "grass"
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "type": "grass"
+        },
+        {
+          "x": 11,
+          "y": 1,
+          "type": "grass"
+        },
+        {
+          "x": 12,
+          "y": 1,
+          "type": "grass"
+        },
+        {
+          "x": 13,
+          "y": 1,
+          "type": "grass"
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "type": "grass"
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "type": "grass"
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "grass"
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "type": "grass"
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "type": "grass"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "type": "grass"
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "type": "grass"
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "type": "water"
+        },
+        {
+          "x": 8,
+          "y": 2,
+          "type": "grass"
+        },
+        {
+          "x": 9,
+          "y": 2,
+          "type": "grass"
+        },
+        {
+          "x": 10,
+          "y": 2,
+          "type": "grass"
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "type": "grass"
+        },
+        {
+          "x": 12,
+          "y": 2,
+          "type": "grass"
+        },
+        {
+          "x": 13,
+          "y": 2,
+          "type": "grass"
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "type": "stone"
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "type": "stone"
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "type": "stone"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "type": "stone"
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "type": "stone"
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "type": "stone"
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "type": "stone"
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "type": "water"
+        },
+        {
+          "x": 8,
+          "y": 3,
+          "type": "stone"
+        },
+        {
+          "x": 9,
+          "y": 3,
+          "type": "stone"
+        },
+        {
+          "x": 10,
+          "y": 3,
+          "type": "wood"
+        },
+        {
+          "x": 11,
+          "y": 3,
+          "type": "wood"
+        },
+        {
+          "x": 12,
+          "y": 3,
+          "type": "wood"
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "type": "wood"
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "type": "stone"
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "type": "stone"
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "type": "stone"
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "type": "stone"
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "type": "stone"
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "type": "stone"
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "type": "stone"
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "type": "water"
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "type": "stone"
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "type": "stone"
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "type": "wood"
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "type": "wood"
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "type": "wood"
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "type": "wood"
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "type": "stone"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "type": "stone"
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "type": "stone"
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "type": "stone"
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "type": "stone"
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "type": "stone"
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "type": "stone"
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "type": "water"
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "type": "stone"
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "type": "stone"
+        },
+        {
+          "x": 10,
+          "y": 5,
+          "type": "wood"
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "type": "wood"
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "type": "wood"
+        },
+        {
+          "x": 13,
+          "y": 5,
+          "type": "wood"
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "type": "stone"
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "type": "stone"
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "type": "stone"
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "type": "stone"
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "type": "stone"
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "type": "stone"
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "type": "stone"
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "type": "water"
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "type": "stone"
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "type": "stone"
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "type": "wood"
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "type": "wood"
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "type": "wood"
+        },
+        {
+          "x": 13,
+          "y": 6,
+          "type": "wood"
+        },
+        {
+          "x": 0,
+          "y": 7,
+          "type": "stone"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "type": "stone"
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "type": "stone"
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "type": "stone"
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "type": "stone"
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "type": "stone"
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "type": "stone"
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "type": "water"
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "type": "stone"
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "type": "stone"
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "type": "wood"
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "type": "wood"
+        },
+        {
+          "x": 12,
+          "y": 7,
+          "type": "wood"
+        },
+        {
+          "x": 13,
+          "y": 7,
+          "type": "wood"
+        },
+        {
+          "x": 0,
+          "y": 8,
+          "type": "earth"
+        },
+        {
+          "x": 1,
+          "y": 8,
+          "type": "earth"
+        },
+        {
+          "x": 2,
+          "y": 8,
+          "type": "earth"
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "type": "earth"
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "type": "earth"
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "type": "earth"
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "type": "earth"
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "type": "earth"
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "type": "earth"
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "type": "earth"
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "type": "earth"
+        },
+        {
+          "x": 11,
+          "y": 8,
+          "type": "earth"
+        },
+        {
+          "x": 12,
+          "y": 8,
+          "type": "earth"
+        },
+        {
+          "x": 13,
+          "y": 8,
+          "type": "earth"
+        },
+        {
+          "x": 0,
+          "y": 9,
+          "type": "earth"
+        },
+        {
+          "x": 1,
+          "y": 9,
+          "type": "earth"
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "type": "earth"
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "type": "earth"
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "type": "earth"
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "type": "earth"
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "type": "earth"
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "type": "earth"
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "type": "earth"
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "type": "earth"
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "type": "earth"
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "type": "earth"
+        },
+        {
+          "x": 12,
+          "y": 9,
+          "type": "earth"
+        },
+        {
+          "x": 13,
+          "y": 9,
+          "type": "earth"
+        }
+      ],
+      "features": [
+        {
+          "id": "oak",
+          "label": "Oak tree",
+          "kind": "tree",
+          "x": 2,
+          "y": 1,
+          "hidden": false
+        },
+        {
+          "id": "pine",
+          "label": "Pine tree",
+          "kind": "tree",
+          "x": 5,
+          "y": 1,
+          "hidden": false
+        },
+        {
+          "id": "entry",
+          "label": "Main door",
+          "kind": "door",
+          "x": 3,
+          "y": 7,
+          "hidden": false
+        },
+        {
+          "id": "bridge",
+          "label": "Footbridge",
+          "kind": "bridge",
+          "x": 7,
+          "y": 5,
+          "hidden": false
+        },
+        {
+          "id": "table",
+          "label": "Oak table",
+          "kind": "furniture",
+          "x": 10,
+          "y": 5,
+          "hidden": false
+        },
+        {
+          "id": "pillar",
+          "label": "Stone pillar",
+          "kind": "pillar",
+          "x": 5,
+          "y": 4,
+          "hidden": false
+        },
+        {
+          "id": "lantern",
+          "label": "Lantern",
+          "kind": "light",
+          "x": 8,
+          "y": 4,
+          "hidden": false
+        },
+        {
+          "id": "stairs",
+          "label": "Cellar stairs",
+          "kind": "stairs",
+          "x": 11,
+          "y": 6,
+          "hidden": false
+        },
+        {
+          "id": "secret",
+          "label": "Hidden cache",
+          "kind": "chest",
+          "x": 12,
+          "y": 1,
+          "hidden": true
+        }
+      ],
+      "discovered": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 3,
+          "y": 0
+        },
+        {
+          "x": 4,
+          "y": 0
+        },
+        {
+          "x": 5,
+          "y": 0
+        },
+        {
+          "x": 6,
+          "y": 0
+        },
+        {
+          "x": 7,
+          "y": 0
+        },
+        {
+          "x": 8,
+          "y": 0
+        },
+        {
+          "x": 9,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 5,
+          "y": 1
+        },
+        {
+          "x": 6,
+          "y": 1
+        },
+        {
+          "x": 7,
+          "y": 1
+        },
+        {
+          "x": 8,
+          "y": 1
+        },
+        {
+          "x": 9,
+          "y": 1
+        },
+        {
+          "x": 10,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 6,
+          "y": 2
+        },
+        {
+          "x": 7,
+          "y": 2
+        },
+        {
+          "x": 8,
+          "y": 2
+        },
+        {
+          "x": 9,
+          "y": 2
+        },
+        {
+          "x": 10,
+          "y": 2
+        },
+        {
+          "x": 0,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 6,
+          "y": 3
+        },
+        {
+          "x": 7,
+          "y": 3
+        },
+        {
+          "x": 8,
+          "y": 3
+        },
+        {
+          "x": 9,
+          "y": 3
+        },
+        {
+          "x": 10,
+          "y": 3
+        },
+        {
+          "x": 0,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 3,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 5,
+          "y": 4
+        },
+        {
+          "x": 6,
+          "y": 4
+        },
+        {
+          "x": 7,
+          "y": 4
+        },
+        {
+          "x": 8,
+          "y": 4
+        },
+        {
+          "x": 9,
+          "y": 4
+        },
+        {
+          "x": 10,
+          "y": 4
+        },
+        {
+          "x": 11,
+          "y": 4
+        },
+        {
+          "x": 12,
+          "y": 4
+        },
+        {
+          "x": 13,
+          "y": 4
+        },
+        {
+          "x": 0,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "x": 4,
+          "y": 5
+        },
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 7,
+          "y": 5
+        },
+        {
+          "x": 8,
+          "y": 5
+        },
+        {
+          "x": 9,
+          "y": 5
+        },
+        {
+          "x": 10,
+          "y": 5
+        },
+        {
+          "x": 11,
+          "y": 5
+        },
+        {
+          "x": 12,
+          "y": 5
+        },
+        {
+          "x": 13,
+          "y": 5
+        },
+        {
+          "x": 0,
+          "y": 6
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 6
+        },
+        {
+          "x": 3,
+          "y": 6
+        },
+        {
+          "x": 4,
+          "y": 6
+        },
+        {
+          "x": 5,
+          "y": 6
+        },
+        {
+          "x": 6,
+          "y": 6
+        },
+        {
+          "x": 7,
+          "y": 6
+        },
+        {
+          "x": 8,
+          "y": 6
+        },
+        {
+          "x": 9,
+          "y": 6
+        },
+        {
+          "x": 10,
+          "y": 6
+        },
+        {
+          "x": 11,
+          "y": 6
+        },
+        {
+          "x": 12,
+          "y": 6
+        },
+        {
+          "x": 13,
+          "y": 6
+        },
+        {
+          "x": 0,
+          "y": 7
+        },
+        {
+          "x": 1,
+          "y": 7
+        },
+        {
+          "x": 2,
+          "y": 7
+        },
+        {
+          "x": 3,
+          "y": 7
+        },
+        {
+          "x": 4,
+          "y": 7
+        },
+        {
+          "x": 5,
+          "y": 7
+        },
+        {
+          "x": 6,
+          "y": 7
+        },
+        {
+          "x": 7,
+          "y": 7
+        },
+        {
+          "x": 8,
+          "y": 7
+        },
+        {
+          "x": 9,
+          "y": 7
+        },
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "x": 11,
+          "y": 7
+        },
+        {
+          "x": 12,
+          "y": 7
+        },
+        {
+          "x": 13,
+          "y": 7
+        },
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 1,
+          "y": 8
+        },
+        {
+          "x": 2,
+          "y": 8
+        },
+        {
+          "x": 3,
+          "y": 8
+        },
+        {
+          "x": 4,
+          "y": 8
+        },
+        {
+          "x": 5,
+          "y": 8
+        },
+        {
+          "x": 6,
+          "y": 8
+        },
+        {
+          "x": 7,
+          "y": 8
+        },
+        {
+          "x": 8,
+          "y": 8
+        },
+        {
+          "x": 9,
+          "y": 8
+        },
+        {
+          "x": 10,
+          "y": 8
+        },
+        {
+          "x": 11,
+          "y": 8
+        },
+        {
+          "x": 12,
+          "y": 8
+        },
+        {
+          "x": 13,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 1,
+          "y": 9
+        },
+        {
+          "x": 2,
+          "y": 9
+        },
+        {
+          "x": 3,
+          "y": 9
+        },
+        {
+          "x": 4,
+          "y": 9
+        },
+        {
+          "x": 5,
+          "y": 9
+        },
+        {
+          "x": 6,
+          "y": 9
+        },
+        {
+          "x": 7,
+          "y": 9
+        },
+        {
+          "x": 8,
+          "y": 9
+        },
+        {
+          "x": 9,
+          "y": 9
+        },
+        {
+          "x": 10,
+          "y": 9
+        },
+        {
+          "x": 11,
+          "y": 9
+        },
+        {
+          "x": 12,
+          "y": 9
+        },
+        {
+          "x": 13,
+          "y": 9
+        }
+      ],
+      "links": []
+    }
+  },
+  "activeMap": "old-tollhouse",
+  "actors": {
+    "pc": {
+      "id": "pc",
+      "name": "Player",
+      "control": "player",
+      "level": 1,
+      "xp": 0,
+      "hp": 12,
+      "maxHp": 12,
+      "tempHp": 0,
+      "ac": 14,
+      "speed": 30,
+      "pos": {
+        "x": 3,
+        "y": 8
+      },
+      "ability": {
+        "str": 2,
+        "dex": 2,
+        "con": 2,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "proficiency": 2,
+      "attack": {
+        "name": "Sword",
+        "bonus": 4,
+        "dice": 1,
+        "sides": 8,
+        "mod": 2,
+        "range": 5,
+        "type": "slashing"
+      },
+      "hitDie": 8,
+      "hitDice": 1,
+      "slots": {},
+      "maxSlots": {},
+      "spells": [],
+      "inventory": [],
+      "gold": 0,
+      "conditions": [],
+      "concentration": null,
+      "death": {
+        "success": 0,
+        "failure": 0,
+        "dead": false,
+        "stable": false
+      },
+      "known": [],
+      "relationships": {},
+      "personality": null,
+      "mapId": "old-tollhouse"
+    },
+    "mira": {
+      "id": "mira",
+      "name": "Mira",
+      "control": "companion",
+      "level": 1,
+      "xp": 0,
+      "hp": 12,
+      "maxHp": 12,
+      "tempHp": 0,
+      "ac": 14,
+      "speed": 30,
+      "pos": {
+        "x": 4,
+        "y": 8
+      },
+      "ability": {
+        "str": 2,
+        "dex": 2,
+        "con": 2,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "proficiency": 2,
+      "attack": {
+        "name": "Sword",
+        "bonus": 4,
+        "dice": 1,
+        "sides": 8,
+        "mod": 2,
+        "range": 5,
+        "type": "slashing"
+      },
+      "hitDie": 8,
+      "hitDice": 1,
+      "slots": {},
+      "maxSlots": {},
+      "spells": [],
+      "inventory": [],
+      "gold": 0,
+      "conditions": [],
+      "concentration": null,
+      "death": {
+        "success": 0,
+        "failure": 0,
+        "dead": false,
+        "stable": false
+      },
+      "known": [],
+      "relationships": {},
+      "personality": null,
+      "mapId": "old-tollhouse",
+      "profile": {
+        "voice": "Measured, direct",
+        "worldview": "Everyone owes someone",
+        "motive": "Recover stolen charter",
+        "fear": "Betrayal",
+        "boundary": "No needless killing",
+        "flaw": "Distrustful",
+        "values": [
+          "loyalty",
+          "mercy"
+        ],
+        "goals": [
+          "Find the charter"
+        ]
+      },
+      "dodging": false
+    },
+    "raider": {
+      "id": "raider",
+      "name": "Raider",
+      "control": "enemy",
+      "level": 1,
+      "xp": 0,
+      "hp": 11,
+      "maxHp": 11,
+      "tempHp": 0,
+      "ac": 13,
+      "speed": 30,
+      "pos": {
+        "x": 9,
+        "y": 5
+      },
+      "ability": {
+        "str": 1,
+        "dex": 1,
+        "con": 1,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "proficiency": 2,
+      "attack": {
+        "name": "Club",
+        "bonus": 3,
+        "dice": 1,
+        "sides": 4,
+        "mod": 1,
+        "range": 5,
+        "type": "bludgeoning"
+      },
+      "hitDie": 8,
+      "hitDice": 1,
+      "slots": {},
+      "maxSlots": {},
+      "spells": [],
+      "inventory": [],
+      "gold": 0,
+      "conditions": [],
+      "concentration": null,
+      "death": {
+        "success": 0,
+        "failure": 0,
+        "dead": false,
+        "stable": false
+      },
+      "known": [],
+      "relationships": {},
+      "personality": null,
+      "mapId": "old-tollhouse"
+    }
+  },
+  "combat": {
+    "round": 1,
+    "index": 0,
+    "order": [
+      "mira",
+      "pc",
+      "raider"
+    ],
+    "initiative": [
+      {
+        "id": "mira",
+        "die": 11,
+        "total": 13
+      },
+      {
+        "id": "pc",
+        "die": 11,
+        "total": 13
+      },
+      {
+        "id": "raider",
+        "die": 11,
+        "total": 12
+      }
+    ],
+    "reactions": {
+      "mira": true,
+      "pc": true,
+      "raider": true
+    },
+    "economy": {
+      "action": true,
+      "bonus": true,
+      "move": 30,
+      "slotSpent": false
+    }
+  },
+  "quests": {},
+  "world": {
+    "locations": {
+      "The Old Tollhouse": {
+        "visited": true
+      }
+    },
+    "factions": {},
+    "scheduled": [],
+    "rumours": [],
+    "npcs": {},
+    "conflicts": {},
+    "rulings": []
+  },
+  "events": [
+    {
+      "revision": 1,
+      "id": "example-spawn",
+      "command": {
+        "type": "spawnEncounter",
+        "id": "example-spawn",
+        "expectedRevision": 0,
+        "dmApproved": true,
+        "enemies": [
+          {
+            "id": "raider",
+            "name": "Raider",
+            "pos": {
+              "x": 9,
+              "y": 5
+            },
+            "hp": 11,
+            "ac": 13,
+            "speed": 30,
+            "ability": {
+              "str": 1,
+              "dex": 1,
+              "con": 1,
+              "int": 0,
+              "wis": 0,
+              "cha": 0
+            },
+            "attack": {
+              "name": "Club",
+              "bonus": 3,
+              "dice": 1,
+              "sides": 4,
+              "mod": 1,
+              "range": 5,
+              "type": "bludgeoning"
+            }
+          }
+        ]
+      },
+      "details": {
+        "spawned": [
+          "raider"
+        ]
+      }
+    },
+    {
+      "revision": 2,
+      "id": "example-start",
+      "command": {
+        "type": "start",
+        "id": "example-start",
+        "expectedRevision": 1,
+        "participants": [
+          "pc",
+          "mira",
+          "raider"
+        ]
+      },
+      "details": {
+        "initiative": [
+          {
+            "id": "mira",
+            "die": 11,
+            "total": 13
+          },
+          {
+            "id": "pc",
+            "die": 11,
+            "total": 13
+          },
+          {
+            "id": "raider",
+            "die": 11,
+            "total": 12
+          }
+        ]
+      }
+    }
+  ]
+}
