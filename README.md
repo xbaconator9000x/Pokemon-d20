@@ -54,3 +54,6 @@ Opt-in map elevation/obstacles/connectors/visionRadius layers, 3D grid distance,
 
 ## v0.9 — Interactive tactical demo
 Run `python -m http.server 8000` in the repository root and open `http://localhost:8000/web/` in a browser. Drag or tap a destination, confirm the path through the real engine, end turns, resolve attacks/reactions and save/load locally. The demo uses pointer events for touch/mouse and no external JS dependency. It is not connected to the private cloud campaign. Native chat drag integration is still pending. See assets/watchtower-map.svg for a deterministic geometry example. Browser interaction is implemented but requires independent browser testing.
+
+### Environmental interaction
+Doors have persistent open/closed/locked state and change collision and both occlusion channels. An adjacent actor may open/close an unlocked door using one free object interaction per turn (additional Utilize actions not implemented). `forcedDrop` resolves a DM-confirmed adjacent ledge displacement, typed fall damage and prone per 2024 rules, not an automatic shove or jumping implementation. Source: https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary . The browser now renders a ghost token while dragging before confirmation.

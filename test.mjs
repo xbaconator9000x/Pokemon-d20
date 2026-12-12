@@ -202,3 +202,16 @@ function visionTests(engine){
  return {assertions:n,revision:s.revision}
 }
 console.log(JSON.stringify(visionTests(engine)));
+
+function environmentTests(engine){
+ const e=engine(()=>.5);let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
+ const m={id:"door-room",name:"Door room",kind:"battlefield",width:7,height:5,scaleFeet:5,walls:[],difficult:[],terrain:[],features:[],discovered:[],links:[],elevation:[{x:1,y:2,z:10},{x:2,y:2,z:10},{x:3,y:2,z:10}],obstacles:[{id:"door",kind:"door",open:false,locked:false,x:2,y:2,height:10,blocksMove:true,blocksSight:true,blocksEffect:true,hidden:false}]};for(let y=0;y<5;y++)for(let x=0;x<7;x++)m.discovered.push({x,y});
+ let s=e.newCampaign({id:"doors",title:"Door",premise:"Test",maps:[m],startMap:m.id,player:{name:"PC",pos:{x:1,y:2}},companions:[]});const go=(type,extra={})=>{const r=e.resolve(s,{type,id:"env-"+s.revision,expectedRevision:s.revision,...extra});s=r.state;return r.details};const rejects=(type,extra)=>{const before=JSON.stringify(s);let bad=false;try{go(type,extra)}catch{bad=true}ok(bad&&JSON.stringify(s)===before,"atomic rejection")};
+ ok(e.coverBetween(s,{x:1,y:2},{x:3,y:2}).total,"closed door total cover");ok(!e.planPath(s,"pc",{x:3,y:2}).reachable,"closed door blocks path");
+ go("door",{actor:"pc",obstacle:"door",choice:"open",playerApproved:true});ok(!e.coverBetween(s,{x:1,y:2},{x:3,y:2}).total&&e.planPath(s,"pc",{x:3,y:2}).reachable,"open door restores path and effect");
+ go("exploreTo",{actor:"pc",destination:{x:2,y:2},playerApproved:true});rejects("door",{actor:"pc",obstacle:"door",choice:"close",playerApproved:true});
+ rejects("forcedDrop",{actor:"pc",destination:{x:2,y:3},reason:"knockback"});const fall=go("forcedDrop",{actor:"pc",destination:{x:2,y:3},reason:"resolved knockback",dmApproved:true});ok(fall.feet===10&&fall.damage===4&&s.actors.pc.hp===8&&s.actors.pc.conditions.includes("prone"),"fall damage and prone");
+ ok(e.validate(JSON.parse(JSON.stringify(s))).maps[m.id].obstacles[0].open,"door persisted");
+ return {assertions:n,revision:s.revision}
+}
+console.log(JSON.stringify(environmentTests(engine)));
