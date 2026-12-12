@@ -26,17 +26,36 @@ export function engine(random=Math.random){
   au:{title:"Arcana Unleashed",year:2026,kind:"revised",access:"reference",scope:["subclasses","spells","feats","backgrounds","factions","patrons","items"],url:"https://www.dndbeyond.com/sources/dnd/au"}
  };
 }
+
+ function homebrewPacks(){
+  const root="https://dnd2024.wikidot.com/";
+  const entries=[["class:artificer","Artificer","efoa","artificer:main"],["subclass:artificer:alchemist","Alchemist","efoa","artificer:alchemist"],["subclass:artificer:armorer","Armorer","efoa","artificer:armorer"],["subclass:artificer:artillerist","Artillerist","efoa","artificer:artillerist"],["subclass:artificer:battle-smith","Battle Smith","efoa","artificer:battle-smith"],["subclass:artificer:cartographer","Cartographer","efoa","artificer:cartographer"],["subclass:artificer:reanimator","Reanimator","rthw","artificer:reanimator"]];
+  return {"artificer-expanded":{id:"artificer-expanded",name:"Expanded Artificer",category:"homebrew",origin:"published-supplements",version:"2026-12-12",sources:["efoa","rthw"],indexUrl:root+"home:home#Classes",options:entries.map(([key,name,source,path])=>({key,name,source,version:source==="efoa"?"2025":"2026",locator:root+path,compatibility:"2024",status:"reference",verification:key.endsWith(":reanimator")?"publisher-confirmed; supplied page inaccessible":"indexed source; mechanics require review"}))}};
+ }
+ function applyHomebrewPack(profile,id,enabled=true){
+  const packs=homebrewPacks();if(!Object.hasOwn(packs,id)||typeof enabled!=="boolean")throw Error("unknown content pack");const pack=packs[id],p=JSON.parse(JSON.stringify(profile));policy.validateProfile(p);p.homebrewPacks??=[];
+  if(enabled){if(!p.homebrewPacks.includes(id))p.homebrewPacks.push(id);for(const source of pack.sources)if(!p.enabled.includes(source))p.enabled.push(source);for(const o of pack.options)if(!p.options.some(v=>v.key===o.key&&v.source===o.source&&v.version===o.version))p.options.push(o)}
+  else p.homebrewPacks=p.homebrewPacks.filter(x=>x!==id);
+  // Disabling the pack does not revoke separately enabled books or references.
+  return policy.validateProfile(p)
+ }
+ function artificerOptions(profile){
+  policy.validateProfile(profile);if(!profile.enabled.includes("efoa"))return [];
+  const list=["alchemist","armorer","artillerist","battle-smith","cartographer"];if(profile.enabled.includes("rthw")&&((profile.homebrewPacks??[]).includes("artificer-expanded")||profile.options.some(o=>o.key==="subclass:artificer:reanimator"&&o.source==="rthw")))list.push("reanimator");return list
+ }
+
  function rulePolicy(){
  const books=sourceCatalog();
  const defaults=["srd","phb24","dmg24","mm25","xge","tce","mpmm","ftd","bmt","bigby","frhof","efoa","au"];
  const core=["srd","phb24","dmg24","mm25"];
- const requiredLatest={"class:artificer":"efoa","species:goliath":"phb24","species:orc":"phb24","subclass:fighter:champion":"phb24","subclass:wizard:evoker":"phb24"};
+ const requiredLatest={"class:artificer":"efoa","subclass:artificer:alchemist":"efoa","subclass:artificer:armorer":"efoa","subclass:artificer:artillerist":"efoa","subclass:artificer:battle-smith":"efoa","subclass:artificer:cartographer":"efoa","subclass:artificer:reanimator":"rthw","species:goliath":"phb24","species:orc":"phb24","subclass:fighter:champion":"phb24","subclass:wizard:evoker":"phb24"};
  const kinds=["class","subclass","species","background","feat","spell","monster","item","rule"];
  const defaultProfile=()=>({edition:"2024",enabled:[...defaults],options:[],houseRules:[]});
  function assert(ok,msg){if(!ok)throw Error(msg)}
  function validateProfile(p){
   assert(p&&p.edition==="2024"&&Array.isArray(p.enabled)&&Array.isArray(p.options)&&Array.isArray(p.houseRules),"invalid rules profile");
   assert(new Set(p.enabled).size===p.enabled.length&&p.enabled.every(k=>Object.hasOwn(books,k))&&core.every(k=>p.enabled.includes(k)),"invalid enabled sources");
+  if(p.homebrewPacks!==undefined)assert(Array.isArray(p.homebrewPacks)&&new Set(p.homebrewPacks).size===p.homebrewPacks.length&&p.homebrewPacks.every(id=>Object.hasOwn(homebrewPacks(),id)&&homebrewPacks()[id].sources.every(source=>p.enabled.includes(source))),"invalid homebrew pack selection");
   const ids=new Set();
   for(const o of p.options){
    assert(o&&typeof o.key==="string"&&kinds.includes(o.key.split(":")[0])&&/^[a-z][a-z0-9:-]*$/.test(o.key)&&typeof o.name==="string"&&o.name.trim()&&Object.hasOwn(books,o.source)&&typeof o.version==="string"&&o.version.trim(),"invalid option");
@@ -62,7 +81,7 @@ export function engine(random=Math.random){
  }
  return {books,core,defaultProfile,validateProfile,select};
 }
- function characterDraft(input){
+ function characterDraft(input,profile=null){
  const abilities=["str","dex","con","int","wis","cha"];
  const classes={artificer:[8,["con","int"]],barbarian:[12,["str","con"]],bard:[8,["dex","cha"]],cleric:[8,["wis","cha"]],druid:[8,["int","wis"]],fighter:[10,["str","con"]],monk:[8,["str","dex"]],paladin:[10,["wis","cha"]],ranger:[10,["str","dex"]],rogue:[8,["dex","int"]],sorcerer:[6,["con","cha"]],warlock:[8,["wis","cha"]],wizard:[6,["int","wis"]]};
  const backgrounds={acolyte:{abilities:["int","wis","cha"],feat:"Magic Initiate (Cleric)",skills:["insight","religion"]},criminal:{abilities:["dex","con","int"],feat:"Alert",skills:["sleight-of-hand","stealth"]},sage:{abilities:["con","int","wis"],feat:"Magic Initiate (Wizard)",skills:["arcana","history"]},soldier:{abilities:["str","dex","con"],feat:"Savage Attacker",skills:["athletics","intimidation"]}};
@@ -81,7 +100,7 @@ export function engine(random=Math.random){
  const scores=Object.fromEntries(abilities.map(k=>[k,input.scores[k]+(boosts[k]??0)]));
  const mods=Object.fromEntries(abilities.map(k=>[k,Math.floor((scores[k]-10)/2)]));
  const [hitDie,saveProficiencies]=classes[input.class];
- return {status:"draft",name:input.name,class:input.class,species:input.species,background:input.background,level:1,baseScores:{...input.scores},scores,mods,hitDie,maxHp:Math.max(1,hitDie+mods.con),proficiency:2,saveProficiencies,backgroundSkills:bg.skills,originFeat:bg.feat,source:input.class==="artificer"?"efoa":"srd",...(input.class==="artificer"?{spellAbility:"int",subclassOptions:["alchemist","armorer","artillerist","battle-smith","cartographer"],subclassLevel:3}:{}),pending:["species traits and choices","class features and choices","skills and languages","equipment and proficiencies","origin feat choices and mechanics","spell choices if applicable","engine support validation"],readyForPlay:false};
+ return {status:"draft",name:input.name,class:input.class,species:input.species,background:input.background,level:1,baseScores:{...input.scores},scores,mods,hitDie,maxHp:Math.max(1,hitDie+mods.con),proficiency:2,saveProficiencies,backgroundSkills:bg.skills,originFeat:bg.feat,source:input.class==="artificer"?"efoa":"srd",...(input.class==="artificer"?{spellAbility:"int",subclassOptions:profile?artificerOptions(profile):["alchemist","armorer","artillerist","battle-smith","cartographer"],subclassLevel:3}:{}),pending:["species traits and choices","class features and choices","skills and languages","equipment and proficiencies","origin feat choices and mechanics","spell choices if applicable","engine support validation"],readyForPlay:false};
 }
  function starterBuild(input,choices){
  const d=characterDraft(input);
@@ -497,12 +516,13 @@ export function engine(random=Math.random){
    case "shortRest":{check(!c&&a.hp>0&&int(cmd.dice,0,a.hitDice),"invalid short rest");const dice=cmd.dice?roll(cmd.dice,a.hitDie):[];a.hitDice-=cmd.dice;heal(a,sum(dice.map(d=>Math.max(0,d+a.ability.con))));if(a.resources?.secondWind)a.resources.secondWind.current=Math.min(a.resources.secondWind.max,a.resources.secondWind.current+1);details.dice=dice;break}
    case "longRest":{check(!c&&a.hp>0&&cmd.dmApproved===true,"long rest requires DM eligibility");heal(a,a.maxHp);a.hitDice=a.level;a.slots=copy(a.maxSlots);a.concentration=null;if(a.resources?.secondWind)a.resources.secondWind.current=a.resources.secondWind.max;if(a.species==="human")a.heroicInspiration=true;break}
    case "travel":{check(!s.maps,"mapped campaigns use enterMap");check(!c&&typeof cmd.location==="string"&&int(cmd.minutes,1,10080),"invalid travel");s.location=cmd.location;const minutes=s.clock.minute+cmd.minutes;s.clock.day+=Math.floor(minutes/1440);s.clock.minute=minutes%1440;s.world.locations[cmd.location]={...(s.world.locations[cmd.location]||{}),visited:true};break}
+   case "homebrewPack":{check(!c&&cmd.playerApproved===true&&typeof cmd.enabled==="boolean","content pack changes need approval outside combat");check(!s.characterDraft,"finish or replace existing draft before changing content packs");s.rules=applyHomebrewPack(s.rules??policy.defaultProfile(),cmd.pack,cmd.enabled);details.pack=cmd.pack;details.enabled=cmd.enabled;break}
    case "rulesProfile":{
     check(!c,"source policy cannot change during combat");check(cmd.playerApproved===true,"source policy needs player approval");const p=copy(cmd.profile);policy.validateProfile(p);s.rules=p;details.enabled=p.enabled;break
    }
    case "finalizeStarter":{check(!c&&cmd.playerApproved===true&&s.characterDraft&&cmd.input,"finalization requires player-approved draft");const d=characterDraft(cmd.input);check(JSON.stringify(d)===JSON.stringify(s.characterDraft),"input differs from saved draft");const b=starterBuild(cmd.input,cmd.choices);const pc=Object.values(s.actors).find(x=>x.control==="player");check(!pc.characterFinalized&&pc.xp===0&&pc.level===1,"cannot replace an established character");Object.assign(pc,b,{characterFinalized:true});s.characterDraft=null;details.character=pc.name;details.manualFeatures=b.manualFeatures;break}
    case "draftCharacter":{
-    check(!c&&cmd.playerApproved===true,"draft requires explicit player choices outside combat");check(cmd.input?.class!=="artificer"||(s.rules??policy.defaultProfile()).enabled.includes("efoa"),"Artificer source disabled");s.characterDraft=characterDraft(cmd.input);details.draft=s.characterDraft;break
+    check(!c&&cmd.playerApproved===true,"draft requires explicit player choices outside combat");check(cmd.input?.class!=="artificer"||(s.rules??policy.defaultProfile()).enabled.includes("efoa"),"Artificer source disabled");s.characterDraft=characterDraft(cmd.input,s.rules??policy.defaultProfile());details.draft=s.characterDraft;break
    }
    case "relationship":{
     check(a&&s.actors[cmd.target]&&cmd.target!==a.id&&typeof cmd.reason==="string"&&cmd.reason.trim()&&int(cmd.delta,-5,5),"invalid relationship");
@@ -550,5 +570,5 @@ export function engine(random=Math.random){
   }
   return command("endTurn");
  }
- return {demo,validate,resolve,hud,roll,d20,distance,propose,sourceCatalog,rulePolicy,characterDraft,starterBuild,defaultConfig,validateConfig,newCampaign,mapProjection,renderMap,renderIsometric,planPath,coverBetween,distance3,elevation,assetCatalog,assetCells,compileAssets};
+ return {demo,validate,resolve,hud,roll,d20,distance,propose,sourceCatalog,rulePolicy,characterDraft,starterBuild,defaultConfig,validateConfig,newCampaign,mapProjection,renderMap,renderIsometric,planPath,coverBetween,distance3,elevation,assetCatalog,assetCells,compileAssets,homebrewPacks,applyHomebrewPack,artificerOptions};
 }

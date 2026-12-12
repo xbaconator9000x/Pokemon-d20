@@ -40,3 +40,5 @@ Modular asset catalogue and revision-checked scene-editing transactions implemen
 Native WebGL tabletop and local editor added with reusable procedural geometry and orbit camera. Pending independent browser screenshot/gesture verification, pinch QA, resize handles, asset collision/visual alignment refinements, authenticated remote multiplayer and private save bridge.
 
 Added DM footprint resize gesture and browser QA workflow. Verify actual touch hardware separately. Future group play requires actor ownership, per-player visibility, server-side role authorization, invitation/session transport and concurrent save handling; current engine still requires exactly one human PC.
+
+Expanded Artificer optional pack and campaign draft integration committed. All six subclasses tracked, including published Reanimator. Remaining: class feature automation, companion entities, crafting/replication/attunement and full character finalization; review additional class-index options individually.

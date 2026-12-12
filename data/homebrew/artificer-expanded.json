@@ -1,0 +1,84 @@
+{
+  "id": "artificer-expanded",
+  "name": "Expanded Artificer",
+  "category": "homebrew",
+  "origin": "published-supplements",
+  "version": "2026-12-12",
+  "sources": [
+    "efoa",
+    "rthw"
+  ],
+  "indexUrl": "https://dnd2024.wikidot.com/home:home#Classes",
+  "options": [
+    {
+      "key": "class:artificer",
+      "name": "Artificer",
+      "source": "efoa",
+      "version": "2025",
+      "locator": "https://dnd2024.wikidot.com/artificer:main",
+      "compatibility": "2024",
+      "status": "reference",
+      "verification": "indexed source; mechanics require review"
+    },
+    {
+      "key": "subclass:artificer:alchemist",
+      "name": "Alchemist",
+      "source": "efoa",
+      "version": "2025",
+      "locator": "https://dnd2024.wikidot.com/artificer:alchemist",
+      "compatibility": "2024",
+      "status": "reference",
+      "verification": "indexed source; mechanics require review"
+    },
+    {
+      "key": "subclass:artificer:armorer",
+      "name": "Armorer",
+      "source": "efoa",
+      "version": "2025",
+      "locator": "https://dnd2024.wikidot.com/artificer:armorer",
+      "compatibility": "2024",
+      "status": "reference",
+      "verification": "indexed source; mechanics require review"
+    },
+    {
+      "key": "subclass:artificer:artillerist",
+      "name": "Artillerist",
+      "source": "efoa",
+      "version": "2025",
+      "locator": "https://dnd2024.wikidot.com/artificer:artillerist",
+      "compatibility": "2024",
+      "status": "reference",
+      "verification": "indexed source; mechanics require review"
+    },
+    {
+      "key": "subclass:artificer:battle-smith",
+      "name": "Battle Smith",
+      "source": "efoa",
+      "version": "2025",
+      "locator": "https://dnd2024.wikidot.com/artificer:battle-smith",
+      "compatibility": "2024",
+      "status": "reference",
+      "verification": "indexed source; mechanics require review"
+    },
+    {
+      "key": "subclass:artificer:cartographer",
+      "name": "Cartographer",
+      "source": "efoa",
+      "version": "2025",
+      "locator": "https://dnd2024.wikidot.com/artificer:cartographer",
+      "compatibility": "2024",
+      "status": "reference",
+      "verification": "indexed source; mechanics require review"
+    },
+    {
+      "key": "subclass:artificer:reanimator",
+      "name": "Reanimator",
+      "source": "rthw",
+      "version": "2026",
+      "locator": "https://dnd2024.wikidot.com/artificer:reanimator",
+      "compatibility": "2024",
+      "status": "reference",
+      "verification": "publisher-confirmed; supplied page inaccessible"
+    }
+  ]
+}
