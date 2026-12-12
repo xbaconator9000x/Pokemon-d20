@@ -91,3 +91,15 @@ costs one Bonus Action, removes one dose and restores 2d4 + 2 HP capped at
 maximum. In older saves, omitting `item` still uses the legacy
 `healing-potion` stack. Untagged newly imported items and stronger variants
 are not silently treated as the same potion. No paid-book item is enabled.
+
+### Reviewed Healer’s Kit
+
+SRD 5.2.1, **Equipment › Healer’s Kit**: an adjudicated acquisition
+uses `grantHealersKit` with `kits:1`, `dmApproved:true`, and a reason.
+It adds ten uses with SRD provenance. Uses are pooled as a supply entry
+rather than tracking individual kit containers. The `healersKit` command
+takes a target at 0 HP that is alive, unstable and within 5 feet. It uses
+one supply and, in combat, the user's Action (Utilize). It resets death
+save counters, stabilizes the target without a roll and leaves HP at zero.
+The save retains remaining uses and stabilization. Passive recovery after
+being stable and purchase pricing are not automated by this command.

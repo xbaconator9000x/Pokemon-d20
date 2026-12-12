@@ -317,3 +317,37 @@ function reviewedPotionTests(){
  return 8;
 }
 console.log(JSON.stringify({reviewedPotionAssertions:reviewedPotionTests()}));
+
+function reviewedHealersKitTests(){
+ let rolls=0;const e=engine(()=>{rolls++;return .5});let s=e.demo();
+ const go=(type,cmd={})=>{let r=e.resolve(s,{id:"kit-"+s.revision,expectedRevision:s.revision,actor:"pc",type,...cmd});s=r.state;return r.details};
+ const reject=(type,cmd={})=>{const before=JSON.stringify(s),n=rolls;let err;try{go(type,cmd)}catch(x){err=x}if(!err||JSON.stringify(s)!==before||rolls!==n)throw Error("rejected kit command mutated state or rolled dice")};
+ const ok=(v,msg)=>{if(!v)throw Error(msg)};
+ reject("grantHealersKit",{kits:1,reason:"no approval"});
+ const g=go("grantHealersKit",{kits:1,dmApproved:true,reason:"supplies"});
+ ok(g.usesAdded===10&&g.remainingUses===10,"one kit must contain ten uses");
+ reject("healersKit",{target:"mira"});
+ go("start",{participants:["pc","mira","raider"]});
+ while(s.combat.order[s.combat.index]!=="pc")go("endTurn",{actor:s.combat.order[s.combat.index]});
+ s.actors.raider.hp=0;s.actors.raider.death={success:0,failure:1,dead:false,stable:false};
+ reject("healersKit",{target:"raider"});
+ s.actors.mira.hp=0;s.actors.mira.death={success:1,failure:2,dead:false,stable:false};
+ const n=rolls,d=go("healersKit",{target:"mira"});
+ ok(rolls===n&&d.hp===0&&d.remainingUses===9&&d.stable,"stabilization is not healing or a check");
+ ok(!s.combat.economy.action&&s.combat.economy.bonus,"Utilize spends only the Action");
+ ok(s.actors.mira.death.success===0&&s.actors.mira.death.failure===0&&s.actors.mira.death.stable,"stabilization resets death saves");
+ reject("healersKit",{target:"mira"});
+ s=JSON.parse(JSON.stringify(s));const stock=e.validate(s).actors.pc.inventory.find(x=>x.id==="healers-kit-use");
+ ok(stock.qty===9&&stock.ruleRef.locator==="gear:healers-kit","uses and provenance must survive a save");
+ s=e.demo();s.actors.mira.hp=0;
+ go("grantItem",{item:"healers-kit",qty:1,dmApproved:true,reason:"unreviewed ordinary inventory"});
+ reject("healersKit",{target:"mira"});
+ go("grantHealersKit",{kits:1,dmApproved:true,reason:"reviewed supplies"});
+ s.actors.mira.death={success:0,failure:3,dead:true,stable:false};
+ reject("healersKit",{target:"mira"});
+ s.actors.mira.death={success:0,failure:0,dead:false,stable:false};
+ const field=go("healersKit",{target:"mira"});
+ ok(field.stable&&field.hp===0&&s.combat===null,"stabilization works outside combat");
+ return 11;
+}
+console.log(JSON.stringify({reviewedHealersKitAssertions:reviewedHealersKitTests()}));

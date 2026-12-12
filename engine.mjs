@@ -619,6 +619,25 @@ export function engine(random=Math.random){
     if(cmd.change==="apply"){if(a.conditionImmunities?.includes(cmd.condition)){details.immune=true;break}a.conditions=[...new Set([...a.conditions,cmd.condition])];if(has(a,"unconscious"))a.conditions=[...new Set([...a.conditions,"prone"])];if(!capable(a))a.concentration=null;if(c&&speed(a)===0){if(c.order[c.index]===a.id)c.economy.move=0;else if(c.group?.economies[a.id])c.group.economies[a.id].move=0}}
     else a.conditions=a.conditions.filter(x=>x!==cmd.condition);details.conditions=a.conditions;break}
    case "secondWind":{active(s,a.id);check(a.class==="fighter"&&a.resources?.secondWind?.current>0,"Second Wind unavailable");spend(c,"bonus");a.resources.secondWind.current--;const dice=roll(1,10),n=dice[0]+a.level;heal(a,n);Object.assign(details,{dice,healing:n,hp:a.hp,remaining:a.resources.secondWind.current});break}
+   case "grantHealersKit":{
+    check(!c&&a&&!a.pet&&cmd.dmApproved===true&&int(cmd.kits,1,1000)&&words(cmd.reason,500),"invalid Healer’s Kit grant");
+    const ref=reviewedReference(s.rules??policy.defaultProfile(),{key:"gear:healers-kit",source:"srd",locator:"gear:healers-kit",review:"revised-srd"},"gear:healers-kit");
+    let stock=a.inventory.find(i=>i.id==="healers-kit-use");
+    if(stock){check(JSON.stringify(stock.ruleRef)===JSON.stringify(ref),"kit provenance conflict");check(stock.qty+10*cmd.kits<=100000,"kit stock limit");stock.qty+=10*cmd.kits}
+    else{stock={id:"healers-kit-use",qty:10*cmd.kits,ruleRef:ref};a.inventory.push(stock)}
+    Object.assign(details,{kits:cmd.kits,usesAdded:10*cmd.kits,remainingUses:stock.qty});break
+   }
+   case "healersKit":{
+    check(a&&!a.pet&&capable(a)&&onMap(s,a),"invalid Healer’s Kit user");
+    const stock=a.inventory.find(i=>i.id==="healers-kit-use"&&i.qty>0);
+    check(stock?.ruleRef?.source==="srd"&&stock.ruleRef.review==="revised-srd","no reviewed Healer’s Kit uses");
+    reviewedReference(s.rules??policy.defaultProfile(),stock.ruleRef,"gear:healers-kit");
+    const t=entity(s,cmd.target);
+    check(onMap(s,t)&&t.hp===0&&!t.death.dead&&!t.death.stable&&has(t,"unconscious")&&distance3(s,a.pos,t.pos)<=5&&!coverBetween(s,a.pos,t.pos).total,"Healer’s Kit needs an unstable living creature at 0 HP within reach");
+    if(c){active(s,a.id);spend(c,"action")}
+    stock.qty--;t.death={success:0,failure:0,dead:false,stable:true};
+    Object.assign(details,{target:t.id,hp:t.hp,stable:true,remainingUses:stock.qty});break
+   }
    case "grantItem":{check(!c&&a&&cmd.dmApproved===true&&typeof cmd.item==="string"&&/^[a-z0-9-]+$/.test(cmd.item)&&int(cmd.qty,1,1000)&&typeof cmd.reason==="string"&&cmd.reason.trim(),"invalid loot grant");const ref=cmd.ruleRef?reviewedReference(s.rules??policy.defaultProfile(),cmd.ruleRef,cmd.ruleRef.key):null;if(ref)check(policy.canonicalKey(ref.key).split(":").at(-1)===cmd.item,"item rule reference mismatch");const item=a.inventory.find(i=>i.id===cmd.item);if(item){check(!ref||JSON.stringify(item.ruleRef)===JSON.stringify(ref),"item provenance conflict");item.qty+=cmd.qty}else a.inventory.push({id:cmd.item,qty:cmd.qty,...(ref?{ruleRef:ref}:{})});details.quantity=a.inventory.find(i=>i.id===cmd.item).qty;break}
    case "transferItem":{check(!c&&a&&cmd.playerApproved===true&&int(cmd.qty,1,1000),"invalid transfer");const t=entity(s,cmd.target);check(t.id!==a.id&&a.control!=="enemy"&&t.control!=="enemy"&&!a.pet&&!t.pet,"use petTransfer for owned companions");const item=a.inventory.find(i=>i.id===cmd.item);check(item&&item.qty>=cmd.qty,"insufficient quantity");item.qty-=cmd.qty;const target=t.inventory.find(i=>i.id===cmd.item);if(item.ruleRef)reviewedReference(s.rules??policy.defaultProfile(),item.ruleRef,item.ruleRef.key);if(target){check(JSON.stringify(target.ruleRef??null)===JSON.stringify(item.ruleRef??null),"item provenance conflict");target.qty+=cmd.qty}else t.inventory.push({...copy(item),qty:cmd.qty, ...(item.equipped!==undefined?{equipped:false}:{}),...(item.attuned!==undefined?{attuned:false}:{})});break}
 
