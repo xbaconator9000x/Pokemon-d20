@@ -234,7 +234,7 @@ export function engine(random=Math.random){
   put('</g>');
  }
  for(const t of m.tokens??[]){const cx=(t.pos.x+.5)*unit,cy=(t.pos.y+.5)*unit;if(m.fog&&t.control==="enemy"&&!seen.has(t.pos.x+","+t.pos.y))continue;const color=t.control==="player"?"#3879bd":t.control==="enemy"?"#a13c37":"#478854";put('<g><title>'+esc(t.name)+'</title>');circle(cx,cy,unit*.35,color,'stroke="#f4ead0" stroke-width="1.7"');text(cx,cy+unit*.11,t.control==="player"?"YOU":t.name.slice(0,2).toUpperCase(),unit*.25,'font-weight="bold" text-anchor="middle"');put('</g>')}
- put('</g>');text(9,H+top+16,"Blue: player  ·  Green: ally  ·  Red: enemy",Math.min(11,W/35));text(9,H+top+30,m.fog?"Dark cells: unexplored":"All mapped cells shown",10);put('</svg>');return parts.join("");
+ put('</g>');text(9,H+top+16,"Blue: player  ·  Green: ally  ·  Red: enemy",Math.min(11,W/35));text(9,H+top+30,m.fog?"Dark cells: unexplored":"All mapped cells shown",10);put('</svg>');return parts.join("\n");
 }
  function demo(){
   return validate({schema:1,revision:0,rules:policy.defaultProfile(),clock:{day:1,minute:540},location:"Briarwatch",scene:{present:["pc","mira","aldric","nyssa"],summary:"The party meets at the old tollhouse."},map:{width:12,height:10,walls:[{x:5,y:3},{x:5,y:4}],difficult:[{x:4,y:5}]},actors:{

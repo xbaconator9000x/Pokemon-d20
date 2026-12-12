@@ -1,0 +1,33 @@
+name: Render mobile map preview
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/tollhouse-map.svg'
+      - '.github/workflows/map-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tollhouse-preview-main
+  cancel-in-progress: true
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'CairoSVG==2.7.1'
+      - name: Render exact map to PNG
+        run: python -m cairosvg assets/tollhouse-map.svg -s 2 -o assets/tollhouse-map.png
+      - name: Commit preview if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/tollhouse-map.png
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Render mobile PNG preview of tollhouse map"
+          git push origin HEAD:main

@@ -45,3 +45,6 @@ Independent campaign creation from an authored blueprint; persistent DM preferen
 
 ## v0.7 — Layered map renderer and encounter spawning
 Dependency-free SVG renderer using the projected map, with ground textures, wall courses, rough terrain, cover, furniture, trees, doors, stairs, lighting markers, fog and tokens. See assets/tollhouse-map.svg and campaign/mapped-demo.json. Use `node cli.mjs map campaign/mapped-demo.json > map.svg`. Local maps can spawn validated enemy stat blocks and preserve actors across scene transitions. This is a deterministic map drawing, not generated artwork; illustrated preference is reserved for optional art integration. Full LoS, vertical levels, automatic visibility and dynamic object mechanics remain pending.
+
+### Mobile map previews
+The SVG source is formatted one element per line for readable source views. Use the PNG preview at `assets/tollhouse-map.png` when generated; SVG remains authoritative. The preview workflow rasterizes the checked-in SVG using CairoSVG at 2× size. It does not modify campaign geometry or saves.
