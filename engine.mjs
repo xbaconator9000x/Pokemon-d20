@@ -104,7 +104,7 @@ export function engine(random=Math.random){
  const sum=a=>a.reduce((x,y)=>x+y,0);
  const d20=(mode=0)=>{check([-1,0,1].includes(mode),"invalid roll mode");const dice=roll(mode?2:1,20);return {dice,value:mode===1?Math.max(...dice):mode===-1?Math.min(...dice):dice[0]}};
  const entity=(s,id)=>Object.hasOwn(s.actors,id)?s.actors[id]:fail("unknown actor "+id);
- const blocked=(s,p)=>s.map.walls.some(w=>w.x===p.x&&w.y===p.y);
+ const blocked=(s,p)=>s.map.walls.some(w=>w.x===p.x&&w.y===p.y)||(geometry(s).obstacles??[]).some(o=>o.x===p.x&&o.y===p.y&&o.blocksMove);
  const occupied=(s,p,id)=>Object.values(s.actors).some(a=>onMap(s,a)&&a.id!==id&&a.hp>0&&a.pos.x===p.x&&a.pos.y===p.y);
  const point=(s,p)=>p&&int(p.x,0,s.map.width-1)&&int(p.y,0,s.map.height-1);
  function validate(s){
@@ -134,13 +134,13 @@ export function engine(random=Math.random){
 
  function key(x){return typeof x==="string"&&/^[a-z0-9][a-z0-9-]{0,79}$/.test(x)&&!["constructor","prototype"].includes(x)}
  function words(x,max=2000){return typeof x==="string"&&x.trim().length>0&&x.length<=max}
- function defaultConfig(){return {progression:"xp",xpDistribution:"individual",skillCheckXP:0,awardPolicy:"one-per-challenge",genre:"balanced",difficulty:"standard",rulings:"flexible",mapDetail:"detailed",fogOfWar:true,enemyHP:"hidden",companionAgency:"independent",conflict:"organic",worldClock:"in-game",notes:""}}
+ function defaultConfig(){return {progression:"xp",xpDistribution:"individual",skillCheckXP:0,awardPolicy:"one-per-challenge",genre:"balanced",difficulty:"standard",rulings:"flexible",mapDetail:"detailed",fogOfWar:true,enemyHP:"hidden",companionAgency:"independent",conflict:"organic",worldClock:"in-game",heightRule:"raw",notes:""}}
  function validateConfig(c){
-  check(c&&typeof c==="object"&&!Array.isArray(c)&&Object.keys(c).length===Object.keys(defaultConfig()).length&&Object.keys(defaultConfig()).every(k=>Object.hasOwn(c,k)),"invalid campaign configuration");
+  check(c&&typeof c==="object"&&!Array.isArray(c)&&Object.keys(c).every(k=>Object.hasOwn(defaultConfig(),k))&&Object.keys(defaultConfig()).every(k=>k==="heightRule"||Object.hasOwn(c,k)),"invalid campaign configuration");
   for(const [k,values] of Object.entries({progression:["xp","milestone"],xpDistribution:["individual","equal-party"],awardPolicy:["one-per-challenge"],genre:["balanced","dungeon-crawler","sandbox","political","mystery","survival"],difficulty:["gentle","standard","hard","lethal"],rulings:["strict","flexible","rule-of-cool"],mapDetail:["simple","detailed","illustrated"],enemyHP:["hidden","exact"],companionAgency:["independent","tactical-orders"],conflict:["low","organic","high"],worldClock:["in-game"]}))check(values.includes(c[k]),"invalid campaign option: "+k);
-  check(int(c.skillCheckXP,0,1000)&&typeof c.fogOfWar==="boolean"&&typeof c.notes==="string"&&c.notes.length<=4000,"invalid settings");return c
+  check(["raw","bg3","cinematic"].includes(c.heightRule??"raw"),"invalid height rule");check(int(c.skillCheckXP,0,1000)&&typeof c.fogOfWar==="boolean"&&typeof c.notes==="string"&&c.notes.length<=4000,"invalid settings");return c
  }
- function settings(s){return s.config??defaultConfig()}
+ function settings(s){return {...defaultConfig(),...s.config}}
  function participants(s){return Object.values(s.actors).filter(a=>a.control!=="enemy"&&!a.death.dead)}
  function progress(s){return s.progress??(s.progress={awards:[],milestones:[],pendingLevels:{}})}
  const xpThresholds=[0,300,900,2700,6500,14000,23000,34000,48000,64000,85000,100000,120000,140000,165000,195000,225000,265000,305000,355000];
@@ -163,15 +163,20 @@ export function engine(random=Math.random){
   check(m.terrain.every(t=>terrainTypes.includes(t.type)),"invalid terrain type");
   check(m.features.every(f=>key(f.id)&&words(f.label,100)&&["door","stairs","tree","pillar","water","furniture","landmark","trap","chest","light","cover","bridge","exit"].includes(f.kind)&&typeof f.hidden==="boolean"),"invalid map feature");
   check(new Set(m.features.map(f=>f.id)).size===m.features.length,"duplicate map feature");
+  if(m.elevation){check(Array.isArray(m.elevation)&&m.elevation.every(e=>at(e)&&int(e.z,-100,500)&&e.z%5===0)&&new Set(m.elevation.map(cellKey)).size===m.elevation.length,"invalid elevation layer")}if(m.obstacles){check(Array.isArray(m.obstacles)&&m.obstacles.every(o=>at(o)&&key(o.id)&&int(o.height,1,100)&&typeof o.blocksMove==="boolean"&&typeof o.blocksSight==="boolean"&&typeof o.blocksEffect==="boolean"&&typeof o.hidden==="boolean")&&new Set(m.obstacles.map(o=>o.id)).size===m.obstacles.length,"invalid obstacle layer")}if(m.connectors){check(Array.isArray(m.connectors)&&m.connectors.every(l=>at(l.from)&&at(l.to)&&distance(l.from,l.to)===5&&["stairs","ladder","slope"].includes(l.kind)),"invalid elevation connectors")}if(m.visionRadius!==undefined)check(int(m.visionRadius,5,120),"invalid vision radius");
   check(Array.isArray(m.links)&&m.links.every(l=>key(l.to)&&words(l.label,100)&&typeof l.hidden==="boolean"),"invalid map links");
   return m
  }
  function currentMap(s){return s.maps?.[s.activeMap]??null}
  function onMap(s,a){return !s.maps||a.mapId===s.activeMap}
+ function geometry(s){return currentMap(s)??s.map}
+ function elevation(s,pos){return geometry(s).elevation?.find(p=>p.x===pos.x&&p.y===pos.y)?.z??0}
+ function distance3(s,a,b){return Math.max(distance(a,b),Math.abs(elevation(s,a)-elevation(s,b)))}
+ function physical(s){const m=geometry(s);return !!(m.elevation||m.obstacles||m.visionRadius)}
  function mapProjection(s,id=s.activeMap){
   if(!s.maps)return copy(s.map);
-  check(Object.hasOwn(s.maps,id),"unknown map");const m=s.maps[id],fog=settings(s).fogOfWar,seen=new Set(m.discovered.map(cellKey)),visible=p=>!fog||seen.has(cellKey(p));
-  return {id:m.id,name:m.name,kind:m.kind,width:m.width,height:m.height,scaleFeet:m.scaleFeet,detail:settings(s).mapDetail,discovered:copy(m.discovered),fog,walls:m.walls.filter(visible),difficult:m.difficult.filter(visible),terrain:m.terrain.filter(visible),features:m.features.filter(f=>!f.hidden&&visible(f)),links:m.links.filter(l=>!l.hidden&&s.maps[l.to]?.discovered.length>0),tokens:id===s.activeMap?Object.values(s.actors).filter(a=>onMap(s,a)&&(a.control!=="enemy"||visible(a.pos)&&s.combat?.order.includes(a.id))).map(a=>({id:a.id,name:a.name,control:a.control,pos:copy(a.pos)})):[]}
+  check(Object.hasOwn(s.maps,id),"unknown map");const m=s.maps[id],fog=settings(s).fogOfWar,seen=new Set(m.discovered.map(cellKey)),visible=p=>!fog||seen.has(cellKey(p));const live=id===s.activeMap?currentVision(s):null,liveSet=live?new Set(live.map(cellKey)):null;
+  return {id:m.id,name:m.name,kind:m.kind,width:m.width,height:m.height,scaleFeet:m.scaleFeet,detail:settings(s).mapDetail,discovered:copy(m.discovered),fog,walls:m.walls.filter(visible),difficult:m.difficult.filter(visible),terrain:m.terrain.filter(visible),...(m.elevation?{elevation:m.elevation.filter(visible)}:{}),...(m.obstacles?{obstacles:m.obstacles.filter(o=>!o.hidden&&visible(o))}:{}),...(m.connectors?{connectors:m.connectors.filter(l=>visible(l.from)&&visible(l.to))}:{}),...(live?{visible:live}:{}),features:m.features.filter(f=>!f.hidden&&visible(f)),links:m.links.filter(l=>!l.hidden&&s.maps[l.to]?.discovered.length>0),tokens:id===s.activeMap?Object.values(s.actors).filter(a=>onMap(s,a)&&(a.control!=="enemy"||visible(a.pos)&&(!fog||!liveSet||liveSet.has(cellKey(a.pos)))&&s.combat?.order.includes(a.id))).map(a=>({id:a.id,name:a.name,control:a.control,pos:copy(a.pos),...(m.elevation?{z:elevation(s,a.pos)}:{})})):[]}
  }
  function profileSpec(v){
   check(v&&words(v.voice,300)&&words(v.worldview,500)&&words(v.motive,500)&&words(v.fear,500)&&words(v.boundary,500)&&words(v.flaw,500)&&Array.isArray(v.values)&&v.values.length>=2&&v.values.length<=10&&v.values.every(x=>words(x,100))&&Array.isArray(v.goals)&&v.goals.length>=1&&v.goals.length<=10&&v.goals.every(x=>words(x,300)),"incomplete NPC personality");
@@ -186,7 +191,7 @@ export function engine(random=Math.random){
   const roster=[{id:"pc",name:spec.player.name,pos:spec.player.pos,control:"player"},...spec.companions.map(x=>({...x,control:"companion"}))],actors={};
   for(const r of roster){check(key(r.id)&&!Object.hasOwn(actors,r.id)&&words(r.name,100)&&r.pos,"invalid roster");if(r.control==="companion")profileSpec(r.profile);actors[r.id]=actor(r.id,r.name,r.control,r.pos.x,r.pos.y,{mapId:m.id,...(r.profile?{profile:copy(r.profile)}:{})})}
   for(const a of Object.values(actors))if(!m.discovered.some(p=>cellKey(p)===cellKey(a.pos)))m.discovered.push(copy(a.pos));
-  return validate({schema:1,revision:0,campaign:{id:spec.id,title:spec.title,premise:spec.premise},config,progress:{awards:[],milestones:[],pendingLevels:{}},rules:policy.defaultProfile(),clock:{day:1,minute:540},location:m.name,scene:{present:Object.keys(actors),summary:spec.premise},map:{width:m.width,height:m.height,walls:copy(m.walls),difficult:copy(m.difficult)},maps,activeMap:m.id,actors,combat:null,quests:{},world:{locations:{[m.name]:{visited:true}},factions:{},scheduled:[],rumours:[],npcs:{},conflicts:{},rulings:[]},events:[]})
+  const initial={schema:1,revision:0,campaign:{id:spec.id,title:spec.title,premise:spec.premise},config,progress:{awards:[],milestones:[],pendingLevels:{}},rules:policy.defaultProfile(),clock:{day:1,minute:540},location:m.name,scene:{present:Object.keys(actors),summary:spec.premise},map:{width:m.width,height:m.height,walls:copy(m.walls),difficult:copy(m.difficult)},maps,activeMap:m.id,actors,combat:null,quests:{},world:{locations:{[m.name]:{visited:true}},factions:{},scheduled:[],rumours:[],npcs:{},conflicts:{},rulings:[]},events:[]};validate(initial);updateVision(initial);return validate(initial)
  }
 
 
@@ -268,27 +273,58 @@ export function engine(random=Math.random){
  }
  function active(s,id){check(s.combat&&s.combat.order[s.combat.index]===id,"not actor turn");const a=entity(s,id);check(capable(a),"actor cannot act");return a}
  function spend(c,key){check(c.economy[key],"resource unavailable: "+key);c.economy[key]=false}
- function sight(s,a,b){
-  const dx=b.x-a.x,dy=b.y-a.y,steps=Math.max(Math.abs(dx),Math.abs(dy));
-  for(let i=1;i<steps;i++)if(blocked(s,{x:Math.round(a.x+dx*i/steps),y:Math.round(a.y+dy*i/steps)}))return false;
-  return true;
+ function rayCell(a,b,x,y){
+  let lo=0,hi=1;for(const [u,v,min,max] of [[a.x,b.x,x,x+1],[a.y,b.y,y,y+1]]){const d=v-u;if(Math.abs(d)<1e-9){if(u<=min||u>=max)return null;continue}let t1=(min-u)/d,t2=(max-u)/d;if(t1>t2)[t1,t2]=[t2,t1];lo=Math.max(lo,t1);hi=Math.min(hi,t2);if(hi-lo<1e-8)return null}return [lo,hi]
  }
+ function rayBlocked(s,a,b,channel){
+  const m=geometry(s);for(let y=Math.max(0,Math.floor(Math.min(a.y,b.y)));y<=Math.min(m.height-1,Math.floor(Math.max(a.y,b.y)));y++)for(let x=Math.max(0,Math.floor(Math.min(a.x,b.x)));x<=Math.min(m.width-1,Math.floor(Math.max(a.x,b.x)));x++){
+   const span=rayCell(a,b,x,y);if(!span)continue;const [lo,hi]=span,z=Math.min(a.z+(b.z-a.z)*lo,a.z+(b.z-a.z)*hi),ground=elevation(s,{x,y});if(z<ground-1e-7)return true;
+   if(m.walls.some(w=>w.x===x&&w.y===y)&&z<ground+100)return true;
+   if((m.obstacles??[]).some(o=>o.x===x&&o.y===y&&o[channel]&&z<ground+o.height-1e-7))return true;
+  }return false
+ }
+ function sight(s,a,b){
+  if(!physical(s)){const dx=b.x-a.x,dy=b.y-a.y,steps=Math.max(Math.abs(dx),Math.abs(dy));for(let i=1;i<steps;i++)if(blocked(s,{x:Math.round(a.x+dx*i/steps),y:Math.round(a.y+dy*i/steps)}))return false;return true}
+  return !rayBlocked(s,{x:a.x+.5,y:a.y+.5,z:elevation(s,a)+5},{x:b.x+.5,y:b.y+.5,z:elevation(s,b)+5},"blocksSight")
+ }
+ function coverBetween(s,a,b){
+  if(!physical(s))return sight(s,a,b)?{cover:0,visible:true,total:false}:{cover:0,visible:false,total:true};
+  const from={x:a.x+.5,y:a.y+.5,z:elevation(s,a)+5};let blocked=0,total=0,seen=0;
+  for(const x of [.2,.5,.8])for(const y of [.2,.5,.8])for(const h of [1,3,5,6]){const target={x:b.x+x,y:b.y+y,z:elevation(s,b)+h};total++;if(rayBlocked(s,from,target,"blocksEffect"))blocked++;if(!rayBlocked(s,from,target,"blocksSight"))seen++}
+  const ratio=blocked/total;return {cover:ratio>=.75?5:ratio>=.5?2:0,total:blocked===total,visible:seen>0,blockedRays:blocked,totalRays:total}
+ }
+ function highGround(s,a,b,ranged){if(!ranged||settings(s).heightRule!=="bg3")return 0;const delta=elevation(s,a)-elevation(s,b);return delta>=10?2:delta<=-10?-2:0}
+ function currentVision(s){
+  const m=currentMap(s);if(!m?.visionRadius)return null;const cells=[];const viewers=Object.values(s.actors).filter(a=>onMap(s,a)&&a.control!=="enemy"&&a.hp>0&&!has(a,"blinded","unconscious"));
+  for(const a of viewers){const radius=Math.ceil(m.visionRadius/5);for(let y=Math.max(0,a.pos.y-radius);y<=Math.min(m.height-1,a.pos.y+radius);y++)for(let x=Math.max(0,a.pos.x-radius);x<=Math.min(m.width-1,a.pos.x+radius);x++){const p={x,y};if(distance3(s,a.pos,p)>m.visionRadius)continue;const q={x:x+.5,y:y+.5,z:elevation(s,p)+5},from={x:a.pos.x+.5,y:a.pos.y+.5,z:elevation(s,a.pos)+5};if(!rayBlocked(s,from,q,"blocksSight")||blocked(s,p)&&!rayBlocked(s,from,{x:q.x+(from.x-q.x)*.49/Math.max(1,Math.abs(from.x-q.x),Math.abs(from.y-q.y)),y:q.y+(from.y-q.y)*.49/Math.max(1,Math.abs(from.x-q.x),Math.abs(from.y-q.y)),z:q.z},"blocksSight"))cells.push(p)}}
+  return [...new Map(cells.map(p=>[cellKey(p),p])).values()]
+ }
+ function updateVision(s){const m=currentMap(s),v=currentVision(s);if(v){const seen=new Set(m.discovered.map(cellKey));for(const p of v)if(!seen.has(cellKey(p))){m.discovered.push(p);seen.add(cellKey(p))}}}
+
  function hostile(a,b){return (a.control==="enemy")!==(b.control==="enemy")}
  function has(a,...conditions){return conditions.some(x=>a.conditions.includes(x))||(conditions.includes("unconscious")&&a.hp===0&&!a.death.dead)}
  function capable(a){return a.hp>0&&!a.death.dead&&!has(a,"incapacitated","stunned","paralyzed","unconscious")}
  function speed(a){return has(a,"restrained","stunned","paralyzed","unconscious")?0:a.speed}
  function modeWith(mode,adv,dis){check([-1,0,1].includes(mode),"invalid roll mode");adv=adv||mode===1;dis=dis||mode===-1;return adv===dis?0:adv?1:-1}
  function dodgeActive(a){return !!a.dodging&&capable(a)&&speed(a)>0}
- function attackMode(s,a,t,mode,ranged=false,extraDis=false){const close=ranged&&Object.values(s.actors).some(p=>onMap(s,p)&&hostile(a,p)&&capable(p)&&distance(a.pos,p.pos)<=5&&sight(s,p.pos,a.pos));return modeWith(mode,has(t,"blinded","restrained","stunned","paralyzed","unconscious")||(has(t,"prone")&&distance(a.pos,t.pos)<=5),extraDis||has(a,"blinded","poisoned","prone","restrained")||(has(t,"prone")&&distance(a.pos,t.pos)>5)||(dodgeActive(t)&&sight(s,t.pos,a.pos))||close)}
+ function attackMode(s,a,t,mode,ranged=false,extraDis=false){const close=ranged&&Object.values(s.actors).some(p=>onMap(s,p)&&hostile(a,p)&&capable(p)&&distance3(s,a.pos,p.pos)<=5&&sight(s,p.pos,a.pos));return modeWith(mode,has(t,"blinded","restrained","stunned","paralyzed","unconscious")||(has(t,"prone")&&distance3(s,a.pos,t.pos)<=5),extraDis||has(a,"blinded","poisoned","prone","restrained")||(has(t,"prone")&&distance3(s,a.pos,t.pos)>5)||(dodgeActive(t)&&sight(s,t.pos,a.pos))||close)}
  function weaponAttack(s,a,t,cmd){
-  check(onMap(s,t)&&t.id!==a.id&&!t.death.dead&&distance(a.pos,t.pos)<=a.attack.range&&sight(s,a.pos,t.pos),"target invalid/out of range");
-  check([0,2,5].includes(cmd.cover??0),"invalid cover");const mode=attackMode(s,a,t,cmd.mode??0,a.attack.range>10&&!a.attack.melee,!!a.sapUntil);delete a.sapUntil;
-  const r=d20(mode),blessBonus=bless(s,a.id),total=r.value+a.attack.bonus+blessBonus,hit=r.value===20||(r.value!==1&&total>=t.ac+(cmd.cover??0));const critical=hit&&(r.value===20||(distance(a.pos,t.pos)<=5&&has(t,"paralyzed","unconscious")));let dealt=0,raw=0,dice=[],concentration=null;
+  const geometryCover=coverBetween(s,a.pos,t.pos);check(onMap(s,t)&&t.id!==a.id&&!t.death.dead&&distance3(s,a.pos,t.pos)<=a.attack.range&&!geometryCover.total,"target invalid/out of range or total cover");
+  check([0,2,5].includes(cmd.cover??0),"invalid cover");const ranged=a.attack.melee===false||(a.attack.range>10&&!a.attack.melee),cover=Math.max(geometryCover.cover,cmd.cover??0),heightBonus=highGround(s,a.pos,t.pos,ranged);const mode=attackMode(s,a,t,modeWith(cmd.mode??0,false,!geometryCover.visible),ranged,!!a.sapUntil);delete a.sapUntil;
+  const r=d20(mode),blessBonus=bless(s,a.id),total=r.value+a.attack.bonus+blessBonus+heightBonus,hit=r.value===20||(r.value!==1&&total>=t.ac+cover);const critical=hit&&(r.value===20||(distance3(s,a.pos,t.pos)<=5&&has(t,"paralyzed","unconscious")));let dealt=0,raw=0,dice=[],concentration=null;
   if(hit){dice=roll(a.attack.dice*(critical?2:1),a.attack.sides);raw=Math.max(0,sum(dice)+a.attack.mod);dealt=mitigate(t,raw,a.attack.type);concentration=harm(s,t,dealt,critical);if(a.attack.mastery==="sap"&&t.hp>0&&s.combat)t.sapUntil={actor:a.id,round:s.combat.round+1}} 
-  return {...r,mode,total,blessBonus,hit,critical,damageDice:dice,rawDamage:raw,damage:dealt,concentration,targetHp:t.hp};
+  return {...r,mode,total,blessBonus,cover,heightBonus,hit,critical,damageDice:dice,rawDamage:raw,damage:dealt,concentration,targetHp:t.hp};
  }
- function stepCost(s,a,p,from=a.pos){check(point(s,p)&&distance(from,p)===5&&!blocked(s,p)&&!occupied(s,p,a.id),"illegal movement");if(p.x!==from.x&&p.y!==from.y)check(!blocked(s,{x:p.x,y:from.y})&&!blocked(s,{x:from.x,y:p.y}),"blocked corner");return 5+(s.map.difficult.some(w=>w.x===p.x&&w.y===p.y)?5:0)+(has(a,"prone")?5:0)}
- function eligibleReactor(s,r,a,p){const reach=r.attack.melee===false?0:(r.attack.melee===true?r.attack.range:r.attack.range<=10?r.attack.range:0);return reach>0&&hostile(r,a)&&capable(r)&&s.combat.reactions[r.id]&&sight(s,r.pos,a.pos)&&distance(r.pos,a.pos)<=reach&&distance(r.pos,p)>reach}
+ function stepCost(s,a,p,from=a.pos){check(point(s,p)&&distance(from,p)===5&&!blocked(s,p)&&!occupied(s,p,a.id),"illegal movement");if(p.x!==from.x&&p.y!==from.y)check(!blocked(s,{x:p.x,y:from.y})&&!blocked(s,{x:from.x,y:p.y}),"blocked corner");const dz=Math.abs(elevation(s,p)-elevation(s,from)),connector=geometry(s).connectors?.find(l=>(cellKey(l.from)===cellKey(from)&&cellKey(l.to)===cellKey(p))||(cellKey(l.to)===cellKey(from)&&cellKey(l.from)===cellKey(p)));check(!dz||connector,"height change requires stairs, ladder or slope");return Math.max(5,dz)+(connector?.kind==="ladder"?Math.max(5,dz):0)+(s.map.difficult.some(w=>w.x===p.x&&w.y===p.y)?5:0)+(has(a,"prone")?5:0)}
+ function planPath(s,id,destination,options={}){
+  validate(s);const a=entity(s,id);check(onMap(s,a)&&capable(a)&&point(s,destination),"invalid path actor/destination");const budget=s.combat?(s.combat.order[s.combat.index]===id&&!s.combat.pending?s.combat.economy.move:0):speed(a);const max=Math.min(budget,options.budget??budget);check(int(max,0,1000),"invalid path budget");
+  const known=s.maps&&settings(s).fogOfWar&&options.knownOnly!==false?new Set(currentMap(s).discovered.map(cellKey)):null;
+  const start=cellKey(a.pos),queue=[{p:a.pos,cost:0,path:[]}],best=new Map([[start,queue[0]]]);while(queue.length){queue.sort((a,b)=>a.cost-b.cost);const node=queue.shift();if(best.get(cellKey(node.p))!==node)continue;if(cellKey(node.p)===cellKey(destination))return {reachable:true,cost:node.cost,path:copy(node.path),remaining:max-node.cost,revision:s.revision};
+   for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){if(!dx&&!dy)continue;const p={x:node.p.x+dx,y:node.p.y+dy};if(known&&!known.has(cellKey(p)))continue;let step;try{step=stepCost(s,a,p,node.p)}catch{continue}const cost=node.cost+step,k=cellKey(p);if(cost>max||best.has(k)&&best.get(k).cost<=cost)continue;const next={p,cost,path:[...node.path,p]};best.set(k,next);queue.push(next)}
+  }return {reachable:false,cost:null,path:[],remaining:max,revision:s.revision}
+ }
+
+ function eligibleReactor(s,r,a,p){const reach=r.attack.melee===false?0:(r.attack.melee===true?r.attack.range:r.attack.range<=10?r.attack.range:0);return reach>0&&hostile(r,a)&&capable(r)&&s.combat.reactions[r.id]&&sight(s,r.pos,a.pos)&&distance3(s,r.pos,a.pos)<=reach&&distance3(s,r.pos,p)>reach}
  function advancePath(s,a,path,skipFirst=false){
   const c=s.combat;let moved=0;
   for(let i=0;i<path.length;i++){const p=path[i],cost=stepCost(s,a,p);check(c.economy.move>=cost,"movement exceeded");
@@ -302,6 +338,8 @@ export function engine(random=Math.random){
   if(c?.pending)check(cmd.type==="opportunity","resolve pending reaction before continuing");
   switch(cmd.type){
    case "start":{check(!c,"already in combat");check(Array.isArray(cmd.participants)&&new Set(cmd.participants).size===cmd.participants.length&&cmd.participants.length>=2,"invalid participants");const entries=cmd.participants.map(id=>{const p=entity(s,id);check(onMap(s,p)&&p.hp>0&&!p.death.dead,"unavailable participant");const die=d20();return {id,die:die.value,total:die.value+p.ability.dex}}).sort((x,y)=>y.total-x.total||x.id.localeCompare(y.id));s.combat={round:1,index:0,order:entries.map(x=>x.id),initiative:entries,reactions:Object.fromEntries(entries.map(x=>[x.id,true]))};resetTurn(s);details.initiative=entries;break}
+   case "moveTo":{active(s,a.id);const plan=planPath(s,a.id,cmd.destination);check(plan.reachable&&plan.path.length,"destination unreachable");Object.assign(details,advancePath(s,a,plan.path));break}
+   case "exploreTo":{check(!c&&a&&a.control==="player"&&cmd.playerApproved===true,"exploration requires player approval outside combat");const plan=planPath(s,a.id,cmd.destination);check(plan.reachable&&plan.path.length,"destination unreachable");a.pos=copy(plan.path.at(-1));details.path=plan.path;details.cost=plan.cost;details.position=copy(a.pos);break}
    case "move":{active(s,a.id);check(speed(a)>0,"speed is zero");check(Array.isArray(cmd.path)&&cmd.path.length>0,"path required");let total=0,from=a.pos;for(const p of cmd.path){total+=stepCost(s,a,p,from);from=p}check(c.economy.move>=total,"movement exceeded");Object.assign(details,advancePath(s,a,cmd.path));break}
    case "opportunity":{
     check(c?.pending?.type==="opportunity"&&a?.id===c.pending.reactors[0],"wrong reaction actor");check(["attack","decline"].includes(cmd.choice),"reaction choice required");
@@ -324,16 +362,16 @@ export function engine(random=Math.random){
    case "grantItem":{check(!c&&a&&cmd.dmApproved===true&&typeof cmd.item==="string"&&/^[a-z0-9-]+$/.test(cmd.item)&&int(cmd.qty,1,1000)&&typeof cmd.reason==="string"&&cmd.reason.trim(),"invalid loot grant");const item=a.inventory.find(i=>i.id===cmd.item);if(item)item.qty+=cmd.qty;else a.inventory.push({id:cmd.item,qty:cmd.qty});details.quantity=a.inventory.find(i=>i.id===cmd.item).qty;break}
    case "transferItem":{check(!c&&a&&cmd.playerApproved===true&&int(cmd.qty,1,1000),"invalid transfer");const t=entity(s,cmd.target);check(t.id!==a.id&&a.control!=="enemy"&&t.control!=="enemy","invalid recipient");const item=a.inventory.find(i=>i.id===cmd.item);check(item&&item.qty>=cmd.qty,"insufficient quantity");item.qty-=cmd.qty;const target=t.inventory.find(i=>i.id===cmd.item);if(target)target.qty+=cmd.qty;else t.inventory.push({id:cmd.item,qty:cmd.qty});break}
 
-   case "savingThrow":{check(a&&a.hp>0&&Object.hasOwn(a.ability,cmd.ability)&&int(cmd.dc,1,40)&&typeof cmd.reason==="string"&&cmd.reason.trim(),"invalid saving throw");if(["str","dex"].includes(cmd.ability)&&has(a,"stunned","paralyzed","unconscious")){details.success=false;details.automaticFailure=true;break}const mode=modeWith(cmd.mode??0,cmd.ability==="dex"&&dodgeActive(a),cmd.ability==="dex"&&has(a,"restrained")),r=d20(mode),extra=bless(s,a.id),proficiency=a.saveProficiencies?.includes(cmd.ability)?a.proficiency:0,total=r.value+a.ability[cmd.ability]+proficiency+extra;Object.assign(details,{...r,mode,extra,proficiency,total,success:total>=cmd.dc});break}
+   case "savingThrow":{check(a&&a.hp>0&&Object.hasOwn(a.ability,cmd.ability)&&int(cmd.dc,1,40)&&typeof cmd.reason==="string"&&cmd.reason.trim(),"invalid saving throw");if(["str","dex"].includes(cmd.ability)&&has(a,"stunned","paralyzed","unconscious")){details.success=false;details.automaticFailure=true;break}const cover=cmd.ability==="dex"&&cmd.origin?coverBetween(s,cmd.origin,a.pos).cover:0;check(!cmd.origin||point(s,cmd.origin),"invalid save origin");const mode=modeWith(cmd.mode??0,cmd.ability==="dex"&&dodgeActive(a),cmd.ability==="dex"&&has(a,"restrained")),r=d20(mode),extra=bless(s,a.id),proficiency=a.saveProficiencies?.includes(cmd.ability)?a.proficiency:0,total=r.value+a.ability[cmd.ability]+proficiency+extra+cover;Object.assign(details,{...r,mode,extra,proficiency,cover,total,success:total>=cmd.dc});break}
    case "cast":{
     active(s,a.id);check(a.spells.includes(cmd.spell),"spell not prepared");check(["cure-wounds","healing-word","magic-missile","fire-bolt","bless"].includes(cmd.spell),"spell unsupported");
     const spell=cmd.spell,level=cmd.level??(spell==="fire-bolt"?0:1),cantrip=spell==="fire-bolt",mod=a.ability[a.spellAbility??"int"];check(Number.isInteger(mod),"invalid spell ability");
     check(cantrip?level===0:int(level,1,9)&&a.slots[level]>0&&!c.economy.slotSpent,"slot unavailable");
     const ids=cmd.targets??[cmd.target];check(Array.isArray(ids)&&ids.length>0,"targets required");const ts=ids.map(id=>entity(s,id));const reach=spell==="cure-wounds"?5:spell==="healing-word"?60:spell==="bless"?30:120;
-    for(const t of ts)check(onMap(s,t)&&!t.death.dead&&distance(a.pos,t.pos)<=reach&&sight(s,a.pos,t.pos),"target invalid/out of range");
+    for(const t of ts){const cov=coverBetween(s,a.pos,t.pos);check(onMap(s,t)&&!t.death.dead&&distance3(s,a.pos,t.pos)<=reach&&!cov.total&&(spell==="fire-bolt"||cov.visible),"target invalid/out of range or total cover")}
     spend(c,spell==="healing-word"?"bonus":"action");if(!cantrip){a.slots[level]--;c.economy.slotSpent=true}details.spell=spell;details.level=level;
     if(spell==="cure-wounds"||spell==="healing-word"){check(ts.length===1,"one target");const dice=roll(2*level,spell==="cure-wounds"?8:4),t=ts[0];heal(t,Math.max(0,sum(dice)+mod));Object.assign(details,{dice,target:t.id,hp:t.hp})}
-    if(spell==="fire-bolt"){check(ts.length===1&&!ts[0].death.dead,"one living target");const t=ts[0],r=d20(attackMode(s,a,t,cmd.mode??0,true)),extra=bless(s,a.id),total=r.value+a.proficiency+mod+extra,hit=r.value===20||(r.value!==1&&total>=t.ac+(cmd.cover??0));check([0,2,5].includes(cmd.cover??0),"invalid cover");const critical=hit&&(r.value===20||(distance(a.pos,t.pos)<=5&&has(t,"paralyzed","unconscious")));const dice=hit?roll((1+[5,11,17].filter(x=>a.level>=x).length)*(critical?2:1),10):[];const raw=sum(dice),n=mitigate(t,raw,"fire");Object.assign(details,{...r,extra,total,hit,critical,dice,rawDamage:raw,damage:n,concentration:hit?harm(s,t,n,critical):null,targetHp:t.hp})}
+    if(spell==="fire-bolt"){check(ts.length===1&&!ts[0].death.dead,"one living target");const t=ts[0],cov=coverBetween(s,a.pos,t.pos),cover=Math.max(cov.cover,cmd.cover??0),heightBonus=highGround(s,a.pos,t.pos,true),r=d20(attackMode(s,a,t,modeWith(cmd.mode??0,false,!cov.visible),true)),extra=bless(s,a.id),total=r.value+a.proficiency+mod+extra+heightBonus,hit=r.value===20||(r.value!==1&&total>=t.ac+cover);check([0,2,5].includes(cmd.cover??0),"invalid cover");const critical=hit&&(r.value===20||(distance(a.pos,t.pos)<=5&&has(t,"paralyzed","unconscious")));const dice=hit?roll((1+[5,11,17].filter(x=>a.level>=x).length)*(critical?2:1),10):[];const raw=sum(dice),n=mitigate(t,raw,"fire");Object.assign(details,{...r,extra,total,cover,heightBonus,hit,critical,dice,rawDamage:raw,damage:n,concentration:hit?harm(s,t,n,critical):null,targetHp:t.hp})}
     if(spell==="magic-missile"){check(ids.length===level+2,"assign every dart");const die=roll(1,4)[0],group={};for(const t of ts)group[t.id]=(group[t.id]??0)+die+1;details.die=die;details.hits=Object.entries(group).map(([id,n])=>{const t=entity(s,id),dealt=mitigate(t,n,"force");return {id,rawDamage:n,damage:dealt,concentration:harm(s,t,dealt),hp:t.hp}})}
     if(spell==="bless"){check(new Set(ids).size===ids.length&&ids.length<=level+2,"invalid bless targets");a.concentration={spell,targets:ids,expiresRound:c.round+10};details.targets=ids}
     break
@@ -375,7 +413,7 @@ export function engine(random=Math.random){
    case "ruling":{check(cmd.dmApproved===true&&words(cmd.intent)&&words(cmd.reason)&&["raw","allow","conditional","deny"].includes(cmd.decision)&&words(cmd.ruleReference,500),"invalid DM ruling");check(cmd.decision!=="conditional"||words(cmd.conditions),"conditional ruling requires conditions");check(settings(s).rulings!=="strict"||["raw","deny"].includes(cmd.decision)||cmd.playerApproved===true,"strict campaign exception needs approval");s.world.rulings??=[];s.world.rulings.push({revision:s.revision+1,intent:cmd.intent,decision:cmd.decision,reason:cmd.reason,ruleReference:cmd.ruleReference,conditions:cmd.conditions??null});details.decision=cmd.decision;break}
    default:fail("unsupported command: "+cmd.type);
   }
-  s.revision++;s.events.push({revision:s.revision,id:cmd.id,command:copy(cmd),details});return {state:validate(s),details};
+  updateVision(s);s.revision++;s.events.push({revision:s.revision,id:cmd.id,command:copy(cmd),details});return {state:validate(s),details};
  }
  function hud(s){validate(s);const map=mapProjection(s);return {revision:s.revision,campaign:s.campaign??null,config:settings(s),progress:s.progress?{pendingLevels:copy(s.progress.pendingLevels),milestoneCount:s.progress.milestones.length,awardCount:s.progress.awards.length}:null,clock:s.clock,location:s.location,scene:s.scene,combat:s.combat,characterDraft:s.characterDraft??null,party:Object.values(s.actors).filter(a=>a.control!=="enemy").map(({known,relationships,personality,profile,...publicActor})=>publicActor),enemies:Object.values(s.actors).filter(a=>a.control==="enemy"&&s.combat?.order.includes(a.id)&&(!s.maps||map.tokens.some(t=>t.id===a.id))).map(a=>({id:a.id,name:a.name,pos:a.pos,defeated:a.death.dead,wounded:a.hp<a.maxHp,...(settings(s).enemyHP==="exact"?{hp:a.hp,maxHp:a.maxHp,ac:a.ac}:{})})),map,quests:s.quests}}
  function propose(s,id){
@@ -388,16 +426,16 @@ export function engine(random=Math.random){
   const wounded=allies.find(t=>t.hp/t.maxHp<0.5&&distance(a.pos,t.pos)<=60&&sight(s,a.pos,t.pos));
   if(a.control==="companion"&&wounded&&c.economy.bonus&&!c.economy.slotSpent&&a.slots[1]>0&&a.spells.includes("healing-word"))return command("cast",{spell:"healing-word",target:wounded.id});
   const t=foes[0];if(!t)return command("endTurn");
-  if(c.economy.action&&sight(s,a.pos,t.pos)){
-   if(a.spells.includes("magic-missile")&&a.slots[1]>0&&!c.economy.slotSpent&&distance(a.pos,t.pos)<=120)return command("cast",{spell:"magic-missile",targets:[t.id,t.id,t.id]});
-   if(a.spells.includes("fire-bolt")&&distance(a.pos,t.pos)<=120)return command("cast",{spell:"fire-bolt",target:t.id});
-   if(distance(a.pos,t.pos)<=a.attack.range)return command("attack",{target:t.id});
+  if(c.economy.action&&sight(s,a.pos,t.pos)&&!coverBetween(s,a.pos,t.pos).total){
+   if(a.spells.includes("magic-missile")&&a.slots[1]>0&&!c.economy.slotSpent&&distance3(s,a.pos,t.pos)<=120)return command("cast",{spell:"magic-missile",targets:[t.id,t.id,t.id]});
+   if(a.spells.includes("fire-bolt")&&distance3(s,a.pos,t.pos)<=120)return command("cast",{spell:"fire-bolt",target:t.id});
+   if(distance3(s,a.pos,t.pos)<=a.attack.range)return command("attack",{target:t.id});
   }
   if(c.economy.action&&c.economy.move>=5&&speed(a)>0){
-   const candidates=[];for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){if(!dx&&!dy)continue;const p={x:a.pos.x+dx,y:a.pos.y+dy};if(!point(s,p)||blocked(s,p)||occupied(s,p,a.id))continue;if(dx&&dy&&(blocked(s,{x:p.x,y:a.pos.y})||blocked(s,{x:a.pos.x,y:p.y})))continue;const cost=stepCost(s,a,p);if(cost<=c.economy.move&&distance(p,t.pos)<distance(a.pos,t.pos))candidates.push(p)}
+   const candidates=[];for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){if(!dx&&!dy)continue;const p={x:a.pos.x+dx,y:a.pos.y+dy};if(!point(s,p)||blocked(s,p)||occupied(s,p,a.id))continue;if(dx&&dy&&(blocked(s,{x:p.x,y:a.pos.y})||blocked(s,{x:a.pos.x,y:p.y})))continue;let cost;try{cost=stepCost(s,a,p)}catch{continue}if(cost<=c.economy.move&&distance(p,t.pos)<distance(a.pos,t.pos))candidates.push(p)}
    candidates.sort((x,y)=>distance(x,t.pos)-distance(y,t.pos));if(candidates.length)return command("move",{path:[candidates[0]]});
   }
   return command("endTurn");
  }
- return {demo,validate,resolve,hud,roll,d20,distance,propose,sourceCatalog,rulePolicy,characterDraft,starterBuild,defaultConfig,validateConfig,newCampaign,mapProjection,renderMap};
+ return {demo,validate,resolve,hud,roll,d20,distance,propose,sourceCatalog,rulePolicy,characterDraft,starterBuild,defaultConfig,validateConfig,newCampaign,mapProjection,renderMap,planPath,coverBetween,distance3,elevation};
 }

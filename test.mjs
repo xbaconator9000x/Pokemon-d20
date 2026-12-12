@@ -175,3 +175,20 @@ function mapTests(engine){
  return {assertions:n,revision:s.revision}
 }
 console.log(JSON.stringify(mapTests(engine)));
+
+function tacticalTests(engine){
+ const e=engine(()=>0.5);let n=0;const ok=(b,m)=>{if(!b)throw Error(m);n++};const m={id:"fort",name:"Fort",kind:"battlefield",width:9,height:7,scaleFeet:5,walls:[{x:4,y:0},{x:4,y:1},{x:4,y:2}],difficult:[{x:2,y:4}],terrain:[],features:[],discovered:[],links:[],elevation:[{x:6,y:4,z:5},{x:7,y:4,z:10},{x:7,y:5,z:10}],connectors:[{from:{x:5,y:4},to:{x:6,y:4},kind:"stairs"},{from:{x:6,y:4},to:{x:7,y:4},kind:"stairs"}],obstacles:[{id:"glass",x:4,y:4,height:8,blocksMove:true,blocksSight:false,blocksEffect:true,hidden:false},{id:"low",x:3,y:5,height:4,blocksMove:true,blocksSight:false,blocksEffect:true,hidden:false}]};
+ for(let y=0;y<m.height;y++)for(let x=0;x<m.width;x++)m.discovered.push({x,y});
+ let s=e.newCampaign({id:"fort-test",title:"Fort",premise:"Test",maps:[m],startMap:"fort",player:{name:"PC",pos:{x:1,y:4}},companions:[],config:{...e.defaultConfig(),heightRule:"bg3"}});
+ const go=(type,extra={})=>{const r=e.resolve(s,{type,id:"tac-"+s.revision,expectedRevision:s.revision,...extra});s=r.state;return r.details};
+ const guard={id:"guard",name:"Guard",pos:{x:5,y:4},hp:30,ac:10,speed:30,ability:{str:2,dex:0,con:1,int:0,wis:0,cha:0},attack:{name:"Bow",bonus:4,dice:1,sides:6,mod:2,range:80,type:"piercing",melee:false}};
+ go("spawnEncounter",{enemies:[guard],dmApproved:true});go("start",{participants:["pc","guard"]});ok(s.combat.order[0]==="pc","initiative");
+ const path=e.planPath(s,"pc",{x:3,y:4});ok(path.reachable&&path.cost===10&&path.path.every(p=>!(p.x===2&&p.y===4)),"path avoids difficult terrain");
+ ok(!e.planPath(s,"pc",{x:4,y:4}).reachable,"glass collision");ok(e.coverBetween(s,{x:1,y:4},{x:5,y:4}).total&&e.coverBetween(s,{x:1,y:4},{x:5,y:4}).visible,"glass effect vs visibility");
+ ok(e.coverBetween(s,{x:1,y:1},{x:6,y:1}).total&&!e.coverBetween(s,{x:1,y:1},{x:6,y:1}).visible,"wall occludes");ok(e.coverBetween(s,{x:1,y:5},{x:5,y:5}).cover>=2,"low wall cover");
+ go("moveTo",{actor:"pc",destination:{x:3,y:4}});ok(s.actors.pc.pos.x===3&&s.combat.economy.move===20,"path applied");
+ go("endCombat",{dmReason:"test"});s.actors.pc.pos={x:5,y:5};s.actors.guard.pos={x:1,y:5};const route=e.planPath(s,"pc",{x:7,y:5});ok(route.reachable&&route.path.some(p=>p.x===6&&p.y===4),"stairs route");go("exploreTo",{actor:"pc",destination:{x:7,y:5},playerApproved:true});ok(e.elevation(s,s.actors.pc.pos)===10,"elevation applied");ok(e.distance3(s,{x:7,y:5},{x:6,y:5})===10,"vertical distance");
+ s.actors.pc.attack={name:"Bow",bonus:4,dice:1,sides:6,mod:2,range:80,type:"piercing",melee:false};go("start",{participants:["pc","guard"]});const hit=go("attack",{actor:"pc",target:"guard"});ok(hit.heightBonus===2,"high ground bonus");
+ ok(e.hud(s).map.elevation.length===3,"elevation projection");ok(e.validate(JSON.parse(JSON.stringify(s))).revision===s.revision,"save restore");return {assertions:n,revision:s.revision}
+}
+console.log(JSON.stringify(tacticalTests(engine)));

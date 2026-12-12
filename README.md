@@ -48,3 +48,6 @@ Dependency-free SVG renderer using the projected map, with ground textures, wall
 
 ### Mobile map previews
 The SVG source is formatted one element per line for readable source views. Use the PNG preview at `assets/tollhouse-map.png` when generated; SVG remains authoritative. The preview workflow rasterizes the checked-in SVG using CairoSVG at 2× size. It does not modify campaign geometry or saves.
+
+## v0.8 — Tactical geometry
+Opt-in map elevation/obstacles/connectors/visionRadius layers, 3D grid distance, ray-sampled cover and independent sight/effect blocking, stairs and ladders, pathfinding and moveTo/exploreTo transactions, optional BG3-inspired ±2 ranged modifiers at 10 ft difference, automatic geometric vision on configured maps. Old maps retain their original behavior. Elevation is one walkable surface per cell, not stacked floors; falling, flying, jumping, destruction, full lighting and spell area geometry are not yet implemented. Cover is a sampled approximation; creature cover and fine-grained physical shapes remain pending.
