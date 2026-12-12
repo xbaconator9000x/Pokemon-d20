@@ -220,3 +220,28 @@ function isoTests(engine){
  const e=engine(()=>.5);let n=0;const ok=(b,m)=>{if(!b)throw Error(m);n++};const m={name:"Tower & court",width:4,height:3,scaleFeet:5,fog:true,discovered:[{x:0,y:0},{x:1,y:0},{x:2,y:0}],visible:[{x:0,y:0},{x:1,y:0},{x:2,y:0}],elevation:[{x:1,y:0,z:10}],walls:[{x:2,y:0}],features:[{x:3,y:1,kind:"chest",label:"Secret",hidden:true}],tokens:[{name:"Player",control:"player",pos:{x:0,y:0}},{name:"Hidden guard",control:"enemy",pos:{x:3,y:1}}]};const svg=e.renderIsometric(m,{path:[{x:1,y:0}]});ok(svg.includes("Tower &amp; court"),"escaped title");ok(svg.includes("+10ft")&&svg.includes('data-x="1" data-y="0"'),"elevation and pick coordinates");ok(svg.includes("#a5e2a9"),"route highlight");ok(!svg.includes("Secret")&&!svg.includes("#b64c41"),"fog hides secrets and enemy");ok(svg===e.renderIsometric(JSON.parse(JSON.stringify(m)),{path:[{x:1,y:0}]}),"deterministic rendering");ok(e.renderIsometric(e.hud(e.demo()).map).includes("YOU"),"legacy map support");return {assertions:n,revision:0}
 }
 console.log(JSON.stringify(isoTests(engine)));
+
+function assetTests(engine){
+ const e=engine(()=>.5);let n=0;const ok=(b,m)=>{if(!b)throw Error(m);n++};const m={id:"kit",name:"Kit",kind:"battlefield",width:10,height:8,scaleFeet:5,walls:[],difficult:[],terrain:[],features:[],discovered:[],links:[],assets:[]};for(let y=0;y<8;y++)for(let x=0;x<10;x++)m.discovered.push({x,y});
+ let s=e.newCampaign({id:"kit-test",title:"Kit",premise:"Test",maps:[m],startMap:"kit",player:{name:"PC",pos:{x:1,y:2}},companions:[]});
+ const go=(type,extra={})=>{const r=e.resolve(s,{type,id:"asset-"+s.revision,expectedRevision:s.revision,...extra});s=r.state;return r.details};
+ const rejects=(type,extra)=>{const before=JSON.stringify(s);let bad=false;try{go(type,extra)}catch{bad=true}ok(bad&&JSON.stringify(s)===before,"atomic rejection: "+type)};
+ const place=(id,asset,x,y,extra={})=>({op:"place",id,placement:{id,asset,x,y,width:1,depth:1,height:10,rotation:0,hidden:false,...extra}});
+ const edit=edits=>go("editScene",{edits,dmApproved:true,reason:"test layout"});
+ rejects("editScene",{edits:[place("wall","stone-wall",2,2)],reason:"unapproved"});
+ edit([place("wall","stone-wall",2,2,{depth:3}),place("door","doorway",2,1,{open:false,locked:false})]);ok(s.maps.kit.obstacles.length===4,"compiled geometry");
+ ok(e.coverBetween(s,{x:1,y:2},{x:4,y:2}).total,"wall blocks effect");ok(!e.planPath(s,"pc",{x:2,y:2}).reachable,"wall collision");
+ edit([{op:"transform",id:"wall",transform:{rotation:90,x:3,y:3}}]);ok(s.maps.kit.obstacles.some(o=>o.x===5&&o.y===3)&&!s.maps.kit.obstacles.some(o=>o.x===2&&o.y===2),"resize/rotate recomputes");
+ rejects("editScene",{edits:[{op:"transform",id:"wall",transform:{x:9}}],dmApproved:true,reason:"bounds"});
+ rejects("editScene",{edits:[place("bad","crate",1,2)],dmApproved:true,reason:"occupied"});
+ go("door",{actor:"pc",obstacle:"asset-door-2-1",choice:"open",playerApproved:true});ok(s.maps.kit.assets.find(a=>a.id==="door").open,"door sync");
+ edit([place("platform","platform",7,4,{width:2,depth:2}),place("stair","stairs",6,4,{height:5})]);ok(e.elevation(s,{x:7,y:4})===10&&s.maps.kit.connectors.length===2,"platform and stair geometry");
+ edit([{op:"duplicate",id:"wall",newId:"wall-copy",x:3,y:0}]);ok(s.maps.kit.assets.length===5,"duplicate");
+ edit([{op:"remove",id:"wall-copy"}]);ok(!s.maps.kit.obstacles.some(o=>o.assetId==="wall-copy"),"remove collision");
+ rejects("editScene",{edits:[place("hidden","crate",0,0,{hidden:true}),place("overlap","crate",0,0)],dmApproved:true,reason:"overlap"});
+ edit([place("hidden","crate",0,0,{height:4,hidden:true})]);ok(!e.hud(s).map.assets.some(a=>a.id==="hidden")&&!e.hud(s).map.obstacles.some(a=>a.assetId==="hidden"),"secret asset filtered");
+ const saved=JSON.parse(JSON.stringify(s));ok(e.validate(saved).revision===s.revision,"save");
+ saved.maps.kit.obstacles.find(o=>o.assetId==="wall").height=1;let bad=false;try{e.validate(saved)}catch{bad=true}ok(bad,"tampered geometry rejected");
+ return {assertions:n,revision:s.revision}
+}
+console.log(JSON.stringify(assetTests(engine)));

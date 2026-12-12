@@ -39,3 +39,5 @@ For geometry-enabled maps, use planPath for destination previews, moveTo to comm
 The standalone browser demo is local only. Do not claim that dragging a token inside native ChatGPT updates the authoritative private save until the bridge has been implemented and verified.
 
 Door interactions use the door transaction; never let narrative open a locked door without a separate validated unlock mechanism (pending). forcedDrop is only for a previously established and DM-confirmed forced movement onto an adjacent lower surface; it does not adjudicate the shove/save itself. Falls use 2024 1d6 per 10 ft capped at 20d6 and prone if damaged. No flight/jump automation yet.
+
+For modular maps use engine.assetCatalog(), then editScene batches with dmApproved and reason. Do not manually modify compiled geometry or bypass validation. Changes require noncombat context; occupied surfaces cannot be resized beneath characters. Asset transforms are grid-snapped. Door state must use the normal door transaction.

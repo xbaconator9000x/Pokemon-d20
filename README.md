@@ -60,3 +60,6 @@ Doors have persistent open/closed/locked state and change collision and both occ
 
 ## Isometric map view
 The browser demo now defaults to a 2.5D isometric projection, with an optional overhead toggle. Raised platforms, wall faces, stairs, obstacles and tokens derive from the same projected map and movement state. Click/drag picking uses data coordinates on SVG faces. See assets/watchtower-isometric.svg and the mobile PNG artifact when generated. This is a depth-sorted 2D renderer, not stacked-floor 3D; browser/touch QA remains pending.
+
+## Modular scene assets
+16 reusable asset definitions; `editScene` batches place, transform, duplicate and remove operations outside combat with explicit DM approval. Integer grid footprints, 90-degree rotation, height resizing, deterministic collision/cover/elevation compilation and door-state synchronization. Stairs connect adjacent 5-ft elevation steps; overlaps and edits beneath occupied actors are rejected. No arbitrary continuous collision meshes or stacked floors. Asset instances are stored in campaign maps. Private DM commands are not authenticated network requests.

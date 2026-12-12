@@ -154,6 +154,63 @@ export function engine(random=Math.random){
  }
  function cellKey(p){return p.x+","+p.y}
  const terrainTypes=["grass","earth","stone","wood","sand","water","mud","snow","lava","road","carpet","rubble","vegetation"];
+
+ function assetCatalog(){return {
+  "stone-wall":{label:"Stone wall",kind:"solid",width:1,depth:1,height:10,style:"masonry"},
+  "castle-tower":{label:"Castle tower",kind:"solid",width:2,depth:2,height:20,style:"castle"},
+  "battlement":{label:"Battlement",kind:"solid",width:1,depth:1,height:4,style:"castle"},
+  "platform":{label:"Raised platform",kind:"surface",width:2,depth:2,height:10,style:"wood"},
+  "stone-platform":{label:"Stone platform",kind:"surface",width:2,depth:2,height:10,style:"masonry"},
+  "stairs":{label:"Stair landing",kind:"stairs",width:1,depth:1,height:5,style:"masonry"},
+  "doorway":{label:"Doorway with door",kind:"door",width:1,depth:1,height:10,style:"wood"},
+  "glass-panel":{label:"Glass barrier",kind:"glass",width:1,depth:1,height:8,style:"glass"},
+  "pillar":{label:"Stone pillar",kind:"solid",width:1,depth:1,height:10,style:"pillar"},
+  "crate":{label:"Crate",kind:"solid",width:1,depth:1,height:4,style:"wood"},
+  "barrel":{label:"Barrel",kind:"solid",width:1,depth:1,height:3,style:"barrel"},
+  "table":{label:"Table",kind:"solid",width:1,depth:1,height:3,style:"wood"},
+  "tree":{label:"Tree",kind:"solid",width:1,depth:1,height:10,style:"tree"},
+  "stone-floor":{label:"Stone floor",kind:"decor",width:1,depth:1,height:1,style:"masonry"},
+  "wood-floor":{label:"Wood floor",kind:"decor",width:1,depth:1,height:1,style:"wood"},
+  "bridge":{label:"Bridge deck",kind:"surface",width:1,depth:3,height:5,style:"wood"}
+ }}
+ function assetCells(a){const w=a.rotation%180?a.depth:a.width,d=a.rotation%180?a.width:a.depth;return Array.from({length:w*d},(_,i)=>({x:a.x+i%w,y:a.y+Math.floor(i/w)}))}
+ function assetSpec(m,a){
+  const def=assetCatalog()[a?.asset];check(a&&key(a.id)&&Object.hasOwn(assetCatalog(),a.asset)&&def&&int(a.x,0,m.width-1)&&int(a.y,0,m.height-1)&&int(a.width,1,12)&&int(a.depth,1,12)&&int(a.height,1,100)&&[0,90,180,270].includes(a.rotation)&&typeof a.hidden==="boolean","invalid modular asset");
+  check(assetCells(a).every(p=>p.x<m.width&&p.y<m.height),"asset outside map");if(["door","stairs"].includes(def.kind))check(a.width===1&&a.depth===1,"door/stair must occupy one grid cell");
+  if(["surface","stairs"].includes(def.kind))check(a.height%5===0,"surface height must align to 5 ft");if(def.kind==="door")check(typeof a.open==="boolean"&&typeof a.locked==="boolean"&&!(a.open&&a.locked),"invalid door state");else check(a.open===undefined&&a.locked===undefined,"door state on non-door asset");
+  check(!a.hidden||!["surface","stairs","decor"].includes(def.kind),"hidden walkable assets unsupported");return a
+ }
+ function compileAssets(m){
+  const out=copy(m),assets=out.assets??[],catalog=assetCatalog();
+  check(Array.isArray(assets)&&assets.length<=300&&new Set(assets.map(a=>a.id)).size===assets.length,"invalid asset registry");
+  out.obstacles=(out.obstacles??[]).filter(o=>!o.assetId);out.elevation=(out.elevation??[]).filter(o=>!o.assetId);out.connectors=(out.connectors??[]).filter(o=>!o.assetId);
+  const used=new Set([...out.walls,...out.obstacles,...out.elevation].map(cellKey));
+  for(const a of assets){assetSpec(out,a);const def=catalog[a.asset];for(const c of assetCells(a)){
+    const k=cellKey(c);check(!used.has(k),"asset overlaps existing geometry");used.add(k);
+    if(def.kind==="surface"||def.kind==="stairs")out.elevation.push({...c,z:a.height,assetId:a.id});
+    else if(def.kind!=="decor"){const isDoor=def.kind==="door",open=isDoor&&a.open;out.obstacles.push({...c,id:"asset-"+a.id+"-"+c.x+"-"+c.y,assetId:a.id,height:a.height,blocksMove:!open,blocksSight:!open&&def.kind!=="glass",blocksEffect:!open,hidden:a.hidden,...(isDoor?{kind:"door",open:a.open,locked:a.locked}:{kind:"object"})})}
+  }}
+  const at=p=>p.x>=0&&p.x<out.width&&p.y>=0&&p.y<out.height;
+  const z=p=>out.elevation.find(q=>cellKey(q)===cellKey(p))?.z??0;
+  for(const a of assets.filter(a=>catalog[a.asset].kind==="stairs")){
+    const v=[[1,0],[0,1],[-1,0],[0,-1]][a.rotation/90];const from={x:a.x-v[0],y:a.y-v[1]},to={x:a.x+v[0],y:a.y+v[1]},mid={x:a.x,y:a.y};
+    check(at(from)&&at(to)&&z(from)===a.height-5&&z(to)===a.height+5,"stairs need adjacent lower and upper surfaces");
+    check(![from,to].some(p=>out.walls.some(w=>cellKey(w)===cellKey(p))||out.obstacles.some(o=>o.blocksMove&&cellKey(o)===cellKey(p))),"stairs endpoints blocked");
+    out.connectors.push({from,to:mid,kind:"stairs",assetId:a.id},{from:mid,to,kind:"stairs",assetId:a.id})
+  }
+  return out
+ }
+ function editAssets(s,cmd){
+  check(!s.combat&&s.maps&&cmd.dmApproved===true&&words(cmd.reason),"scene editing requires DM approval outside combat");const m=currentMap(s),before=copy(m),next=copy(m);next.assets??=[];
+  check(Array.isArray(cmd.edits)&&cmd.edits.length>0&&cmd.edits.length<=100,"invalid edit batch");
+  for(const edit of cmd.edits){check(edit&&["place","transform","remove","duplicate"].includes(edit.op),"invalid asset operation");const i=next.assets.findIndex(a=>a.id===edit.id);
+   if(edit.op==="place"){check(edit.placement&&i<0&&edit.id===edit.placement.id,"invalid placement");next.assets.push(copy(edit.placement))}
+   else {check(i>=0,"unknown scene asset");const old=next.assets[i];if(edit.op==="remove")next.assets.splice(i,1);else if(edit.op==="transform"){check(edit.transform&&Object.keys(edit.transform).every(k=>["x","y","width","depth","height","rotation"].includes(k)),"invalid transform");next.assets[i]={...old,...copy(edit.transform)}}else{check(key(edit.newId)&&!next.assets.some(a=>a.id===edit.newId)&&int(edit.x,0,m.width-1)&&int(edit.y,0,m.height-1),"invalid duplicate");next.assets.push({...copy(old),id:edit.newId,x:edit.x,y:edit.y})}}
+  }
+  const compiled=compileAssets(next);mapSpec(compiled);for(const a of Object.values(s.actors).filter(a=>onMap(s,a))){const z1=before.elevation?.find(p=>cellKey(p)===cellKey(a.pos))?.z??0,z2=compiled.elevation.find(p=>cellKey(p)===cellKey(a.pos))?.z??0;check(z1===z2,"cannot change an occupied surface")}
+  s.maps[s.activeMap]=compiled;return {assets:compiled.assets.length,edits:cmd.edits.length}
+ }
+
  function mapSpec(m){
   check(m&&key(m.id)&&words(m.name,100)&&["world","region","settlement","interior","dungeon","battlefield"].includes(m.kind)&&int(m.width,1,120)&&int(m.height,1,120),"invalid map identity or dimensions");
   check([5,10,30,100,500,5280].includes(m.scaleFeet)&&(["interior","dungeon","battlefield"].includes(m.kind)?m.scaleFeet===5:true),"invalid map scale");
@@ -164,6 +221,7 @@ export function engine(random=Math.random){
   check(m.features.every(f=>key(f.id)&&words(f.label,100)&&["door","stairs","tree","pillar","water","furniture","landmark","trap","chest","light","cover","bridge","exit"].includes(f.kind)&&typeof f.hidden==="boolean"),"invalid map feature");
   check(new Set(m.features.map(f=>f.id)).size===m.features.length,"duplicate map feature");
   if(m.elevation){check(Array.isArray(m.elevation)&&m.elevation.every(e=>at(e)&&int(e.z,-100,500)&&e.z%5===0)&&new Set(m.elevation.map(cellKey)).size===m.elevation.length,"invalid elevation layer")}if(m.obstacles){check(Array.isArray(m.obstacles)&&m.obstacles.every(o=>at(o)&&key(o.id)&&int(o.height,1,100)&&typeof o.blocksMove==="boolean"&&typeof o.blocksSight==="boolean"&&typeof o.blocksEffect==="boolean"&&typeof o.hidden==="boolean"&&(o.kind===undefined||["door","object"].includes(o.kind))&&(o.kind!=="door"||typeof o.open==="boolean"&&typeof o.locked==="boolean"&&(!o.open||!o.blocksMove&&!o.blocksSight&&!o.blocksEffect)&&(!o.open||!o.locked)))&&new Set(m.obstacles.map(o=>o.id)).size===m.obstacles.length,"invalid obstacle layer")}if(m.connectors){check(Array.isArray(m.connectors)&&m.connectors.every(l=>at(l.from)&&at(l.to)&&distance(l.from,l.to)===5&&["stairs","ladder","slope"].includes(l.kind)),"invalid elevation connectors")}if(m.visionRadius!==undefined)check(int(m.visionRadius,5,120),"invalid vision radius");
+  if(m.assets){const rebuilt=compileAssets(m);for(const k of ["obstacles","elevation","connectors"])check(JSON.stringify(m[k]??[])===JSON.stringify(rebuilt[k]),"asset geometry mismatch: "+k)}
   check(Array.isArray(m.links)&&m.links.every(l=>key(l.to)&&words(l.label,100)&&typeof l.hidden==="boolean"),"invalid map links");
   return m
  }
@@ -176,7 +234,7 @@ export function engine(random=Math.random){
  function mapProjection(s,id=s.activeMap){
   if(!s.maps)return {...copy(s.map),tokens:Object.values(s.actors).filter(a=>a.control!=="enemy"||s.combat?.order.includes(a.id)).map(a=>({id:a.id,name:a.name,control:a.control,pos:copy(a.pos)}))};
   check(Object.hasOwn(s.maps,id),"unknown map");const m=s.maps[id],fog=settings(s).fogOfWar,seen=new Set(m.discovered.map(cellKey)),visible=p=>!fog||seen.has(cellKey(p));const live=id===s.activeMap?currentVision(s):null,liveSet=live?new Set(live.map(cellKey)):null;
-  return {id:m.id,name:m.name,kind:m.kind,width:m.width,height:m.height,scaleFeet:m.scaleFeet,detail:settings(s).mapDetail,discovered:copy(m.discovered),fog,walls:m.walls.filter(visible),difficult:m.difficult.filter(visible),terrain:m.terrain.filter(visible),...(m.elevation?{elevation:m.elevation.filter(visible)}:{}),...(m.obstacles?{obstacles:m.obstacles.filter(o=>!o.hidden&&visible(o))}:{}),...(m.connectors?{connectors:m.connectors.filter(l=>visible(l.from)&&visible(l.to))}:{}),...(live?{visible:live}:{}),features:m.features.filter(f=>!f.hidden&&visible(f)),links:m.links.filter(l=>!l.hidden&&s.maps[l.to]?.discovered.length>0),tokens:id===s.activeMap?Object.values(s.actors).filter(a=>onMap(s,a)&&(a.control!=="enemy"||visible(a.pos)&&(!fog||!liveSet||liveSet.has(cellKey(a.pos)))&&s.combat?.order.includes(a.id))).map(a=>({id:a.id,name:a.name,control:a.control,pos:copy(a.pos),...(m.elevation?{z:elevation(s,a.pos)}:{})})):[]}
+  return {id:m.id,name:m.name,kind:m.kind,width:m.width,height:m.height,scaleFeet:m.scaleFeet,detail:settings(s).mapDetail,discovered:copy(m.discovered),fog,walls:m.walls.filter(visible),difficult:m.difficult.filter(visible),terrain:m.terrain.filter(visible),...(m.assets?{assets:m.assets.filter(a=>!a.hidden&&assetCells(a).every(visible))}:{}),...(m.elevation?{elevation:m.elevation.filter(visible)}:{}),...(m.obstacles?{obstacles:m.obstacles.filter(o=>!o.hidden&&visible(o))}:{}),...(m.connectors?{connectors:m.connectors.filter(l=>visible(l.from)&&visible(l.to))}:{}),...(live?{visible:live}:{}),features:m.features.filter(f=>!f.hidden&&visible(f)),links:m.links.filter(l=>!l.hidden&&s.maps[l.to]?.discovered.length>0),tokens:id===s.activeMap?Object.values(s.actors).filter(a=>onMap(s,a)&&(a.control!=="enemy"||visible(a.pos)&&(!fog||!liveSet||liveSet.has(cellKey(a.pos)))&&s.combat?.order.includes(a.id))).map(a=>({id:a.id,name:a.name,control:a.control,pos:copy(a.pos),...(m.elevation?{z:elevation(s,a.pos)}:{})})):[]}
  }
  function profileSpec(v){
   check(v&&words(v.voice,300)&&words(v.worldview,500)&&words(v.motive,500)&&words(v.fear,500)&&words(v.boundary,500)&&words(v.flaw,500)&&Array.isArray(v.values)&&v.values.length>=2&&v.values.length<=10&&v.values.every(x=>words(x,100))&&Array.isArray(v.goals)&&v.goals.length>=1&&v.goals.length<=10&&v.goals.every(x=>words(x,300)),"incomplete NPC personality");
@@ -185,7 +243,7 @@ export function engine(random=Math.random){
  function newCampaign(spec){
   check(spec&&key(spec.id)&&words(spec.title,150)&&words(spec.premise,2000),"invalid campaign identity");const config=validateConfig(copy(spec.config??defaultConfig()));
   check(Array.isArray(spec.maps)&&spec.maps.length>=1&&spec.maps.length<=100,"campaign needs authored maps");
-  const maps={};for(const m of spec.maps){mapSpec(m);check(!Object.hasOwn(maps,m.id),"duplicate map");maps[m.id]=copy(m)}for(const m of Object.values(maps))for(const l of m.links)check(Object.hasOwn(maps,l.to),"unresolved map link");
+  const maps={};for(const raw of spec.maps){const m=raw.assets?compileAssets(raw):raw;mapSpec(m);check(!Object.hasOwn(maps,m.id),"duplicate map");maps[m.id]=copy(m)}for(const m of Object.values(maps))for(const l of m.links)check(Object.hasOwn(maps,l.to),"unresolved map link");
   check(Object.hasOwn(maps,spec.startMap),"unknown starting map");
   const m=maps[spec.startMap];check(m.scaleFeet===5,"start on a local map");check(Array.isArray(spec.companions)&&spec.companions.length<=5,"invalid party");check(spec.player&&words(spec.player.name,100)&&spec.player.pos,"player placeholder required");
   const roster=[{id:"pc",name:spec.player.name,pos:spec.player.pos,control:"player"},...spec.companions.map(x=>({...x,control:"companion"}))],actors={};
@@ -386,7 +444,8 @@ export function engine(random=Math.random){
   if(c?.pending)check(cmd.type==="opportunity","resolve pending reaction before continuing");
   switch(cmd.type){
    case "start":{check(!c,"already in combat");check(Array.isArray(cmd.participants)&&new Set(cmd.participants).size===cmd.participants.length&&cmd.participants.length>=2,"invalid participants");const entries=cmd.participants.map(id=>{const p=entity(s,id);check(onMap(s,p)&&p.hp>0&&!p.death.dead,"unavailable participant");const die=d20();return {id,die:die.value,total:die.value+p.ability.dex}}).sort((x,y)=>y.total-x.total||x.id.localeCompare(y.id));s.combat={round:1,index:0,order:entries.map(x=>x.id),initiative:entries,reactions:Object.fromEntries(entries.map(x=>[x.id,true]))};resetTurn(s);details.initiative=entries;break}
-   case "door":{check(s.maps&&a&&onMap(s,a)&&capable(a)&&["open","close"].includes(cmd.choice),"invalid door interaction");if(c)active(s,a.id);else if(a.control==="player")check(cmd.playerApproved===true,"player approval required");const door=currentMap(s).obstacles?.find(o=>o.id===cmd.obstacle);check(door&&door.kind==="door"&&!door.hidden&&distance3(s,a.pos,door)<=5&&door.open!==(cmd.choice==="open"),"door unavailable");check(!door.locked,"door is locked");if(cmd.choice==="close")check(!occupied(s,door,null),"doorway occupied");if(c){check(!c.economy.interaction,"free object interaction already used");c.economy.interaction=true}door.open=cmd.choice==="open";door.blocksMove=door.blocksSight=door.blocksEffect=!door.open;details.open=door.open;break}
+   case "editScene":{Object.assign(details,editAssets(s,cmd));break}
+   case "door":{check(s.maps&&a&&onMap(s,a)&&capable(a)&&["open","close"].includes(cmd.choice),"invalid door interaction");if(c)active(s,a.id);else if(a.control==="player")check(cmd.playerApproved===true,"player approval required");const door=currentMap(s).obstacles?.find(o=>o.id===cmd.obstacle);check(door&&door.kind==="door"&&!door.hidden&&distance3(s,a.pos,door)<=5&&door.open!==(cmd.choice==="open"),"door unavailable");check(!door.locked,"door is locked");if(cmd.choice==="close")check(!occupied(s,door,null),"doorway occupied");if(c){check(!c.economy.interaction,"free object interaction already used");c.economy.interaction=true}door.open=cmd.choice==="open";door.blocksMove=door.blocksSight=door.blocksEffect=!door.open;if(door.assetId){const a=currentMap(s).assets.find(a=>a.id===door.assetId);check(a,"asset door missing");a.open=door.open;}details.open=door.open;break}
    case "forcedDrop":{check(s.maps&&a&&onMap(s,a)&&!a.death.dead&&cmd.dmApproved===true&&words(cmd.reason)&&point(s,cmd.destination)&&distance(a.pos,cmd.destination)===5&&!blocked(s,cmd.destination)&&!occupied(s,cmd.destination,a.id),"invalid forced drop");const feet=elevation(s,a.pos)-elevation(s,cmd.destination);check(feet>0,"destination must be below actor");const n=Math.min(20,Math.floor(feet/10)),dice=n?roll(n,6):[],raw=sum(dice),dealt=mitigate(a,raw,"bludgeoning");a.pos=copy(cmd.destination);const concentration=harm(s,a,dealt);if(dealt>0&&!a.conditionImmunities?.includes("prone")&&!a.death.dead)a.conditions=[...new Set([...a.conditions,"prone"])];Object.assign(details,{feet,dice,rawDamage:raw,damage:dealt,concentration,hp:a.hp,position:copy(a.pos)});break}
    case "moveTo":{active(s,a.id);const plan=planPath(s,a.id,cmd.destination);check(plan.reachable&&plan.path.length,"destination unreachable");Object.assign(details,advancePath(s,a,plan.path));break}
    case "exploreTo":{check(!c&&a&&a.control==="player"&&cmd.playerApproved===true,"exploration requires player approval outside combat");const plan=planPath(s,a.id,cmd.destination);check(plan.reachable&&plan.path.length,"destination unreachable");a.pos=copy(plan.path.at(-1));details.path=plan.path;details.cost=plan.cost;details.position=copy(a.pos);break}
@@ -453,7 +512,7 @@ export function engine(random=Math.random){
    case "configure":{check(!c&&cmd.playerApproved===true,"configuration changes require approval outside combat");const cfg=validateConfig(copy(cmd.config));s.config=cfg;details.config=copy(cfg);break}
    case "milestone":{check(!c&&settings(s).progression==="milestone"&&key(cmd.milestoneId)&&words(cmd.reason)&&cmd.dmApproved===true,"invalid milestone");const pr=progress(s);check(!pr.milestones.some(m=>m.id===cmd.milestoneId),"duplicate milestone");const eligible=participants(s),ids=cmd.recipients??eligible.map(a=>a.id);check(Array.isArray(ids)&&ids.length&&new Set(ids).size===ids.length&&ids.every(id=>eligible.some(a=>a.id===id)),"invalid milestone recipients");for(const id of ids){const p=entity(s,id);pr.pendingLevels[id]=Math.min(20,Math.max(p.level,pr.pendingLevels[id]??0)+1)}pr.milestones.push({id:cmd.milestoneId,reason:cmd.reason,recipients:ids,revision:s.revision+1});details.pendingLevels=copy(pr.pendingLevels);break}
    case "spawnEncounter":{check(!c&&s.maps&&cmd.dmApproved===true&&Array.isArray(cmd.enemies)&&cmd.enemies.length>=1&&cmd.enemies.length<=20,"invalid encounter spawn");const ids=[];for(const enemy of cmd.enemies){check(key(enemy.id)&&!Object.hasOwn(s.actors,enemy.id)&&words(enemy.name,100)&&point(s,enemy.pos)&&!blocked(s,enemy.pos)&&!occupied(s,enemy.pos,enemy.id)&&int(enemy.hp,1,10000)&&int(enemy.ac,1,40)&&int(enemy.speed,0,120)&&int(enemy.level??1,1,20)&&enemy.ability&&["str","dex","con","int","wis","cha"].every(k=>int(enemy.ability[k],-10,20))&&enemy.attack&&words(enemy.attack.name,100)&&int(enemy.attack.bonus,-10,25)&&int(enemy.attack.dice,1,20)&&int(enemy.attack.sides,2,20)&&int(enemy.attack.mod,-10,25)&&int(enemy.attack.range,5,300)&&words(enemy.attack.type,40),"invalid enemy stat block");s.actors[enemy.id]=actor(enemy.id,enemy.name,"enemy",enemy.pos.x,enemy.pos.y,{mapId:s.activeMap,hp:enemy.hp,maxHp:enemy.hp,ac:enemy.ac,speed:enemy.speed,level:enemy.level??1,ability:copy(enemy.ability),attack:copy(enemy.attack),...(enemy.resistances?{resistances:copy(enemy.resistances)}:{}),...(enemy.immunities?{immunities:copy(enemy.immunities)}:{})});ids.push(enemy.id)}details.spawned=ids;break}
-   case "registerMap":{check(!c&&s.maps&&cmd.dmApproved===true,"map registration requires a mapped campaign");const m=mapSpec(copy(cmd.map));check(!Object.hasOwn(s.maps,m.id)&&m.links.every(l=>l.to===m.id||Object.hasOwn(s.maps,l.to)),"duplicate map or unknown link");s.maps[m.id]=m;break}
+   case "registerMap":{check(!c&&s.maps&&cmd.dmApproved===true,"map registration requires a mapped campaign");const m=mapSpec(cmd.map.assets?compileAssets(cmd.map):copy(cmd.map));check(!Object.hasOwn(s.maps,m.id)&&m.links.every(l=>l.to===m.id||Object.hasOwn(s.maps,l.to)),"duplicate map or unknown link");s.maps[m.id]=m;break}
    case "linkMaps":{check(!c&&s.maps&&cmd.dmApproved===true&&Object.hasOwn(s.maps,cmd.from)&&Object.hasOwn(s.maps,cmd.to)&&cmd.from!==cmd.to&&words(cmd.label,100)&&typeof cmd.hidden==="boolean","invalid map link");const a=s.maps[cmd.from];check(!a.links.some(l=>l.to===cmd.to),"duplicate link");a.links.push({to:cmd.to,label:cmd.label,hidden:cmd.hidden});break}
    case "enterMap":{check(!c&&s.maps&&Object.hasOwn(s.maps,cmd.mapId)&&cmd.playerApproved===true&&int(cmd.minutes,0,10080),"invalid map entry");const m=s.maps[cmd.mapId],old=currentMap(s);check(m.scaleFeet===5&&(m.id===old.id||old.links.some(l=>l.to===m.id&&!l.hidden)),"map must be connected and local");const pc=Object.values(s.actors).find(a=>a.control==="player");check(cmd.positions&&Object.hasOwn(cmd.positions,pc.id)&&Object.keys(cmd.positions).every(id=>Object.hasOwn(s.actors,id)&&onMap(s,s.actors[id])&&s.actors[id].control!=="enemy"),"invalid travelling party");s.activeMap=m.id;s.map={width:m.width,height:m.height,walls:copy(m.walls),difficult:copy(m.difficult)};for(const [id,pos] of Object.entries(cmd.positions)){const a=entity(s,id);a.mapId=m.id;a.pos=copy(pos);if(!m.discovered.some(p=>cellKey(p)===cellKey(pos)))m.discovered.push(copy(pos))}s.location=m.name;const minutes=s.clock.minute+cmd.minutes;s.clock.day+=Math.floor(minutes/1440);s.clock.minute=minutes%1440;s.scene={present:Object.keys(cmd.positions),summary:"Arrived at "+m.name};s.world.locations[m.name]={visited:true};break}
    case "revealMap":{check(s.maps&&cmd.dmApproved===true&&Array.isArray(cmd.cells)&&cmd.cells.length<=14400,"invalid discovery");const m=currentMap(s);for(const pos of cmd.cells){check(int(pos.x,0,m.width-1)&&int(pos.y,0,m.height-1),"invalid discovery cell");if(!m.discovered.some(p=>cellKey(p)===cellKey(pos)))m.discovered.push(copy(pos))}break}
@@ -487,5 +546,5 @@ export function engine(random=Math.random){
   }
   return command("endTurn");
  }
- return {demo,validate,resolve,hud,roll,d20,distance,propose,sourceCatalog,rulePolicy,characterDraft,starterBuild,defaultConfig,validateConfig,newCampaign,mapProjection,renderMap,renderIsometric,planPath,coverBetween,distance3,elevation};
+ return {demo,validate,resolve,hud,roll,d20,distance,propose,sourceCatalog,rulePolicy,characterDraft,starterBuild,defaultConfig,validateConfig,newCampaign,mapProjection,renderMap,renderIsometric,planPath,coverBetween,distance3,elevation,assetCatalog,assetCells,compileAssets};
 }

@@ -34,3 +34,5 @@ Interactive browser demo added with pointer input, confirmed engine path movemen
 Door collision/visibility/interaction and DM-approved forced ledge fall resolution implemented. Still pending unlocking, destructibility, player-initiated shove and jumps, flying and stacked floors. Browser ghost drag preview implemented; independent browser QA remains pending.
 
 Isometric 2.5D renderer and browser perspective toggle implemented, with fog and route rendering regression tests. Pending independent pointer/touch test and native chat save bridge; stacked surfaces remain unsupported.
+
+Modular asset catalogue and revision-checked scene-editing transactions implemented. Need orbit view, editor gesture QA, authenticated multiplayer and stacked floors. Human multiplayer remains future scope.
