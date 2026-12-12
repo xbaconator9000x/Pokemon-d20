@@ -1,0 +1,83 @@
+{
+  "id": "wildemount",
+  "name": "Explorer's Guide to Wildemount",
+  "category": "supplemental",
+  "origin": "published-supplements",
+  "version": "2026-12-12",
+  "sources": [
+    "egtw"
+  ],
+  "indexUrl": "https://www.dndbeyond.com/sources/dnd/egtw",
+  "options": [
+    {
+      "key": "subclass:fighter:echo-knight",
+      "name": "Echo Knight",
+      "source": "egtw",
+      "version": "2020",
+      "locator": "https://www.dndbeyond.com/sources/dnd/egtw",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "subclass:wizard:chronurgy-magic",
+      "name": "Chronurgy Magic",
+      "source": "egtw",
+      "version": "2020",
+      "locator": "https://www.dndbeyond.com/sources/dnd/egtw",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "subclass:wizard:graviturgy-magic",
+      "name": "Graviturgy Magic",
+      "source": "egtw",
+      "version": "2020",
+      "locator": "https://www.dndbeyond.com/sources/dnd/egtw",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "background:grinner",
+      "name": "Grinner",
+      "source": "egtw",
+      "version": "2020",
+      "locator": "https://www.dndbeyond.com/sources/dnd/egtw",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "background:volstrucker-agent",
+      "name": "Volstrucker Agent",
+      "source": "egtw",
+      "version": "2020",
+      "locator": "https://www.dndbeyond.com/sources/dnd/egtw",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "rule:dunamancy",
+      "name": "Dunamancy",
+      "source": "egtw",
+      "version": "2020",
+      "locator": "https://www.dndbeyond.com/sources/dnd/egtw",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "rule:heroic-chronicle",
+      "name": "Heroic Chronicle",
+      "source": "egtw",
+      "version": "2020",
+      "locator": "https://www.dndbeyond.com/sources/dnd/egtw",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    }
+  ]
+}

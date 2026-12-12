@@ -105,3 +105,6 @@ Shared-turn focus and Deflect Attack prompts are also available on the standalon
 
 ## Adventure modules
 Published campaign registry, private source-linked branching module format, review gate, progress ledger, discovery projection and adaptation log. See docs/ADVENTURE_MODULES.md. Curse of Strahd and Descent into Avernus are registered but not playable from their source until the DM has authorized source access and prepares nodes. Heliana Parts 1 and 2 registered as optional third-party references; no harvesting automation yet.
+
+## Critical Role / Exandria
+Opt-in packs: Wildemount (Wizards, 7 reference entries), Tal'Dorei Reborn (Darrington Press, 9 subclass references), Blood Hunter (Matthew Mercer, class and 4 orders). All 21 entries are unreviewed legacy references; neither 2024 conversion nor character creation or automated features are implied. Call of the Netherdeep plus four Wildemount starter adventures added to the adventure registry. Frozen Sick has a public source; all need scene review and private module preparation before play. Netherdeep's source articles describe levels 3–12; the current store describes advancement through 13. Registry uses 3–12 for adventure play, final advancement may be to 13. No proprietary source prose bundled.

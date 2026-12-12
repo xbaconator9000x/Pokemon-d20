@@ -1,0 +1,103 @@
+{
+  "id": "taldorei-reborn",
+  "name": "Tal'Dorei Campaign Setting Reborn",
+  "category": "third-party",
+  "origin": "published-supplements",
+  "version": "2026-12-12",
+  "sources": [
+    "tcsr"
+  ],
+  "indexUrl": "https://www.dndbeyond.com/sources/dnd/tcsr",
+  "options": [
+    {
+      "key": "subclass:barbarian:juggernaut",
+      "name": "Path of the Juggernaut",
+      "source": "tcsr",
+      "version": "2022",
+      "locator": "https://www.dndbeyond.com/sources/dnd/tcsr",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "subclass:bard:tragedy",
+      "name": "College of Tragedy",
+      "source": "tcsr",
+      "version": "2022",
+      "locator": "https://www.dndbeyond.com/sources/dnd/tcsr",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "subclass:cleric:blood",
+      "name": "Blood Domain",
+      "source": "tcsr",
+      "version": "2022",
+      "locator": "https://www.dndbeyond.com/sources/dnd/tcsr",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "subclass:cleric:moon",
+      "name": "Moon Domain",
+      "source": "tcsr",
+      "version": "2022",
+      "locator": "https://www.dndbeyond.com/sources/dnd/tcsr",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "subclass:druid:blighted",
+      "name": "Circle of the Blighted",
+      "source": "tcsr",
+      "version": "2022",
+      "locator": "https://www.dndbeyond.com/sources/dnd/tcsr",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "subclass:monk:cobalt-soul",
+      "name": "Way of the Cobalt Soul",
+      "source": "tcsr",
+      "version": "2022",
+      "locator": "https://www.dndbeyond.com/sources/dnd/tcsr",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "subclass:paladin:open-sea",
+      "name": "Oath of the Open Sea",
+      "source": "tcsr",
+      "version": "2022",
+      "locator": "https://www.dndbeyond.com/sources/dnd/tcsr",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "subclass:sorcerer:runechild",
+      "name": "Runechild",
+      "source": "tcsr",
+      "version": "2022",
+      "locator": "https://www.dndbeyond.com/sources/dnd/tcsr",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "subclass:wizard:blood-magic",
+      "name": "Blood Magic",
+      "source": "tcsr",
+      "version": "2022",
+      "locator": "https://www.dndbeyond.com/sources/dnd/tcsr",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    }
+  ]
+}

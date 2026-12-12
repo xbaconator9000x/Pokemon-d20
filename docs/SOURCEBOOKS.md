@@ -31,3 +31,5 @@ See `data/homebrew/artificer-expanded.json`. User-requested Homebrew category is
 Classification correction: Expanded Artificer is officially published supplemental content, not homebrew. Existing homebrewPacks and homebrewPack identifiers are legacy internal API names retained for compatibility; category is now supplemental. No source text licensing changes.
 
 Heliana's Guide to Monster Hunting Parts 1 and 2: published third-party references (hgtmh1/hgtmh2), opt-in via rules profile. Oozekin source Part 2. No commercial text imported, no automatic species/harvesting/crafting features yet.
+
+Critical Role: `egtw` official setting, `cotn` official adventure, `tcsr` published third-party setting, `crbh` partnered class. Pack IDs wildemount, taldorei-reborn, critical-role-blood-hunter are independently opt-in. Reference entries do not enable unsupported mechanics or additional character classes. Review revised equivalents and legacy feature timing before use; never silently substitute third-party rules.

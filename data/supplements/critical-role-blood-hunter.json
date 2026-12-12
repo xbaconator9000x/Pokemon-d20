@@ -1,0 +1,63 @@
+{
+  "id": "critical-role-blood-hunter",
+  "name": "Critical Role: Blood Hunter",
+  "category": "third-party",
+  "origin": "published-supplements",
+  "version": "2026-12-12",
+  "sources": [
+    "crbh"
+  ],
+  "indexUrl": "https://www.dndbeyond.com/classes/357975-blood-hunter",
+  "options": [
+    {
+      "key": "class:blood-hunter",
+      "name": "Blood Hunter",
+      "source": "crbh",
+      "version": "2020",
+      "locator": "https://www.dndbeyond.com/classes/357975-blood-hunter",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "subclass:blood-hunter:ghostslayer",
+      "name": "Order of the Ghostslayer",
+      "source": "crbh",
+      "version": "2020",
+      "locator": "https://www.dndbeyond.com/classes/357975-blood-hunter",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "subclass:blood-hunter:lycan",
+      "name": "Order of the Lycan",
+      "source": "crbh",
+      "version": "2020",
+      "locator": "https://www.dndbeyond.com/classes/357975-blood-hunter",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "subclass:blood-hunter:mutant",
+      "name": "Order of the Mutant",
+      "source": "crbh",
+      "version": "2020",
+      "locator": "https://www.dndbeyond.com/classes/357975-blood-hunter",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    },
+    {
+      "key": "subclass:blood-hunter:profane-soul",
+      "name": "Order of the Profane Soul",
+      "source": "crbh",
+      "version": "2020",
+      "locator": "https://www.dndbeyond.com/classes/357975-blood-hunter",
+      "compatibility": "unreviewed",
+      "status": "reference",
+      "verification": "published option name confirmed; 2024 conversion requires review"
+    }
+  ]
+}
