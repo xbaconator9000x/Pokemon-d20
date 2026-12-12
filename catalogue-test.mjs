@@ -13,3 +13,5 @@ function bridgeTests(engine,monsterTemplate,l){
  go("endTurn",{actor:"pc"});const hit=go("attack",{actor:"guard",target:"pc",attackId:"spear-ranged"});ok(hit.mode===-1&&hit.attackName==="Spear","long range disadvantage");ok(e.validate(JSON.parse(JSON.stringify(s))).actors.guard.attackOptions.length===2,"persistent options");return n
 }
 console.log(JSON.stringify({bridgeAssertions:bridgeTests(engine,monsterTemplate,l)}));
+
+const compatibilityIndex=engine().rulePolicy();for(const r of rows.filter(r=>r.category!=='summon'))assert.equal(compatibilityIndex.replacement(r.id).catalogueId,r.id);console.log(JSON.stringify({compatibilityCatalogueAssertions:rows.filter(r=>r.category!=='summon').length}));
