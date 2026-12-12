@@ -25,6 +25,13 @@ try{
  await page.screenshot({path:'evidence/castle-editor.png',fullPage:true});
  await page.selectOption('#mode','player');assert(await page.locator('#editor').isHidden());
  await page.click('#reset');await page.click('#load');await page.waitForFunction(()=>document.querySelector('#stats').textContent.includes('Save 3'));
+ await page.click('#petdemo');await page.waitForFunction(()=>document.querySelector('#actor').options.length===2);
+ await page.selectOption('#actor','clockwork-demo');assert.match(await page.locator('#stats').innerText(),/Clockwork Companion/);
+ await page.click('#start');await page.waitForFunction(()=>document.querySelector('#stats').textContent.includes('Round 1'));
+ await page.selectOption('#actor','clockwork-demo');if(await page.locator('#focus').isEnabled())await page.click('#focus');
+ assert.match(await page.locator('#stats').innerText(),/clockwork-demo/);
+ await page.click('#save');const linked=await page.evaluate(()=>JSON.parse(localStorage.getItem('dmgpt-modular-demo')));
+ assert.equal(linked.combat.order[linked.combat.index],'clockwork-demo');assert.equal(linked.actors['clockwork-demo'].pet.owner,'pc');
  assert.deepEqual(errors,[]);
  console.log('Browser checks passed: initial WebGL render, orbit changes pixels without save mutation, placement, resize, compiled collision, player UI guard and local reload.');
 }finally{await browser.close()}
