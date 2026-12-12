@@ -36,3 +36,5 @@ Door collision/visibility/interaction and DM-approved forced ledge fall resoluti
 Isometric 2.5D renderer and browser perspective toggle implemented, with fog and route rendering regression tests. Pending independent pointer/touch test and native chat save bridge; stacked surfaces remain unsupported.
 
 Modular asset catalogue and revision-checked scene-editing transactions implemented. Need orbit view, editor gesture QA, authenticated multiplayer and stacked floors. Human multiplayer remains future scope.
+
+Native WebGL tabletop and local editor added with reusable procedural geometry and orbit camera. Pending independent browser screenshot/gesture verification, pinch QA, resize handles, asset collision/visual alignment refinements, authenticated remote multiplayer and private save bridge.

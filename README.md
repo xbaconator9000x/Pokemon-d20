@@ -63,3 +63,6 @@ The browser demo now defaults to a 2.5D isometric projection, with an optional o
 
 ## Modular scene assets
 16 reusable asset definitions; `editScene` batches place, transform, duplicate and remove operations outside combat with explicit DM approval. Integer grid footprints, 90-degree rotation, height resizing, deterministic collision/cover/elevation compilation and door-state synchronization. Stairs connect adjacent 5-ft elevation steps; overlaps and edits beneath occupied actors are rejected. No arbitrary continuous collision meshes or stacked floors. Asset instances are stored in campaign maps. Private DM commands are not authenticated network requests.
+
+## Lightweight 3D modular tabletop
+Serve repository root with `python -m http.server 8000` and open `/web/board.html`. Native WebGL, orthographic orbit/tilt/pan/zoom, low-poly procedural reusable mesh catalogue, depth-tested face picking, local player movement and DM asset editing. The fictional Ashen Gate example uses persistent asset transforms and compiled tactical geometry. The local DM toggle is not authentication; multiplayer/private save bridge and browser QA remain pending. Visual detail is intentionally simplified; wall and object collision occupies grid cells, not precise mesh outlines. Use `node board-test.mjs` for pure scene/projection tests.
